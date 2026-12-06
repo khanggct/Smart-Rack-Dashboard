@@ -1,2 +1,15 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Environment & Secrets
 .env
+auth/.env
+flows_cred.json
+.flows_cred.json.backup
+
+# Node-RED runtime & session files
+.sessions.json
+.config.*.json
+
+# Auto-generated backup files
+*.backup
