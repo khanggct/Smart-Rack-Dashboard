@@ -272,6 +272,108 @@
         "name": "firebase-auth"
     },
     {
+        "id": "779504825be8cd2c",
+        "type": "ui-group",
+        "name": "Group 12",
+        "page": "8d66d7a9e58359be",
+        "width": 6,
+        "height": 1,
+        "order": 12,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "add50c4f16c756c9",
+        "type": "ui-page",
+        "name": "Quản lý thẻ RFID",
+        "ui": "ee12acec70bfb2ac",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "48f9ccc915c30b7c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "fb1b0d854eb6fd43",
+        "type": "ui-group",
+        "name": "Danh sách thẻ",
+        "page": "add50c4f16c756c9",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "9f02bd76a4e7e87c",
+        "type": "ui-group",
+        "name": "Chỉnh sửa thẻ",
+        "page": "add50c4f16c756c9",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "dialog",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "aa336f50f5d13414",
+        "type": "ui-group",
+        "name": "Thêm thẻ",
+        "page": "add50c4f16c756c9",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "dialog",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
         "id": "e9d72005fb2b1f87",
         "type": "function",
         "z": "059426315f218c0e",
@@ -1395,6 +1497,589 @@
         "statusType": "auto",
         "x": 3760,
         "y": 2420,
+        "wires": []
+    },
+    {
+        "id": "35dfd3224cf9e8b0",
+        "type": "ui-table",
+        "z": "059426315f218c0e",
+        "group": "fb1b0d854eb6fd43",
+        "name": "",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": false,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "click",
+        "columns": [
+            {
+                "title": "UID",
+                "key": "uid",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Tên chủ thẻ",
+                "key": "name",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Quyền mở khóa",
+                "key": "permission",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            }
+        ],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 3450,
+        "y": 180,
+        "wires": [
+            [
+                "d8bfa2e7df103980"
+            ]
+        ]
+    },
+    {
+        "id": "192883795680621f",
+        "type": "inject",
+        "z": "059426315f218c0e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[   { \"uid\": 1123123, \"name\": \"Nguyễn Văn A\", \"permission\": true, \"edit\": \"Chỉnh sửa\" },   { \"uid\": 2, \"name\": \"Trần Văn B\", \"permission\": true },   { \"uid\": 3, \"name\": \"Lê Văn C\", \"permission\": false } ]",
+        "payloadType": "json",
+        "x": 3230,
+        "y": 180,
+        "wires": [
+            [
+                "35dfd3224cf9e8b0"
+            ]
+        ]
+    },
+    {
+        "id": "d8bfa2e7df103980",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "send card info and show 'edit card' dialog",
+        "func": "let card_info = {\n    payload: {\n        uid: msg.payload.uid,\n        name: msg.payload.name,\n        permission: msg.payload.permission\n    }\n}\n\nlet dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn [card_info, dialog_control]",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3740,
+        "y": 180,
+        "wires": [
+            [
+                "890e9d8ba4d6b096",
+                "3cd638101314151f"
+            ],
+            [
+                "43b8448756efa212"
+            ]
+        ]
+    },
+    {
+        "id": "43b8448756efa212",
+        "type": "ui-control",
+        "z": "059426315f218c0e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 4020,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "890e9d8ba4d6b096",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "extract uid and add uid to flow",
+        "func": "let new_msg = {\n    payload: msg.payload.uid\n}\nflow.set(\"uid\", msg.payload.uid);\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4090,
+        "y": 100,
+        "wires": [
+            [
+                "3375c5121593bce8"
+            ]
+        ]
+    },
+    {
+        "id": "3cd638101314151f",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "extract name and permission",
+        "func": "let new_msg = {\n    payload: {\n        name: msg.payload.name,\n        permission: msg.payload.permission\n    }\n}\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4080,
+        "y": 140,
+        "wires": [
+            [
+                "f8f4f9048f90728d"
+            ]
+        ]
+    },
+    {
+        "id": "3375c5121593bce8",
+        "type": "ui-text",
+        "z": "059426315f218c0e",
+        "group": "9f02bd76a4e7e87c",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "UID: ",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 4310,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "f8f4f9048f90728d",
+        "type": "ui-form",
+        "z": "059426315f218c0e",
+        "name": "edit card form",
+        "group": "9f02bd76a4e7e87c",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Tên chủ thẻ",
+                "key": "name",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Quyền mở khóa",
+                "key": "permission",
+                "type": "switch",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "name": "",
+            "permission": false
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 4300,
+        "y": 140,
+        "wires": [
+            [
+                "135eac025fc3ac08",
+                "ed783c06086f8d15"
+            ]
+        ]
+    },
+    {
+        "id": "135eac025fc3ac08",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "hide 'edit card' dialog",
+        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            hide: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4520,
+        "y": 200,
+        "wires": [
+            [
+                "1d7230e83c5e6276"
+            ]
+        ]
+    },
+    {
+        "id": "1d7230e83c5e6276",
+        "type": "ui-control",
+        "z": "059426315f218c0e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 4720,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "4b0b9c3c38a11712",
+        "type": "debug",
+        "z": "059426315f218c0e",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4900,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "ed783c06086f8d15",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "combine form data with uid and set action = 'update'",
+        "func": "let new_msg = {\n    payload: msg.payload\n}\nnew_msg.payload.uid = flow.get(\"uid\");\nnew_msg.payload.action = 'update'\n\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4610,
+        "y": 100,
+        "wires": [
+            [
+                "4b0b9c3c38a11712"
+            ]
+        ]
+    },
+    {
+        "id": "f2bb13547435a568",
+        "type": "ui-button",
+        "z": "059426315f218c0e",
+        "group": "fb1b0d854eb6fd43",
+        "name": "Thêm thẻ",
+        "label": "+ Thêm thẻ",
+        "order": 2,
+        "width": "2",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 3460,
+        "y": 320,
+        "wires": [
+            [
+                "b6df05988ba3fc40"
+            ]
+        ]
+    },
+    {
+        "id": "b6df05988ba3fc40",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "show 'add card' dialog",
+        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Thêm thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3680,
+        "y": 320,
+        "wires": [
+            [
+                "b1f8269d877add47"
+            ]
+        ]
+    },
+    {
+        "id": "b1f8269d877add47",
+        "type": "ui-control",
+        "z": "059426315f218c0e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 3900,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "0b082422c55b7c57",
+        "type": "ui-form",
+        "z": "059426315f218c0e",
+        "name": "add card form",
+        "group": "aa336f50f5d13414",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "UID",
+                "key": "uid",
+                "type": "number",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Tên chủ thẻ",
+                "key": "name",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Quyền mở khóa",
+                "key": "permission",
+                "type": "switch",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "uid": "",
+            "name": "",
+            "permission": false
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 3480,
+        "y": 400,
+        "wires": [
+            [
+                "498dd75d39b0ebdc",
+                "11dfcc92778541f4"
+            ]
+        ]
+    },
+    {
+        "id": "498dd75d39b0ebdc",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "hide 'add card' dialog",
+        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            hide: [\"Thêm thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3680,
+        "y": 400,
+        "wires": [
+            [
+                "12751c61fb09e427"
+            ]
+        ]
+    },
+    {
+        "id": "12751c61fb09e427",
+        "type": "ui-control",
+        "z": "059426315f218c0e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 3900,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "56c0b09fd9f462ae",
+        "type": "ui-button",
+        "z": "059426315f218c0e",
+        "group": "9f02bd76a4e7e87c",
+        "name": "'delete card' button",
+        "label": "Xóa thẻ",
+        "order": 3,
+        "width": "2",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 4310,
+        "y": 280,
+        "wires": [
+            [
+                "8b10f2ce49051500",
+                "135eac025fc3ac08"
+            ]
+        ]
+    },
+    {
+        "id": "11dfcc92778541f4",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "get form data and set action = 'create'",
+        "func": "let new_msg = {\n    payload: msg.payload\n}\nnew_msg.payload.action = 'create'\n\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3730,
+        "y": 460,
+        "wires": [
+            [
+                "385a024baaa4b94f"
+            ]
+        ]
+    },
+    {
+        "id": "385a024baaa4b94f",
+        "type": "debug",
+        "z": "059426315f218c0e",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3980,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "8b10f2ce49051500",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "get uid and set action = 'delete'",
+        "func": "let new_msg = {\n    payload: {\n        uid: flow.get(\"uid\"),\n        action: 'delete'\n    }\n}\n\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4550,
+        "y": 340,
+        "wires": [
+            [
+                "d5ca4369c9be8932"
+            ]
+        ]
+    },
+    {
+        "id": "d5ca4369c9be8932",
+        "type": "debug",
+        "z": "059426315f218c0e",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4800,
+        "y": 340,
         "wires": []
     }
 ]
