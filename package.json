@@ -17,11 +17,6 @@
         "node": ">=20.19.0"
     },
     "scripts": {
-        "check:env": "node tools/check-env.js",
-        "dev:ai": "node ai-worker/src/index.js",
-        "db:check": "node tools/check-db.js",
-        "db:indexes": "node tools/ensure-indexes.js",
-        "predict:once": "node tools/predict-once.js",
-        "check:ai-db": "node tools/check-ai-db.js"
+        "dev:ai": "node ai-worker/src/index.js"
     }
 }

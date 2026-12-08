@@ -8,17 +8,16 @@ This branch follows the group's main layout. Node-RED uses the root flows.json, 
 - shared/: MongoDB schemas/repositories, history queries, fan decisions and RFID database operations.
 - ai-worker/: independent Linear Regression scheduler and Socket.IO server.
 - node-red/: server runtime helpers and reusable component exports. Root flows.json already includes them; do not import a second time.
-- tools/: environment/database checks, schema/index setup and one-shot prediction.
 
 ## Setup
 
 Use Node.js >=20.19.0. Run npm ci at the root. Keep your existing .env locally, or create one with the variable names below and fill private values locally. No environment files, including examples, are published. Preserve the group's Firebase configuration and Node-RED credentials. Never commit .env, auth/.env, flows_cred.json or esp/wifi_secrets.h.
 
-Run npm run check:env, npm run db:check and npm run check:ai-db. The backend uses MONGODB_URI; the Worker exclusively uses MONGODB_AI_URI with the standard read role on MONGODB_DB_NAME. npm run db:indexes writes database metadata: run only on the agreed database. Incompatible existing collections require a separately reviewed migration.
+The backend uses MONGODB_URI; the Worker exclusively uses MONGODB_AI_URI with the standard read role on MONGODB_DB_NAME. Configure a dedicated Atlas Database User with read on that database and allow the deployment host in Atlas Network Access. Database validators/indexes must already be provisioned on the agreed database. Private provisioning and QA tools are kept locally and are not distributed in this repository. Incompatible existing collections require a separately reviewed migration.
 
 Launch the group's installed Node-RED using node-red --userDir . --settings settings.js, and run npm run dev:ai in another terminal. The root package preserves main dependencies and adds MongoDB/Socket.IO; it does not bundle the Node-RED runtime or fix unrelated missing palette nodes in the original flow.
 
-See [Node-RED integration](node-red/README.md), [AI setup](AI-WORKER.md), [RFID database contract](RFID-DATABASE.md) and [ESP32 integration](esp/README.md). Match firmware environment/device ID, MQTT topics, browser-visible Worker URL and CORS origin to deployment.
+See [Node-RED integration](node-red/README.md), [RFID database contract](RFID-DATABASE.md) and [ESP32 integration](esp/README.md). Match firmware environment/device ID, MQTT topics, browser-visible Worker URL and CORS origin to deployment.
 
 ## Ownership and acceptance
 

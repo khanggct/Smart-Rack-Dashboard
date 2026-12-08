@@ -36,3 +36,7 @@ logs/
 /tmp/
 /.local/
 /node-red/examples/
+
+# Local-only QA and operational utilities
+/tools/
+/AI-WORKER.md
