@@ -35,6 +35,14 @@ Hoang owns CB1/NC4/NC5/NC11 and the additional RFID database layer only. Khang o
 
 ## Release scope — 2026-12-08
 
-Source QA: 68/68 unit tests passed, 29/29 integration tests passed (Atlas and Socket.IO), and isolated Node-RED runtime QA on Atlas passed after fixing device isolation and dispatch/audit ordering. Tests and personal QA scripts remain local per the handoff scope.
+Source QA: 72/72 unit tests passed, 29/29 integration tests passed (Atlas and Socket.IO), and isolated Node-RED runtime QA on Atlas passed after fixing device isolation and dispatch/audit ordering. Tests and personal QA scripts remain local per the handoff scope.
 
-Included Node-RED files are importable backend components, not a replacement for the root flows/settings. See [integration instructions](node-red/README.md). End-to-end browser/ESP32 acceptance is still pending. Firmware and the full merged flow candidate are intentionally excluded; firmware still needs strict command validation, duplicate ACK handling, compilation and real-board verification. Root Firebase/Telegram/RFID logic is unchanged.
+Included Node-RED files are importable backend components, not a replacement for the root flows/settings. See [integration instructions](node-red/README.md). End-to-end browser/ESP32 acceptance is still pending. The full merged flow candidate is excluded. Firmware source was added in the follow-up below; compilation and real-board acceptance remain pending. Root Firebase/Telegram/RFID logic is unchanged.
+
+## Worker and firmware follow-up — source ready for integration
+
+Worker and predict:once now require MONGODB_AI_URI with only read on the configured DB. See [AI setup](AI-WORKER.md). The old backend writer URI is not used as fallback. The dedicated read account was verified on QA on 2026-12-08: predict:once and the real Worker/Socket.IO connect/reconnect passed, with stale_data for 35 old samples. No writes were attempted; other deployments still need their own private MONGODB_AI_URI.
+
+Firmware source is now in [firmware](firmware/README.md): fan_controller is a standalone REAL relay controller, team-module contains the pieces to merge with the group's existing esp/ sketch. GPIO33 HIGH=ON, LOW=OFF. No simulated hardware or fake ACKs are included. Strict command validation, NTP deadline checks, dedup/ACK retry and scoped LWT status are implemented. Compilation was blocked by Windows Application Control, and real-board testing is not done. Do not label this a verified binary or deploy without compiling and checking the circuit.
+
+Source checks: 72/72 unit and 29/29 integration passed. These JavaScript tests do not certify firmware compilation or physical relay operation. This follow-up has not been committed or pushed automatically; review the working tree on branch hoang before publishing.

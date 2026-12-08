@@ -1,5 +1,5 @@
 const { MongoClient } = require('mongodb');
-const { getMongoConfig: defaultGetMongoConfig } = require('../../shared/db/client');
+const { getAiMongoConfig: defaultGetMongoConfig, connectAiDatabase } = require('./database');
 const { runPredictionOnce: defaultRunPredictionOnce } = require('./predictor');
 const { createPredictionScheduler, DEFAULT_PREDICT_INTERVAL_MS } = require('./scheduler');
 const { createPredictionSocketServer } = require('./socket-server');
@@ -29,6 +29,7 @@ async function startWorker(deps = {}) {
   const dbHandle = deps.connectDb
     ? await deps.connectDb()
     : await (async () => {
+        if (!deps.createClient) return connectAiDatabase(env);
         const { uri, dbName } = getConfigFn();
         const client = deps.createClient
           ? deps.createClient(uri)
@@ -36,7 +37,7 @@ async function startWorker(deps = {}) {
               serverSelectionTimeoutMS: 15000,
               connectTimeoutMS: 15000
             });
-        await client.connect();
+        try { await client.connect(); } catch (err) { await client.close().catch(() => {}); throw err; }
         return {
           db: client.db(dbName),
           dbName,
@@ -153,7 +154,7 @@ async function startWorker(deps = {}) {
 
 if (require.main === module) {
   startWorker().catch((err) => {
-    console.error(`[ai-worker] Fatal startup error: ${err.message}`);
+    console.error('[ai-worker] Fatal startup error: check AI database configuration and server settings.');
     process.exit(1);
   });
 }

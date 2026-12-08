@@ -50,3 +50,10 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Firmware private configuration and build output
+wifi_secrets.h
+build/
+*.bin
+*.elf
+*.map

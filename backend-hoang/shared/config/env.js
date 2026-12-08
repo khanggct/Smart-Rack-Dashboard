@@ -14,7 +14,7 @@ const REQUIRED_VARS = [
   'MONGODB_DB_NAME'
 ];
 
-const SECRET_KEYS = new Set(['MONGODB_URI']);
+const SECRET_KEYS = new Set(['MONGODB_URI', 'MONGODB_AI_URI']);
 
 /**
  * Load environment variables from an explicit .env file if it exists.
