@@ -1,0 +1,27 @@
+[
+  {
+    "id": "hoang-nc11-adapter",
+    "type": "ui-template",
+    "group": "7fe8289be75ebdc4",
+    "page": "",
+    "ui": "",
+    "name": "NC11 Socket.IO Adapter",
+    "order": 2,
+    "width": "3",
+    "height": "2",
+    "head": "",
+    "format": "<template>\n  <div class=\"nc11-card\">\n    <div class=\"nc11-row\">\n      <span class=\"nc11-label\">Dự đoán +5 phút</span>\n      <span class=\"nc11-badge\" :class=\"badgeClass\">{{ statusLabel }}</span>\n    </div>\n    <div class=\"nc11-value\">{{ displayTemp }}</div>\n    <div class=\"nc11-meta\">{{ metaText }}</div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      workerUrl: 'http://localhost:3001',\n      prediction: null,\n      connected: false,\n      isExpired: false,\n      lastSentGaugeValue: undefined,\n      socket: null,\n      expiryTimer: null\n    };\n  },\n  computed: {\n    displayTemp() {\n      if (!this.prediction || this.prediction.status !== 'ok' || this.isExpired) {\n        return '-- °C';\n      }\n      return `${this.prediction.predictedTemperatureC.toFixed(1)} °C`;\n    },\n    statusLabel() {\n      if (!this.connected && !this.prediction) return 'Đang kết nối';\n      if (!this.prediction) return 'Đang chờ';\n      if (this.isExpired) return 'Hết hạn';\n      const map = {\n        ok: 'Hợp lệ',\n        insufficient_data: 'Thiếu mẫu (<30)',\n        stale_data: 'Dữ liệu cũ',\n        error: 'Lỗi dịch vụ'\n      };\n      return map[this.prediction.status] || this.prediction.status;\n    },\n    badgeClass() {\n      if (this.isExpired || !this.prediction || this.prediction.status !== 'ok') return 'nc11-warn';\n      return 'nc11-ok';\n    },\n    metaText() {\n      if (!this.prediction) return 'Chưa nhận dữ liệu từ AI Worker.';\n      if (this.isExpired) {\n        return `Dự đoán cũ (đến ${this.formatLocalTime(this.prediction.predictedFor)}) đã hết hạn.`;\n      }\n      if (this.prediction.status === 'ok') {\n        return `Cho lúc ${this.formatLocalTime(this.prediction.predictedFor)} (${this.prediction.sampleCount} mẫu)`;\n      }\n      return this.prediction.message || `Trạng thái: ${this.prediction.status}`;\n    }\n  },\n  mounted() {\n    this.loadSocketIoAndConnect();\n    this.expiryTimer = setInterval(() => this.refreshExpiry(), 10000);\n  },\n  unmounted() {\n    if (this.expiryTimer) clearInterval(this.expiryTimer);\n    if (this.socket) {\n      this.socket.removeAllListeners();\n      this.socket.disconnect();\n      this.socket = null;\n    }\n  },\n  methods: {\n    formatLocalTime(iso) {\n      if (!iso) return '--:--';\n      return new Date(iso).toLocaleTimeString('vi-VN', {\n        timeZone: 'Asia/Ho_Chi_Minh',\n        hour: '2-digit',\n        minute: '2-digit'\n      });\n    },\n    syncGauge() {\n      if (this.prediction && this.prediction.status === 'ok' && !this.isExpired && typeof this.prediction.predictedTemperatureC === 'number') {\n        const rounded = Number(this.prediction.predictedTemperatureC.toFixed(1));\n        if (this.lastSentGaugeValue !== rounded) {\n          this.lastSentGaugeValue = rounded;\n          this.send({ payload: rounded, topic: 'prediction' });\n        }\n      } else if (this.lastSentGaugeValue !== null) {\n        this.lastSentGaugeValue = null;\n        this.send({ payload: null, topic: 'prediction' });\n      }\n    },\n    refreshExpiry() {\n      if (!this.prediction || !this.prediction.predictedFor) {\n        this.isExpired = false;\n      } else {\n        this.isExpired = Date.now() > Date.parse(this.prediction.predictedFor);\n      }\n      this.syncGauge();\n    },\n    connectSocket() {\n      if (!window.io || this.socket) return;\n      this.socket = window.io(this.workerUrl, { transports: ['polling', 'websocket'] });\n      this.socket.on('connect', () => { this.connected = true; });\n      this.socket.on('disconnect', () => { this.connected = false; });\n      this.socket.on('prediction:update', (payload) => {\n        this.prediction = payload;\n        this.refreshExpiry();\n      });\n    },\n    loadSocketIoAndConnect() {\n      if (window.io) {\n        this.connectSocket();\n        return;\n      }\n      const script = document.createElement('script');\n      script.src = `${this.workerUrl}/socket.io/socket.io.js`;\n      script.onload = () => this.connectSocket();\n      document.head.appendChild(script);\n    }\n  }\n};\n</script>\n\n<style>\n.nc11-card { padding: 8px 10px; border: 1px solid #d9d9e0; border-radius: 6px; font-family: Arial, sans-serif; }\n.nc11-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }\n.nc11-label { font-size: 13px; font-weight: 600; color: #334155; }\n.nc11-badge { font-size: 11px; padding: 2px 6px; border-radius: 4px; }\n.nc11-ok { background: #dcfce7; color: #166534; }\n.nc11-warn { background: #fef3c7; color: #92400e; }\n.nc11-value { font-size: 24px; font-weight: 700; color: #0d74ce; margin-bottom: 4px; }\n.nc11-meta { font-size: 12px; color: #64748b; }\n</style>",
+    "storeOutMessages": true,
+    "fwdInMessages": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 3150,
+    "y": 1300,
+    "wires": [
+      [
+        "2c15880113852515"
+      ]
+    ]
+  }
+]
