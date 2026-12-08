@@ -43,3 +43,6 @@ logs/
 
 # Private Node-RED drafts, exports and integration notes
 /node-red/
+
+# Previous external Node-RED runtimes retained locally only
+/shared/runtime/

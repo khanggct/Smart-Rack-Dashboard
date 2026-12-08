@@ -649,7 +649,22 @@ module.exports = {
      *    global.get("os")
      */
     functionGlobalContext: {
-        ...require("./shared/runtime/node-red-globals").createHoangNodeRedGlobals(),
+        smartRackServices: {
+            crypto: require("node:crypto"),
+            MongoClient: require("mongodb").MongoClient,
+            config: require("./shared/config/env"),
+            dbConfig: require("./shared/db/client"),
+            rackRepository: require("./shared/db/rack-repository"),
+            historyQueries: require("./shared/db/history-queries"),
+            rfidService: require("./shared/logic/rfid-service"),
+            validators: require("./shared/validation/validators"),
+            fanControl: require("./shared/logic/fan-control"),
+            envPath: require("node:path").join(__dirname, ".env"),
+            getEnv: () => Object.fromEntries([
+                ...require("./shared/config/env").REQUIRED_VARS,
+                "FAN_ON_THRESHOLD_C", "FAN_OFF_THRESHOLD_C", "FAN_DATA_FRESHNESS_SEC", "MQTT_HOST", "MQTT_PORT"
+            ].map(key => [key, process.env[key]]))
+        },
         // os:require('os'),
     },
 
