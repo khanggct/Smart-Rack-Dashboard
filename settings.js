@@ -100,6 +100,17 @@ async function redirectIfAuthenticated(req, res, next) {
     }
 }
 
+function logout(req, res) {
+    res.clearCookie("firebase_id_token", {
+        httpOnly: true,
+        secure: true,
+        sameSite: "strict",
+        path: "/"
+    });
+
+    return res.redirect("/");
+}
+
 module.exports = {
 
 /*******************************************************************************
@@ -162,6 +173,22 @@ module.exports = {
            password: "$2y$08$8AXI1BU/XJAz.cq1BCbopu4uPnKBDzCMpTxCojMkbF3w5U1iBKswy",
            permissions: "*"
        }]
+    },
+
+    httpAdminMiddleware: (req, res, next) => {
+        if (req.path === "/logout" && req.method === "POST") {
+            res.clearCookie("firebase_id_token", {
+                path: "/",
+                httpOnly: true,
+                sameSite: "lax"
+            });
+
+            return res.status(200).json({
+                success: true
+            });
+        }
+
+        next();
     },
 
     /** The following property can be used to enable HTTPS
@@ -314,12 +341,14 @@ module.exports = {
      */
     //httpStatic: '/home/nol/node-red-static/', //single static source
     httpStatic: [
-    {
-        path: require('path').join(__dirname, 'public'),
-        root: "/",
-        middleware: redirectIfAuthenticated
-    }
-],
+        {
+            path: require('path').join(__dirname, 'public'),
+            root: "/",
+            middleware: redirectIfAuthenticated
+        },
+
+
+    ],
     /**
      *  OR multiple static sources can be created using an array of objects...
      *  Each object can also contain an options object for further configuration.

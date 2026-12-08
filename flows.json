@@ -322,8 +322,8 @@
         "untabbedGroups": "tabs",
         "order": 2,
         "className": "",
-        "visible": "true",
-        "disabled": "false"
+        "visible": true,
+        "disabled": false
     },
     {
         "id": "fb1b0d854eb6fd43",
@@ -370,6 +370,92 @@
         "visible": "true",
         "disabled": "false",
         "groupType": "dialog",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "fa1be4aa4a169549",
+        "type": "ui-group",
+        "name": "Group 16",
+        "page": "8d66d7a9e58359be",
+        "width": 6,
+        "height": 1,
+        "order": 13,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f018f2d93c079a84",
+        "type": "ui-group",
+        "name": "Group 17",
+        "page": "add50c4f16c756c9",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "751e19ed1a5ab281",
+        "type": "ui-page",
+        "name": "Tài khoản",
+        "ui": "ee12acec70bfb2ac",
+        "path": "/page3",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "48f9ccc915c30b7c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "8546b59182fb44c4",
+        "type": "ui-group",
+        "name": "Account",
+        "page": "751e19ed1a5ab281",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
         "keepLoaded": false,
         "tab": ""
     },
@@ -2081,5 +2167,97 @@
         "x": 4800,
         "y": 340,
         "wires": []
+    },
+    {
+        "id": "e6cd1fd56cf6bf79",
+        "type": "http in",
+        "z": "059426315f218c0e",
+        "name": "",
+        "url": "/logout",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 3470,
+        "y": 2700,
+        "wires": [
+            [
+                "3cdb0f0eb5853825",
+                "f9fa94f248f88f98"
+            ]
+        ]
+    },
+    {
+        "id": "3cdb0f0eb5853825",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "function 5",
+        "func": "msg.statusCode = 200;\n\nmsg.headers = {\n    \"Set-Cookie\": \"firebase_id_token=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0\"\n};\n\nmsg.payload = {\n    success: true,\n    message: \"Logout successful\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3660,
+        "y": 2700,
+        "wires": [
+            [
+                "f3a3d41f728a2151"
+            ]
+        ]
+    },
+    {
+        "id": "f3a3d41f728a2151",
+        "type": "http response",
+        "z": "059426315f218c0e",
+        "name": "",
+        "statusCode": "200",
+        "headers": {},
+        "x": 3840,
+        "y": 2700,
+        "wires": []
+    },
+    {
+        "id": "f9fa94f248f88f98",
+        "type": "debug",
+        "z": "059426315f218c0e",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3660,
+        "y": 2780,
+        "wires": []
+    },
+    {
+        "id": "09c2d57f4972fafe",
+        "type": "ui-template",
+        "z": "059426315f218c0e",
+        "group": "8546b59182fb44c4",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div style=\"display: flex; justify-content: flex-start; padding: 8px 0;\">\n        <v-btn\n            color=\"error\"\n            prepend-icon=\"mdi-logout\"\n            :loading=\"loading\"\n            @click=\"handleLogout\"\n        >\n            Đăng xuất\n        </v-btn>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            loading: false\n        }\n    },\n    methods: {\n        async handleLogout() {\n            this.loading = true;\n            try {\n                // 1. Lấy cấu hình Firebase từ endpoint có sẵn trong flow của bạn\n                const res = await fetch('/firebase-config');\n                const config = await res.json();\n\n                // 2. Import Firebase Auth SDK và gọi signOut()\n                const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');\n                const { getAuth, signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');\n\n                const app = getApps().length ? getApps()[0] : initializeApp(config);\n                const auth = getAuth(app);\n                await signOut(auth);\n\n                // 3. Gọi API xóa session/cookie ở server (nếu bạn có dùng cookie bảo vệ /dashboard)\n                await fetch('/logout', { method: 'POST', credentials: 'include' }).catch(() => {});\n\n                // 4. Xóa dữ liệu lưu tạm trên trình duyệt và chuyển về trang đăng nhập\n                localStorage.clear();\n                sessionStorage.clear();\n                window.location.replace('/'); // Đổi '/login' thành đường dẫn trang login của bạn\n            } catch (err) {\n                console.error('Lỗi đăng xuất:', err);\n                this.loading = false;\n            }\n        }\n    }\n}\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 3380,
+        "y": 2580,
+        "wires": [
+            []
+        ]
     }
 ]
