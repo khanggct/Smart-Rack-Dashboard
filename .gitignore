@@ -13,3 +13,26 @@ flows_cred.json
 
 # Auto-generated backup files
 *.backup
+# Hoang: private configuration, QA and generated files
+.env.*
+*.pem
+*.key
+*credentials*.json
+*serviceAccount*.json
+wifi_secrets.h
+build/
+*.bin
+*.elf
+*.map
+/tests/
+/tools/qa-*.js
+/tools/seed-*.js
+/tools/migrate-*.js
+/shared/db/qa-guard.js
+/node-red/flows/flows-main-merged-candidate.json
+coverage/
+logs/
+*.log
+/tmp/
+/.local/
+/node-red/examples/

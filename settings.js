@@ -649,6 +649,7 @@ module.exports = {
      *    global.get("os")
      */
     functionGlobalContext: {
+        ...require("./node-red/settings-hoang.fragment").createHoangNodeRedGlobals(),
         // os:require('os'),
     },
 

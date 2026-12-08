@@ -1,6 +1,11 @@
+#include "fan_control.h"
+
 void setup() {
-  // put your setup code here, to run once:
+  // Initialize fan relay OFF before Serial, Wi-Fi, or MQTT.
+  setupFanRelayEarly();
+
   Serial.begin(115200);
+  setupFanTopics();
   setupWifi();
   setupMqtt();
   setupMfrc();
@@ -8,9 +13,8 @@ void setup() {
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
   loopWifi();
   loopMqtt();
   loopMfrc();
-//  loopServo();
+  // loopServo();
 }

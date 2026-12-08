@@ -570,15 +570,15 @@
         "category": "topic",
         "categoryType": "msg",
         "xAxisLabel": "Thời gian đã lưu cùng số đo",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "msg",
         "xAxisType": "time",
         "xAxisFormat": "",
         "xAxisFormatType": "auto",
         "xmin": "",
         "xmax": "",
         "yAxisLabel": "Giá trị nhiệt độ",
-        "yAxisProperty": "payload",
+        "yAxisProperty": "y",
         "yAxisPropertyType": "msg",
         "ymin": "",
         "ymax": "",
@@ -648,7 +648,9 @@
         "x": 3110,
         "y": 1340,
         "wires": [
-            []
+            [
+                "hoang-nc5-query"
+            ]
         ]
     },
     {
@@ -679,7 +681,9 @@
         "x": 3390,
         "y": 1340,
         "wires": [
-            []
+            [
+                "hoang-nc5-query"
+            ]
         ]
     },
     {
@@ -716,7 +720,9 @@
         "x": 3660,
         "y": 1340,
         "wires": [
-            []
+            [
+                "hoang-nc5-query"
+            ]
         ]
     },
     {
@@ -735,32 +741,26 @@
         "title": "gauge",
         "alwaysShowTitle": false,
         "floatingTitlePosition": "top-left",
-        "units": "units",
+        "units": "°C",
         "icon": "",
         "prefix": "",
         "suffix": "",
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
+                "color": "#5cd65c"
             },
             {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
+                "from": "30",
+                "color": "#ffc800"
             },
             {
-                "from": "7",
-                "color": "#ea5353",
-                "text": "",
-                "textType": "label"
+                "from": "40",
+                "color": "#ea5353"
             }
         ],
         "min": 0,
-        "max": 10,
+        "max": 60,
         "sizeThickness": 16,
         "sizeGap": 4,
         "sizeKeyThickness": 8,
@@ -881,7 +881,7 @@
         "y": 1480,
         "wires": [
             [
-                "c9c0dd6e38853dd0"
+                "hoang-cb1-settings"
             ]
         ]
     },
@@ -937,7 +937,9 @@
         "x": 3270,
         "y": 1560,
         "wires": [
-            []
+            [
+                "hoang-cb1-settings"
+            ]
         ]
     },
     {
@@ -992,7 +994,9 @@
         "x": 3270,
         "y": 1600,
         "wires": [
-            []
+            [
+                "hoang-cb1-settings"
+            ]
         ]
     },
     {
@@ -1029,7 +1033,9 @@
         "x": 3070,
         "y": 1700,
         "wires": [
-            []
+            [
+                "hoang-cb1-settings"
+            ]
         ]
     },
     {
@@ -1068,7 +1074,7 @@
         "y": 1740,
         "wires": [
             [
-                "e9d72005fb2b1f87"
+                "hoang-cb1-manual"
             ]
         ]
     },
@@ -1490,32 +1496,26 @@
         "title": "gauge",
         "alwaysShowTitle": false,
         "floatingTitlePosition": "top-left",
-        "units": "units",
+        "units": "°C",
         "icon": "",
         "prefix": "",
         "suffix": "",
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
+                "color": "#5cd65c"
             },
             {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
+                "from": "30",
+                "color": "#ffc800"
             },
             {
-                "from": "7",
-                "color": "#ea5353",
-                "text": "",
-                "textType": "label"
+                "from": "40",
+                "color": "#ea5353"
             }
         ],
         "min": 0,
-        "max": 10,
+        "max": 60,
         "sizeThickness": 16,
         "sizeGap": 4,
         "sizeKeyThickness": 8,
@@ -1545,8 +1545,7 @@
         "y": 1100,
         "wires": [
             [
-                "1b792726de0b1059",
-                "c31fb0f9dce9b6df"
+                "hoang-nc4-ingest"
             ]
         ]
     },
@@ -1713,7 +1712,9 @@
             [
                 "1681883e46037614"
             ]
-        ]
+        ],
+        "d": true,
+        "disabled": true
     },
     {
         "id": "1681883e46037614",
@@ -2664,5 +2665,369 @@
         "x": 2400,
         "y": 1000,
         "wires": []
+    },
+    {
+        "id": "hoang-mqtt-temp-contract-in",
+        "type": "mqtt in",
+        "z": "059426315f218c0e",
+        "name": "NC4 MQTT Telemetry",
+        "topic": "smart-rack/+/+/telemetry/temperature",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "cc2e6a8e86f3633d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2170,
+        "y": 1050,
+        "wires": [
+            [
+                "hoang-nc4-ingest"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-nc4-ingest",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "NC4: Validate, Normalize & Save Temperature",
+        "func": "const rt = global.get(\"hoangRuntime\");\nif (!rt) {\n  node.error(\"hoangRuntime chua duoc nap trong settings.js\", msg);\n  return [null, null];\n}\n\nconst res = await rt.ingestTemperature(msg.payload);\nif (res.numericTemperatureC === null || !res.reading) {\n  node.warn(\"NC4 bo qua payload nhiet do khong hop le: \" + (res.errors || []).join(\"; \"));\n  return [null, null];\n}\n\nif (!res.ok) {\n  node.error(\"NC4 loi luu MongoDB: \" + (res.message || res.errorCode), msg);\n}\n\nreturn [\n  { payload: res.numericTemperatureC, topic: \"temperature\" },\n  { payload: res.reading, topic: \"temperature.reading\" }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2510,
+        "y": 1080,
+        "wires": [
+            [
+                "1b792726de0b1059",
+                "c31fb0f9dce9b6df"
+            ],
+            [
+                "hoang-cb1-auto"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-cb1-init-inject",
+        "type": "inject",
+        "z": "059426315f218c0e",
+        "name": "CB1 Startup Sync",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.8",
+        "topic": "cb1.init",
+        "payload": "init",
+        "payloadType": "str",
+        "x": 2770,
+        "y": 1440,
+        "wires": [
+            [
+                "hoang-cb1-init"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-cb1-ui-connect",
+        "type": "ui-control",
+        "z": "059426315f218c0e",
+        "name": "CB1 Dashboard Connect Sync",
+        "ui": "ee12acec70bfb2ac",
+        "events": "connect",
+        "outputs": 1,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 2760,
+        "y": 1400,
+        "wires": [
+            [
+                "hoang-cb1-init"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-cb1-init",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "CB1: Load Settings & Register Timeout Listener",
+        "func": "const rt = global.get(\"hoangRuntime\");\nconst fanRt = global.get(\"fanRuntime\");\nif (!rt || !fanRt) {\n  node.error(\"Thieu hoangRuntime/fanRuntime trong global context\", msg);\n  return null;\n}\n\nconst res = await rt.getFanSettings();\nif (!res.ok || !res.settings) {\n  node.error(\"Khong doc duoc device_settings: \" + (res.message || res.errorCode), msg);\n  return null;\n}\n\nconst fan = res.settings.fan;\nconst isAuto = fan.mode === \"auto\";\nconst status = fanRt.getUiStatus();\n\n// Cap nhat draft mac dinh cho client moi ket noi neu chua nhap\nconst clientId = (msg._client && msg._client.socketId) || null;\nif (clientId) {\n  const existing = fanRt.getClientDraft(clientId);\n  fanRt.setClientDraft(clientId, {\n    mode: existing.mode || fan.mode,\n    onDraft: existing.onDraft !== undefined ? existing.onDraft : fan.onThresholdC,\n    offDraft: existing.offDraft !== undefined ? existing.offDraft : fan.offThresholdC\n  });\n}\n\nreturn [\n  { payload: isAuto ? \"option_0\" : \"option_1\", _client: msg._client },\n  { payload: fan.onThresholdC, enabled: isAuto, _client: msg._client },\n  { payload: fan.offThresholdC, enabled: isAuto, _client: msg._client },\n  { enabled: isAuto, _client: msg._client },\n  { enabled: !isAuto, _client: msg._client },\n  { payload: status.label }\n];",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "const rt = global.get(\"hoangRuntime\");\nconst fanRt = global.get(\"fanRuntime\");\nif (fanRt) {\n  fanRt.setTimeoutListener(async (ev) => {\n    if (rt && ev && ev.activityEvent) {\n      await rt.recordActivityEvent(ev.activityEvent).catch((err) => node.error(err.message));\n    }\n    node.send([\n      null, null, null, null, null,\n      { payload: ev.uiStatus ? ev.uiStatus.label : \"Quạt quá hạn phản hồi\" }\n    ]);\n  });\n}",
+        "finalize": "const fanRt = global.get(\"fanRuntime\");\nif (fanRt) {\n  fanRt.setTimeoutListener(null);\n}",
+        "libs": [],
+        "x": 3060,
+        "y": 1410,
+        "wires": [
+            [
+                "34b17d099e7790d1"
+            ],
+            [
+                "ac7d36c6de1bf20a"
+            ],
+            [
+                "2b824e5aa7ba9e05"
+            ],
+            [
+                "87e4f4e0ae3c5656"
+            ],
+            [
+                "a3c61b64edc85e5b"
+            ],
+            [
+                "c0fef54d59735054"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-cb1-settings",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "CB1: Per-Client Draft & Save device_settings",
+        "func": "const rt = global.get(\"hoangRuntime\");\nconst fanRt = global.get(\"fanRuntime\");\nif (!rt || !fanRt) return null;\n\nconst clientId = (msg._client && msg._client.socketId) || \"default\";\nconst draft = fanRt.getClientDraft(clientId);\n\nif (msg.topic === \"fan.mode\") {\n  const mode = msg.payload === \"option_0\" ? \"auto\" : (msg.payload === \"option_1\" ? \"manual\" : null);\n  if (!mode) return null;\n  fanRt.setClientDraft(clientId, { mode });\n  // Khi chuyen sang manual, luu ngay che do moi de evaluation khop voi DB\n  if (mode === \"manual\") {\n    const cur = await rt.getFanSettings();\n    const baseFan = cur.ok && cur.settings ? cur.settings.fan : rt.defaults.fanDefaults;\n    const saved = await rt.saveFanSettings({\n      mode: \"manual\",\n      onThresholdC: draft.onDraft !== undefined ? Number(draft.onDraft) : baseFan.onThresholdC,\n      offThresholdC: draft.offDraft !== undefined ? Number(draft.offDraft) : baseFan.offThresholdC\n    });\n    if (!saved.ok) {\n      return [null, { payload: \"Lỗi lưu chế độ Manual: \" + (saved.errors || [saved.message]).join(\", \"), _client: msg._client }];\n    }\n    return [null, { payload: \"Đã chuyển quạt sang chế độ Manual\", _client: msg._client }];\n  }\n  return null;\n}\n\nif (msg.topic === \"fan.onDraft\") {\n  const val = Number(msg.payload);\n  if (Number.isFinite(val)) fanRt.setClientDraft(clientId, { onDraft: val });\n  return null;\n}\n\nif (msg.topic === \"fan.offDraft\") {\n  const val = Number(msg.payload);\n  if (Number.isFinite(val)) fanRt.setClientDraft(clientId, { offDraft: val });\n  return null;\n}\n\nif (msg.topic === \"fan.save\") {\n  const cur = await rt.getFanSettings();\n  const baseFan = cur.ok && cur.settings ? cur.settings.fan : rt.defaults.fanDefaults;\n  const mode = draft.mode || \"auto\";\n  const onThresholdC = draft.onDraft !== undefined ? Number(draft.onDraft) : baseFan.onThresholdC;\n  const offThresholdC = draft.offDraft !== undefined ? Number(draft.offDraft) : baseFan.offThresholdC;\n  const saved = await rt.saveFanSettings({ mode, onThresholdC, offThresholdC });\n  if (!saved.ok) {\n    return [null, { payload: \"Cấu hình không hợp lệ: \" + (saved.errors || [saved.message]).join(\"; \"), _client: msg._client }];\n  }\n  return [\n    { payload: saved.settings.fan.mode === \"auto\" ? \"option_0\" : \"option_1\" },\n    { payload: `Đã lưu cấu hình quạt (${saved.settings.fan.mode}: bật >= ${onThresholdC}°C, tắt <= ${offThresholdC}°C)`, _client: msg._client }\n  ];\n}\n\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3560,
+        "y": 1620,
+        "wires": [
+            [
+                "34b17d099e7790d1"
+            ],
+            [
+                "hoang-ui-notify"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-cb1-manual",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "CB1: Manual Fan Command",
+        "func": "const rt = global.get(\"hoangRuntime\");\nconst fanRt = global.get(\"fanRuntime\");\nif (!rt || !fanRt) return null;\n\nconst desiredState = String(msg.payload || \"\").trim().toLowerCase();\nconst settingsRes = await rt.getFanSettings();\nif (!settingsRes.ok || !settingsRes.settings) {\n  return [null, null, { payload: \"Không đọc được cấu hình quạt từ Atlas\", _client: msg._client }];\n}\n\nconst cmdRes = fanRt.requestManualCommand({\n  desiredState,\n  settings: settingsRes.settings\n});\n\nif (!cmdRes.ok) {\n  return [null, null, { payload: \"Không thể gửi lệnh quạt: \" + (cmdRes.errors || [cmdRes.errorCode]).join(\"; \"), _client: msg._client }];\n}\n\nnode.send([{ topic: cmdRes.topic, payload: cmdRes.commandPayload }, { payload: cmdRes.uiStatus.label }, null]);\nconst evRes = await rt.recordActivityEvent(cmdRes.activityEventRequested);\nif (!evRes.ok) {\n  node.error(\"Khong ghi duoc activity_event fan.command.requested: \" + (evRes.message || evRes.errorCode), msg);\n}\n\nreturn null;",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3320,
+        "y": 1740,
+        "wires": [
+            [
+                "hoang-mqtt-fan-command"
+            ],
+            [
+                "c0fef54d59735054"
+            ],
+            [
+                "hoang-ui-notify"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-cb1-auto",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "CB1: Auto Fan Evaluation",
+        "func": "const rt = global.get(\"hoangRuntime\");\nconst fanRt = global.get(\"fanRuntime\");\nif (!rt || !fanRt || !msg.payload) return null;\nif (msg.payload.environment !== rt.defaults.environment || msg.payload.deviceId !== rt.defaults.deviceId) {\n  node.warn(\"Ignoring temperature from another device/environment\");\n  return null;\n}\n\nconst settingsRes = await rt.getFanSettings({\n  environment: msg.payload.environment,\n  deviceId: msg.payload.deviceId\n});\nif (!settingsRes.ok || !settingsRes.settings) return null;\n\nconst autoRes = fanRt.evaluateAutoTemperature({\n  temperatureC: msg.payload.temperatureC,\n  measuredAt: msg.payload.measuredAt,\n  settings: settingsRes.settings\n});\n\nif (!autoRes.dispatched) {\n  return null;\n}\n\nnode.send([{ topic: autoRes.topic, payload: autoRes.commandPayload }, { payload: autoRes.uiStatus.label }]);\nconst evRes = await rt.recordActivityEvent(autoRes.activityEventRequested);\nif (!evRes.ok) {\n  node.error(\"Khong ghi duoc activity_event auto requested: \" + (evRes.message || evRes.errorCode), msg);\n}\n\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2820,
+        "y": 1090,
+        "wires": [
+            [
+                "hoang-mqtt-fan-command"
+            ],
+            [
+                "c0fef54d59735054"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-mqtt-fan-command",
+        "type": "mqtt out",
+        "z": "059426315f218c0e",
+        "name": "CB1 MQTT Command Out",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cc2e6a8e86f3633d",
+        "x": 3650,
+        "y": 1730,
+        "wires": []
+    },
+    {
+        "id": "hoang-mqtt-fan-ack",
+        "type": "mqtt in",
+        "z": "059426315f218c0e",
+        "name": "CB1 MQTT ACK In",
+        "topic": "smart-rack/+/+/ack/fan",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "cc2e6a8e86f3633d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2800,
+        "y": 1810,
+        "wires": [
+            [
+                "hoang-cb1-ack"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-cb1-ack",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "CB1: Handle ESP32 ACK & Log Event",
+        "func": "const rt = global.get(\"hoangRuntime\");\nconst fanRt = global.get(\"fanRuntime\");\nif (!rt || !fanRt) return null;\n\nconst ackRes = fanRt.handleAck(msg.payload);\nif (!ackRes.ok) {\n  node.warn(\"Bo qua ACK khong khop/khong hop le: \" + (ackRes.errors || [ackRes.errorCode]).join(\"; \"));\n  return null;\n}\n\nconst evRes = await rt.recordActivityEvent(ackRes.activityEventAcknowledged);\nif (!evRes.ok) {\n  node.error(\"Khong ghi duoc activity_event acknowledged: \" + (evRes.message || evRes.errorCode), msg);\n}\n\n// Cap nhat bang su kien gan nhat (24h qua)\nconst now = new Date();\nconst from = new Date(now.getTime() - 24 * 60 * 60 * 1000);\nconst hist = await rt.getActivityHistory({ from, to: now, limit: 50 });\nconst tableMsg = hist.ok ? { payload: hist.tableRows, action: \"replace\" } : null;\n\nreturn [\n  { payload: ackRes.uiStatus.label },\n  tableMsg\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3110,
+        "y": 1810,
+        "wires": [
+            [
+                "c0fef54d59735054"
+            ],
+            [
+                "6187dee64b6020a4"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-mqtt-status-watch",
+        "type": "status",
+        "z": "059426315f218c0e",
+        "name": "CB1 Watch Broker Status",
+        "scope": [
+            "hoang-mqtt-fan-command",
+            "hoang-mqtt-fan-ack"
+        ],
+        "x": 3420,
+        "y": 1810,
+        "wires": [
+            [
+                "hoang-mqtt-status-fn"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-mqtt-status-fn",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "CB1: Sync Broker Connected Flag",
+        "func": "const fanRt = global.get(\"fanRuntime\");\nif (!fanRt || !msg.status) return null;\nconst text = String(msg.status.text || \"\").toLowerCase();\nif (text.includes(\"connected\") && !text.includes(\"dis\")) {\n  fanRt.setBrokerConnected(true);\n} else if (text.includes(\"disconnected\") || text.includes(\"connecting\")) {\n  fanRt.setBrokerConnected(false);\n}\nreturn null;",
+        "outputs": 0,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3680,
+        "y": 1810,
+        "wires": []
+    },
+    {
+        "id": "hoang-nc5-query",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "NC5: Per-Client Range & Query History",
+        "func": "const rt = global.get(\"hoangRuntime\");\nconst fanRt = global.get(\"fanRuntime\");\nif (!rt || !fanRt) return null;\n\nconst clientId = (msg._client && msg._client.socketId) || \"default\";\nif (msg.topic === \"from\") {\n  fanRt.setClientDraft(clientId, { from: msg.payload });\n  return null;\n}\nif (msg.topic === \"to\") {\n  fanRt.setClientDraft(clientId, { to: msg.payload });\n  return null;\n}\n\nconst draft = fanRt.getClientDraft(clientId);\nconst [tempRes, actRes] = await Promise.all([\n  rt.getTemperatureHistory({ from: draft.from, to: draft.to }),\n  rt.getActivityHistory({ from: draft.from, to: draft.to, limit: 100 })\n]);\n\nif (!tempRes.ok) {\n  return [null, null, { payload: \"Khoảng thời gian chưa hợp lệ: \" + (tempRes.errors || [tempRes.message]).join(\"; \"), _client: msg._client }];\n}\n\nconst chartMsg = {\n  topic: \"Nhiệt độ (°C)\",\n  action: \"replace\",\n  payload: tempRes.chartPoints,\n  _client: msg._client\n};\n\nconst tableMsg = actRes.ok\n  ? { payload: actRes.tableRows, action: \"replace\", _client: msg._client }\n  : null;\n\nconst notifyMsg = tempRes.empty\n  ? { payload: \"Không có dữ liệu nhiệt độ trong khoảng thời gian này.\", _client: msg._client }\n  : null;\n\nreturn [chartMsg, tableMsg, notifyMsg];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3420,
+        "y": 1380,
+        "wires": [
+            [
+                "699c459834803c6e"
+            ],
+            [
+                "6187dee64b6020a4"
+            ],
+            [
+                "hoang-ui-notify"
+            ]
+        ]
+    },
+    {
+        "id": "hoang-ui-notify",
+        "type": "ui-notification",
+        "z": "059426315f218c0e",
+        "ui": "ee12acec70bfb2ac",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "4",
+        "showCountdown": true,
+        "outputs": 0,
+        "allowDismiss": true,
+        "dismissText": "Đóng",
+        "allowConfirm": false,
+        "confirmText": "Xác nhận",
+        "raw": false,
+        "className": "",
+        "name": "Hoàng UI Toast",
+        "x": 3860,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "hoang-nc11-adapter",
+        "type": "ui-template",
+        "group": "7fe8289be75ebdc4",
+        "page": "",
+        "ui": "",
+        "name": "NC11 Socket.IO Adapter",
+        "order": 2,
+        "width": "3",
+        "height": "2",
+        "head": "",
+        "format": "<template>\n  <div class=\"nc11-card\">\n    <div class=\"nc11-row\">\n      <span class=\"nc11-label\">Dự đoán +5 phút</span>\n      <span class=\"nc11-badge\" :class=\"badgeClass\">{{ statusLabel }}</span>\n    </div>\n    <div class=\"nc11-value\">{{ displayTemp }}</div>\n    <div class=\"nc11-meta\">{{ metaText }}</div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      workerUrl: 'http://localhost:3001',\n      prediction: null,\n      connected: false,\n      isExpired: false,\n      lastSentGaugeValue: undefined,\n      socket: null,\n      expiryTimer: null\n    };\n  },\n  computed: {\n    displayTemp() {\n      if (!this.prediction || this.prediction.status !== 'ok' || this.isExpired) {\n        return '-- °C';\n      }\n      return `${this.prediction.predictedTemperatureC.toFixed(1)} °C`;\n    },\n    statusLabel() {\n      if (!this.connected && !this.prediction) return 'Đang kết nối';\n      if (!this.prediction) return 'Đang chờ';\n      if (this.isExpired) return 'Hết hạn';\n      const map = {\n        ok: 'Hợp lệ',\n        insufficient_data: 'Thiếu mẫu (<30)',\n        stale_data: 'Dữ liệu cũ',\n        error: 'Lỗi dịch vụ'\n      };\n      return map[this.prediction.status] || this.prediction.status;\n    },\n    badgeClass() {\n      if (this.isExpired || !this.prediction || this.prediction.status !== 'ok') return 'nc11-warn';\n      return 'nc11-ok';\n    },\n    metaText() {\n      if (!this.prediction) return 'Chưa nhận dữ liệu từ AI Worker.';\n      if (this.isExpired) {\n        return `Dự đoán cũ (đến ${this.formatLocalTime(this.prediction.predictedFor)}) đã hết hạn.`;\n      }\n      if (this.prediction.status === 'ok') {\n        return `Cho lúc ${this.formatLocalTime(this.prediction.predictedFor)} (${this.prediction.sampleCount} mẫu)`;\n      }\n      return this.prediction.message || `Trạng thái: ${this.prediction.status}`;\n    }\n  },\n  mounted() {\n    this.loadSocketIoAndConnect();\n    this.expiryTimer = setInterval(() => this.refreshExpiry(), 10000);\n  },\n  unmounted() {\n    if (this.expiryTimer) clearInterval(this.expiryTimer);\n    if (this.socket) {\n      this.socket.removeAllListeners();\n      this.socket.disconnect();\n      this.socket = null;\n    }\n  },\n  methods: {\n    formatLocalTime(iso) {\n      if (!iso) return '--:--';\n      return new Date(iso).toLocaleTimeString('vi-VN', {\n        timeZone: 'Asia/Ho_Chi_Minh',\n        hour: '2-digit',\n        minute: '2-digit'\n      });\n    },\n    syncGauge() {\n      if (this.prediction && this.prediction.status === 'ok' && !this.isExpired && typeof this.prediction.predictedTemperatureC === 'number') {\n        const rounded = Number(this.prediction.predictedTemperatureC.toFixed(1));\n        if (this.lastSentGaugeValue !== rounded) {\n          this.lastSentGaugeValue = rounded;\n          this.send({ payload: rounded, topic: 'prediction' });\n        }\n      } else if (this.lastSentGaugeValue !== null) {\n        this.lastSentGaugeValue = null;\n        this.send({ payload: null, topic: 'prediction' });\n      }\n    },\n    refreshExpiry() {\n      if (!this.prediction || !this.prediction.predictedFor) {\n        this.isExpired = false;\n      } else {\n        this.isExpired = Date.now() > Date.parse(this.prediction.predictedFor);\n      }\n      this.syncGauge();\n    },\n    connectSocket() {\n      if (!window.io || this.socket) return;\n      this.socket = window.io(this.workerUrl, { transports: ['polling', 'websocket'] });\n      this.socket.on('connect', () => { this.connected = true; });\n      this.socket.on('disconnect', () => { this.connected = false; });\n      this.socket.on('prediction:update', (payload) => {\n        this.prediction = payload;\n        this.refreshExpiry();\n      });\n    },\n    loadSocketIoAndConnect() {\n      if (window.io) {\n        this.connectSocket();\n        return;\n      }\n      const script = document.createElement('script');\n      script.src = `${this.workerUrl}/socket.io/socket.io.js`;\n      script.onload = () => this.connectSocket();\n      document.head.appendChild(script);\n    }\n  }\n};\n</script>\n\n<style>\n.nc11-card { padding: 8px 10px; border: 1px solid #d9d9e0; border-radius: 6px; font-family: Arial, sans-serif; }\n.nc11-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }\n.nc11-label { font-size: 13px; font-weight: 600; color: #334155; }\n.nc11-badge { font-size: 11px; padding: 2px 6px; border-radius: 4px; }\n.nc11-ok { background: #dcfce7; color: #166534; }\n.nc11-warn { background: #fef3c7; color: #92400e; }\n.nc11-value { font-size: 24px; font-weight: 700; color: #0d74ce; margin-bottom: 4px; }\n.nc11-meta { font-size: 12px; color: #64748b; }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": false,
+        "resendOnRefresh": false,
+        "templateScope": "local",
+        "className": "",
+        "x": 3150,
+        "y": 1300,
+        "wires": [
+            [
+                "2c15880113852515"
+            ]
+        ],
+        "z": "059426315f218c0e"
     }
 ]

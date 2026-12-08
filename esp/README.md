@@ -21,13 +21,13 @@ MQTT reconnect dùng lịch retry 5 giây, bỏ vòng while/delay vô hạn; l�
 - Cài ESP32 Arduino core, PubSubClient 2.8.x và ArduinoJson 7.x.
 - Copy wifi_secrets.h.example thành wifi_secrets.h tại thư mục sketch rồi điền SSID/password riêng. File thật phải được ignore, không gửi credential vào chat/GitHub.
 - Chốt SMART_RACK_ENV và SMART_RACK_DEVICE_ID trong fan_control.h giống backend. GPIO33 chỉ do module quạt sở hữu.
-- Bản độc lập gồm main controller + fan_control.h/ino + mqtt_control.ino + wifi_control.ino. Khi dùng Arduino IDE, thư mục sketch phải cùng tên file main. Bản export có sẵn fan_controller/fan_controller.ino đúng quy ước này.
-- Biên dịch ví dụ cho ESP32 Dev Module cổ điển: arduino-cli compile --fqbn esp32:esp32:esp32 <thu-muc-fan_controller>. Chọn đúng board thực tế nếu khác, không dùng board ESP32-C3 chỉ vì tên gần giống.
+- Bản tích hợp nhóm nằm trực tiếp trong esp/: giữ esp.ino cùng tên thư mục, kèm các module quạt/MQTT/Wi-Fi và RFID/servo hiện có.
+- Biên dịch ví dụ cho ESP32 Dev Module cổ điển: arduino-cli compile --fqbn esp32:esp32:esp32 <thu-muc-esp>. Chọn đúng board thực tế nếu khác, không dùng board ESP32-C3 chỉ vì tên gần giống.
 - Upload lên cổng USB đúng board, kiểm tra GPIO/mạch thật. Không có thao tác upload nào được chạy từ agent trong lượt này.
 
 ## Ghép firmware nhóm
 
-Copy fan_control.h và fan_control.ino vào esp/. Ghép thay đổi mqtt_control.ino và wifi_control.ino có review, không tạo client/setup/loop thứ hai. Mẫu esp.ino gọi setupFanRelayEarly đầu tiên, setupFanTopics trước setupMqtt, và giữ các lời gọi RFID/servo của Khang. loopMqtt gọi loopFanModule để flush ACK. Không copy mẫu esp.ino sang sketch quạt độc lập nếu thiếu setupMfrc/setupServo/loopMfrc.
+Module quạt đã nằm trong esp/. esp.ino khởi tạo relay trước Wi-Fi/MQTT và giữ setupMfrc/setupServo/loopMfrc của nhóm. Chỉ dùng một MQTT client và một setup/loop; loopMqtt gọi loopFanModule để gửi lại ACK. Không copy thêm bản standalone hoặc team-module vào đây.
 
 Không sửa việc chuyển UID hoặc chính sách servo trong lượt này; phần đó của Khang.
 

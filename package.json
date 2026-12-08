@@ -4,10 +4,24 @@
     "version": "0.0.1",
     "private": true,
     "dependencies": {
-        "@flowfuse/node-red-dashboard": "~1.38.0",
         "dotenv": "^18.0.10",
+        "mongodb": "^7.9.1",
+        "socket.io": "^4.8.4",
+        "@flowfuse/node-red-dashboard": "~1.38.0",
         "jose": "^6.3.0",
         "node-red-contrib-cloud-firebase-auth": "~0.2.0",
         "node-red-node-email": "^5.2.5"
+    },
+    "type": "commonjs",
+    "engines": {
+        "node": ">=20.19.0"
+    },
+    "scripts": {
+        "check:env": "node tools/check-env.js",
+        "dev:ai": "node ai-worker/src/index.js",
+        "db:check": "node tools/check-db.js",
+        "db:indexes": "node tools/ensure-indexes.js",
+        "predict:once": "node tools/predict-once.js",
+        "check:ai-db": "node tools/check-ai-db.js"
     }
 }
