@@ -1,16 +1,30 @@
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include <math.h>
+
+WiFiClient wifiClient;
+PubSubClient mqttClient(wifiClient);
+
+// Du lieu dung chung giua cam bien, LCD va MQTT.
+float C_degree = NAN;
+float F_degree = NAN;
+String temp_status = "Chua co du lieu";
+
 void setup() {
-  // put your setup code here, to run once:
   Serial.begin(115200);
-  setupWifi();
-  setupMqtt();
+  setupBuzzer();
+  setupTemperature();
+  setupLcd();
   setupMfrc();
   setupServo();
+  setupWifi();
+  setupMqtt();
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
   loopWifi();
   loopMqtt();
+  loopTemperature();
+  loopBuzzer();
   loopMfrc();
-//  loopServo();
 }

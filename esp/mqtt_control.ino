@@ -1,47 +1,52 @@
-#include <PubSubClient.h>
-#include <WiFi.h>
-
-const char* mqttServer = "broker.hivemq.com";
-const uint16_t mqttPort = 1883;
-
-WiFiClient wifiClient;
-PubSubClient mqttClient(wifiClient);
-
-void mqttConnect() {
-  while(!mqttClient.connected()) {
-    Serial.println("Attempting MQTT connection...");
-    String clientId = "ESP32Client-" + String(random(0xffff), HEX);
-    if(mqttClient.connect(clientId.c_str())) {
-      Serial.println("connected");
-      // subscribe topic here
-    }
-    else {
-      Serial.print(mqttClient.state());
-      Serial.println("try again in 5 seconds");
-      delay(5000);
-    }
-  }
-}
-
+const char* MQTT_SERVER = "broker.hivemq.com";
+const uint16_t MQTT_PORT = 1883;
+const char* TOPIC_TEMPERATURE = "smart-rack/temperature";
+const char* TOPIC_STATUS = "smart-rack/status";
+const char* TOPIC_BUZZER = "smart-rack/buzzer";
+const char* TOPIC_RFID = "smart-rack/data/rfid-uid";
+unsigned long lastMqttRetryAt = 0;
+bool mqttAttempted = false;
+String mqttClientId;
 
 void callback(char* topic, byte* message, unsigned int length) {
-  Serial.println(topic);
-  String msg;
-  for(int i=0; i<length; i++) {
-    msg += (char)message[i];
-  }
-  Serial.println(msg);
+  String command;
+  for (unsigned int i = 0; i < length; i++) command += (char)message[i];
+  if (String(topic) == TOPIC_BUZZER) controlBuzzer(command);
 }
 
 void setupMqtt() {
-  mqttClient.setServer(mqttServer, mqttPort);
+  mqttClient.setServer(MQTT_SERVER, MQTT_PORT);
   mqttClient.setCallback(callback);
-  mqttClient.setKeepAlive(90);  
+  mqttClient.setKeepAlive(15);
+  mqttClient.setSocketTimeout(2);
+  mqttClientId = "rack-" + WiFi.macAddress();
 }
 
 void loopMqtt() {
-  if(!mqttClient.connected()) {
-    mqttConnect();
+  if (WiFi.status() != WL_CONNECTED) {
+    wifiClient.stop();
+    return;
   }
-  mqttClient.loop();
+  if (isWifiConnecting()) return;
+  if (mqttClient.connected()) {
+    mqttClient.loop();
+    return;
+  }
+
+  // Thu lai moi 5 giay, khong dung while cho ket noi.
+  if (mqttAttempted && millis() - lastMqttRetryAt < 5000) return;
+  mqttAttempted = true;
+  lastMqttRetryAt = millis();
+  if (!mqttClient.connect(mqttClientId.c_str(), TOPIC_STATUS, 1, true, "offline")) {
+    Serial.print("Loi MQTT: ");
+    Serial.println(mqttClient.state());
+    return;
+  }
+
+  if (!mqttClient.subscribe(TOPIC_BUZZER, 1) ||
+      !mqttClient.publish(TOPIC_STATUS, "online", true)) {
+    wifiClient.stop();
+    return;
+  }
+  Serial.println("Da ket noi HiveMQ.");
 }

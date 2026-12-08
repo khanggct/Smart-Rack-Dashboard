@@ -1,14 +1,8 @@
 #include <ESP32Servo.h>
 
+const int SERVO_PIN = 4;
 Servo servo;
 
 void setupServo() {
-  servo.attach(4);
-}
-
-void loopServo() {
-  servo.write(90);
-  delay(1000);
-  servo.write(0);
-  delay(1000);
+  servo.attach(SERVO_PIN);
 }
