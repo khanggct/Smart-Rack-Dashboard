@@ -7,6 +7,7 @@
         "@flowfuse/node-red-dashboard": "~1.38.0",
         "dotenv": "^18.0.10",
         "jose": "^6.3.0",
-        "node-red-contrib-cloud-firebase-auth": "~0.2.0"
+        "node-red-contrib-cloud-firebase-auth": "~0.2.0",
+        "node-red-node-email": "^5.2.5"
     }
 }
