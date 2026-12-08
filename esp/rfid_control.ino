@@ -22,6 +22,6 @@ void loopMfrc() {
   
   memcpy(&uid, mfrc.uid.uidByte, mfrc.uid.size);
   Serial.println (uid);
-  mqttClient.publish("smart-track/data/rfid-uid", String(uid).c_str());
+  mqttClient.publish("smart-rack/data/rfid-uid", String(uid).c_str());
   mfrc.PICC_HaltA();
 }

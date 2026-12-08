@@ -1,7 +1,7 @@
 #include <PubSubClient.h>
 #include <WiFi.h>
 
-const char* mqttServer = "uee61e0f.ala.asia-southeast1.emqxsl.com";
+const char* mqttServer = "broker.hivemq.com";
 const uint16_t mqttPort = 8883;
 
 WiFiClient wifiClient;

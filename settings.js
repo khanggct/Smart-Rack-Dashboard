@@ -175,22 +175,6 @@ module.exports = {
        }]
     },
 
-    httpAdminMiddleware: (req, res, next) => {
-        if (req.path === "/logout" && req.method === "POST") {
-            res.clearCookie("firebase_id_token", {
-                path: "/",
-                httpOnly: true,
-                sameSite: "lax"
-            });
-
-            return res.status(200).json({
-                success: true
-            });
-        }
-
-        next();
-    },
-
     /** The following property can be used to enable HTTPS
      * This property can be either an object, containing both a (private) key
      * and a (public) certificate, or a function that returns such an object.
