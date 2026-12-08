@@ -40,3 +40,6 @@ logs/
 # Local-only QA and operational utilities
 /tools/
 /AI-WORKER.md
+
+# Private Node-RED drafts, exports and integration notes
+/node-red/

@@ -1,5 +1,5 @@
 const crypto = require('node:crypto');
-const { evaluateAutoFan, evaluateManualFanCommand } = require('../../shared/logic/fan-control');
+const { evaluateAutoFan, evaluateManualFanCommand } = require('../logic/fan-control');
 
 const DEFAULT_COMMAND_TIMEOUT_MS = 5000;
 const DEFAULT_FRESHNESS_SEC = 60;

@@ -1,20 +1,20 @@
 const crypto = require('node:crypto');
 const path = require('node:path');
 const { MongoClient } = require('mongodb');
-const { loadEnvFile, validateConfig } = require('../../shared/config/env');
-const { getMongoConfig } = require('../../shared/db/client');
+const { loadEnvFile, validateConfig } = require('../config/env');
+const { getMongoConfig } = require('../db/client');
 const {
   saveTemperatureReading,
   saveActivityEvent,
   getDeviceSettings,
   upsertDeviceSettings
-} = require('../../shared/db/rack-repository');
+} = require('../db/rack-repository');
 const {
   queryTemperatureHistory,
   queryActivityHistory
-} = require('../../shared/db/history-queries');
-const { createRfidService } = require('../../shared/logic/rfid-service');
-const { parseUtcDate } = require('../../shared/validation/validators');
+} = require('../db/history-queries');
+const { createRfidService } = require('../logic/rfid-service');
+const { parseUtcDate } = require('../validation/validators');
 
 function isFiniteNumber(value) {
   return typeof value === 'number' && Number.isFinite(value);

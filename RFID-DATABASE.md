@@ -27,7 +27,7 @@ Không thêm chức năng delete trong lượt sửa phạm vi này. Nếu nhóm
 
 ## Ranh giới sử dụng
 
-Các hàm trên chỉ chạy ở server và tái sử dụng Db/MongoClient. Không phải API HTTP công khai. Bên gọi chịu trách nhiệm xác thực/phân quyền trước khi gọi; không đưa URI ra trình duyệt. File `node-red/examples/rfid-backend-adapter.js` nếu dùng chỉ là helper giữ kết nối DB, không phải adapter đăng nhập hay xử lý quét/mở khóa.
+Các hàm trên chỉ chạy ở server và tái sử dụng Db/MongoClient. Không phải API HTTP công khai. Bên gọi chịu trách nhiệm xác thực/phân quyền trước khi gọi; không đưa URI ra trình duyệt. Node-RED có thể lấy service qua `global.get("hoangRuntime").getRfidService()` ở phía server; bên gọi vẫn chịu trách nhiệm xác thực và quyết định mở khóa.
 
 QA của Hoàng: chuẩn hóa/giữ số 0, validation, unique/concurrent insert, update đúng id, phân trang, getCardByUid trả đúng true/false/null, lỗi DB, cleanup và guard QA. QA Firebase/RC522/servo thuộc bên tích hợp.
 

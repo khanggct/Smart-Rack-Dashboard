@@ -649,7 +649,7 @@ module.exports = {
      *    global.get("os")
      */
     functionGlobalContext: {
-        ...require("./node-red/settings-hoang.fragment").createHoangNodeRedGlobals(),
+        ...require("./shared/runtime/node-red-globals").createHoangNodeRedGlobals(),
         // os:require('os'),
     },
 

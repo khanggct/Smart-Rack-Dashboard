@@ -7,7 +7,7 @@ This branch follows the group's main layout. Node-RED uses the root flows.json, 
 - esp/: shared group sketch plus GPIO33 fan module (HIGH on, LOW off).
 - shared/: MongoDB schemas/repositories, history queries, fan decisions and RFID database operations.
 - ai-worker/: independent Linear Regression scheduler and Socket.IO server.
-- node-red/: server runtime helpers and reusable component exports. Root flows.json already includes them; do not import a second time.
+- shared/runtime/: server-side helpers loaded by settings.js. The only deployed Node-RED flow is root flows.json; no extra imports are needed.
 
 ## Setup
 
@@ -17,7 +17,7 @@ The backend uses MONGODB_URI; the Worker exclusively uses MONGODB_AI_URI with th
 
 Launch the group's installed Node-RED using node-red --userDir . --settings settings.js, and run npm run dev:ai in another terminal. The root package preserves main dependencies and adds MongoDB/Socket.IO; it does not bundle the Node-RED runtime or fix unrelated missing palette nodes in the original flow.
 
-See [Node-RED integration](node-red/README.md), [RFID database contract](RFID-DATABASE.md) and [ESP32 integration](esp/README.md). Match firmware environment/device ID, MQTT topics, browser-visible Worker URL and CORS origin to deployment.
+See [RFID database contract](RFID-DATABASE.md) and [ESP32 integration](esp/README.md). Match firmware environment/device ID, MQTT topics, browser-visible Worker URL and CORS origin to deployment.
 
 ## Ownership and acceptance
 
@@ -34,3 +34,5 @@ The new root layout passed 75/75 local unit checks (including root settings/impo
 ## Local environment variables
 
 Required: APP_ENV, DEFAULT_DEVICE_ID, DEFAULT_SOURCE, APP_TIMEZONE, AI_WORKER_PORT, AI_WORKER_CORS_ORIGIN, MONGODB_URI, MONGODB_DB_NAME. AI Worker additionally requires MONGODB_AI_URI (dedicated reader). The group authentication uses PROJECT_ID (root .env or existing auth/.env). Typical local settings: APP_ENV=qa, APP_TIMEZONE=Asia/Ho_Chi_Minh, AI_WORKER_PORT=3001, AI_WORKER_CORS_ORIGIN=http://localhost:1880. Match DEFAULT_DEVICE_ID and DEFAULT_SOURCE to the actual input; use measured for real sensor readings. Optional AI_WORKER_HOST, AI_PREDICT_INTERVAL_MS, AI_MIN_SAMPLES, AI_MAX_SAMPLES, AI_DATA_FRESHNESS_SEC and AI_HISTORY_WINDOW_MIN retain code defaults when unset. Backend optional fan defaults are FAN_ON_THRESHOLD_C, FAN_OFF_THRESHOLD_C and FAN_DATA_FRESHNESS_SEC. Obtain MongoDB credentials privately; never put them in flow JSON or browser code.
+
+Node-RED integration uses only root flows.json and settings.js, with server helpers under shared/runtime/. Do not import the private node-red/ exports again. Removing the old node-red/ folder from the deployment does not remove required runtime code. For deployment, set the NC11 template workerUrl to the browser-reachable Worker address and match CORS. Firmware scoped status and the original global status widget still require group coordination.
