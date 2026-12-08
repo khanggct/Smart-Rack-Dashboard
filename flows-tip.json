@@ -305,6 +305,26 @@
         "disabled": "false"
     },
     {
+        "id": "5623094f5611c1f8",
+        "type": "tls-config",
+        "name": "EMQX TLS",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "emqxsl-ca.crt",
+        "servername": "uee61e0f.ala.asia-southeast1.emqxsl.com",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
         "id": "cc2e6a8e86f3633d",
         "type": "mqtt-broker",
         "name": "Server MQTT Broker",
@@ -335,26 +355,6 @@
         "willMsg": {},
         "userProps": "",
         "sessionExpiry": ""
-    },
-    {
-        "id": "5623094f5611c1f8",
-        "type": "tls-config",
-        "name": "EMQX TLS",
-        "certType": "files",
-        "cert": "",
-        "key": "",
-        "p12": "",
-        "p12name": "",
-        "ca": "",
-        "certname": "",
-        "keyname": "",
-        "caname": "emqxsl-ca.crt",
-        "servername": "uee61e0f.ala.asia-southeast1.emqxsl.com",
-        "verifyservercert": true,
-        "alpnprotocol": "",
-        "certEnv": "",
-        "keyEnv": "",
-        "caEnv": ""
     },
     {
         "id": "699c459834803c6e",
@@ -628,7 +628,7 @@
         "width": "2",
         "height": "2",
         "name": "Trạng thái kết nối",
-        "label": "Đã kết nối",
+        "label": "",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "style": false,
@@ -1021,7 +1021,7 @@
         "mobileBreakpointType": "defaults",
         "action": "replace",
         "className": "",
-        "x": 3290,
+        "x": 3310,
         "y": 2040,
         "wires": [
             []
@@ -1067,7 +1067,7 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3060,
+        "x": 3080,
         "y": 2140,
         "wires": []
     },
@@ -1215,7 +1215,8 @@
         "tosidebar": true,
         "console": false,
         "tostatus": false,
-        "complete": "false",
+        "complete": "payload",
+        "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
         "x": 4460,
@@ -1338,7 +1339,7 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2240,
+        "x": 2160,
         "y": 1100,
         "wires": [
             [
@@ -1443,7 +1444,48 @@
         ]
     },
     {
-        "id": "f3bcc8d1ebf37043",
+        "id": "14394a2052c9eebe",
+        "type": "mqtt in",
+        "z": "059426315f218c0e",
+        "name": "smart-rack/status",
+        "topic": "smart-rack/status",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "cc2e6a8e86f3633d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2140,
+        "y": 1160,
+        "wires": [
+            [
+                "a154ccf8e39c04ef"
+            ]
+        ]
+    },
+    {
+        "id": "a154ccf8e39c04ef",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "Set giá trị status theo mqtt",
+        "func": "const status = String(msg.payload).trim();\n\nif (status === \"online\") {\n    msg.payload = \"Đã kết nối\";\n} else if (status === \"offline\") {\n    msg.payload = \"Mất kết nối\";\n} else {\n    msg.payload = \"Chưa xác định\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2710,
+        "y": 1160,
+        "wires": [
+            [
+                "84a9f4e6f53338ce"
+            ]
+        ]
+    },
+    {
+        "id": "526c379e1aa1431b",
         "type": "global-config",
         "env": [],
         "modules": {
