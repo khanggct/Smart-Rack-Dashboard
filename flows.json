@@ -559,6 +559,40 @@
         "tab": ""
     },
     {
+        "id": "75559c401a409a69",
+        "type": "mongodb",
+        "hostname": "cluster0.omq4ghs.mongodb.net",
+        "topology": "dnscluster",
+        "connectOptions": "",
+        "port": 27017,
+        "db": "iot",
+        "name": "MongoDB Atlas"
+    },
+    {
+        "id": "caf7992ea654b028",
+        "type": "mongodb4-client",
+        "name": "MongdoDB Atlas",
+        "protocol": "mongodb+srv",
+        "hostname": "cluster0.omq4ghs.mongodb.net",
+        "port": "",
+        "dbName": "iot",
+        "appName": "",
+        "authSource": "",
+        "authMechanism": "DEFAULT",
+        "tls": false,
+        "tlsCAFile": "",
+        "tlsCertificateKeyFile": "",
+        "tlsInsecure": false,
+        "connectTimeoutMS": "30000",
+        "socketTimeoutMS": "0",
+        "minPoolSize": "0",
+        "maxPoolSize": "100",
+        "maxIdleTimeMS": "0",
+        "uri": "",
+        "advanced": "{}",
+        "uriTabActive": "tab-uri-simple"
+    },
+    {
         "id": "699c459834803c6e",
         "type": "ui-chart",
         "z": "059426315f218c0e",
@@ -1979,7 +2013,7 @@
             },
             {
                 "title": "Tên chủ thẻ",
-                "key": "name",
+                "key": "userName",
                 "keyType": "key",
                 "type": "text",
                 "width": "",
@@ -2007,40 +2041,11 @@
         ]
     },
     {
-        "id": "192883795680621f",
-        "type": "inject",
-        "z": "059426315f218c0e",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "[   { \"uid\": 1123123, \"name\": \"Nguyễn Văn A\", \"permission\": true, \"edit\": \"Chỉnh sửa\" },   { \"uid\": 2, \"name\": \"Trần Văn B\", \"permission\": true },   { \"uid\": 3, \"name\": \"Lê Văn C\", \"permission\": false } ]",
-        "payloadType": "json",
-        "x": 3230,
-        "y": 180,
-        "wires": [
-            [
-                "35dfd3224cf9e8b0"
-            ]
-        ]
-    },
-    {
         "id": "d8bfa2e7df103980",
         "type": "function",
         "z": "059426315f218c0e",
         "name": "send card info and show 'edit card' dialog",
-        "func": "let card_info = {\n    payload: {\n        uid: msg.payload.uid,\n        name: msg.payload.name,\n        permission: msg.payload.permission\n    }\n}\n\nlet dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn [card_info, dialog_control]",
+        "func": "let card_info = {\n    payload: {\n        uid: msg.payload.uid,\n        userName: msg.payload.userName,\n        permission: msg.payload.permission\n    }\n}\n\nlet dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn [card_info, dialog_control]",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
@@ -2098,7 +2103,7 @@
         "type": "function",
         "z": "059426315f218c0e",
         "name": "extract name and permission",
-        "func": "let new_msg = {\n    payload: {\n        name: msg.payload.name,\n        permission: msg.payload.permission\n    }\n}\nreturn new_msg;",
+        "func": "let new_msg = {\n    payload: {\n        userName: msg.payload.userName,\n        permission: msg.payload.permission\n    }\n}\nreturn new_msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2109,7 +2114,8 @@
         "y": 140,
         "wires": [
             [
-                "f8f4f9048f90728d"
+                "f8f4f9048f90728d",
+                "d27f216ae492e955"
             ]
         ]
     },
@@ -2150,7 +2156,7 @@
         "options": [
             {
                 "label": "Tên chủ thẻ",
-                "key": "name",
+                "key": "userName",
                 "type": "text",
                 "required": true,
                 "rows": null
@@ -2164,7 +2170,7 @@
             }
         ],
         "formValue": {
-            "name": "",
+            "userName": "",
             "permission": false
         },
         "payload": "",
@@ -2221,39 +2227,22 @@
         "wires": []
     },
     {
-        "id": "4b0b9c3c38a11712",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 3",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 4900,
-        "y": 100,
-        "wires": []
-    },
-    {
         "id": "ed783c06086f8d15",
         "type": "function",
         "z": "059426315f218c0e",
-        "name": "combine form data with uid and set action = 'update'",
-        "func": "let new_msg = {\n    payload: msg.payload\n}\nnew_msg.payload.uid = flow.get(\"uid\");\nnew_msg.payload.action = 'update'\n\nreturn new_msg;",
+        "name": "",
+        "func": "let new_msg = {\n    payload: [\n        {uid: flow.get(\"uid\")},\n        {$set: {\n            userName: msg.payload.userName,\n            permission: msg.payload.permission\n        }}\n    ]\n}\n\nreturn new_msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 4610,
+        "x": 4480,
         "y": 100,
         "wires": [
             [
-                "4b0b9c3c38a11712"
+                "00f62e4d522cbb6e"
             ]
         ]
     },
@@ -2344,13 +2333,13 @@
             {
                 "label": "UID",
                 "key": "uid",
-                "type": "number",
+                "type": "text",
                 "required": true,
                 "rows": null
             },
             {
                 "label": "Tên chủ thẻ",
-                "key": "name",
+                "key": "userName",
                 "type": "text",
                 "required": true,
                 "rows": null
@@ -2365,7 +2354,7 @@
         ],
         "formValue": {
             "uid": "",
-            "name": "",
+            "userName": "",
             "permission": false
         },
         "payload": "",
@@ -2383,7 +2372,7 @@
         "wires": [
             [
                 "498dd75d39b0ebdc",
-                "11dfcc92778541f4"
+                "34e72a94fe1e64dd"
             ]
         ]
     },
@@ -2462,78 +2451,24 @@
         ]
     },
     {
-        "id": "11dfcc92778541f4",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "get form data and set action = 'create'",
-        "func": "let new_msg = {\n    payload: msg.payload\n}\nnew_msg.payload.action = 'create'\n\nreturn new_msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3730,
-        "y": 460,
-        "wires": [
-            [
-                "385a024baaa4b94f"
-            ]
-        ]
-    },
-    {
-        "id": "385a024baaa4b94f",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 4",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 3980,
-        "y": 460,
-        "wires": []
-    },
-    {
         "id": "8b10f2ce49051500",
         "type": "function",
         "z": "059426315f218c0e",
-        "name": "get uid and set action = 'delete'",
-        "func": "let new_msg = {\n    payload: {\n        uid: flow.get(\"uid\"),\n        action: 'delete'\n    }\n}\n\nreturn new_msg;",
+        "name": "",
+        "func": "let new_msg = {\n    payload: [\n        {uid: flow.get(\"uid\")}\n    ]\n}\n\nreturn new_msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 4550,
+        "x": 4480,
         "y": 340,
         "wires": [
             [
-                "d5ca4369c9be8932"
+                "743ba8d47df799a7"
             ]
         ]
-    },
-    {
-        "id": "d5ca4369c9be8932",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 5",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 4800,
-        "y": 340,
-        "wires": []
     },
     {
         "id": "e6cd1fd56cf6bf79",
@@ -2628,31 +2563,39 @@
         ]
     },
     {
-        "id": "759c6343a8035b34",
-        "type": "mqtt in",
+        "id": "ce13faa690db8c4f",
+        "type": "inject",
         "z": "059426315f218c0e",
         "name": "",
-        "topic": "smart-rack/data/rfid-uid",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "cc2e6a8e86f3633d",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 2160,
-        "y": 1000,
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{}]",
+        "payloadType": "json",
+        "x": 3050,
+        "y": 180,
         "wires": [
             [
-                "13d415ad7756e07c"
+                "e8db101137bdc559"
             ]
         ]
     },
     {
-        "id": "13d415ad7756e07c",
+        "id": "d27f216ae492e955",
         "type": "debug",
         "z": "059426315f218c0e",
-        "name": "debug 7",
+        "name": "debug 4",
         "active": true,
         "tosidebar": true,
         "console": false,
@@ -2661,8 +2604,253 @@
         "targetType": "full",
         "statusVal": "",
         "statusType": "auto",
-        "x": 2400,
-        "y": 1000,
+        "x": 4280,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "b1ee94fcaf74de47",
+        "type": "mongodb out",
+        "z": "059426315f218c0e",
+        "mongodb": "75559c401a409a69",
+        "name": "atlas rfid-card update by uid",
+        "collection": "rfid-card",
+        "payonly": true,
+        "upsert": false,
+        "multi": false,
+        "operation": "update",
+        "x": 4720,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "78e5fb91d842bd8e",
+        "type": "link out",
+        "z": "059426315f218c0e",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [
+            "25728821c35bf45d"
+        ],
+        "x": 4835,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "34e72a94fe1e64dd",
+        "type": "mongodb4",
+        "z": "059426315f218c0e",
+        "clientNode": "caf7992ea654b028",
+        "mode": "collection",
+        "collection": "rfid-card",
+        "operation": "insertOne",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "db rfid-card insert",
+        "x": 3670,
+        "y": 460,
+        "wires": [
+            [
+                "597c0cf43af36df0"
+            ]
+        ]
+    },
+    {
+        "id": "e8db101137bdc559",
+        "type": "mongodb4",
+        "z": "059426315f218c0e",
+        "clientNode": "caf7992ea654b028",
+        "mode": "collection",
+        "collection": "rfid-card",
+        "operation": "find",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "db rfid-card find",
+        "x": 3240,
+        "y": 180,
+        "wires": [
+            [
+                "35dfd3224cf9e8b0"
+            ]
+        ]
+    },
+    {
+        "id": "00f62e4d522cbb6e",
+        "type": "mongodb4",
+        "z": "059426315f218c0e",
+        "clientNode": "caf7992ea654b028",
+        "mode": "collection",
+        "collection": "rfid-card",
+        "operation": "updateOne",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "db rfid-card update ",
+        "x": 4690,
+        "y": 100,
+        "wires": [
+            [
+                "e776cb046dc8a74a"
+            ]
+        ]
+    },
+    {
+        "id": "743ba8d47df799a7",
+        "type": "mongodb4",
+        "z": "059426315f218c0e",
+        "clientNode": "caf7992ea654b028",
+        "mode": "collection",
+        "collection": "rfid-card",
+        "operation": "deleteOne",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "db rfid-card delete ",
+        "x": 4710,
+        "y": 340,
+        "wires": [
+            [
+                "78e5fb91d842bd8e"
+            ]
+        ]
+    },
+    {
+        "id": "597c0cf43af36df0",
+        "type": "link out",
+        "z": "059426315f218c0e",
+        "name": "link out 2",
+        "mode": "link",
+        "links": [
+            "25728821c35bf45d"
+        ],
+        "x": 3795,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "25728821c35bf45d",
+        "type": "link in",
+        "z": "059426315f218c0e",
+        "name": "link in 1",
+        "links": [
+            "597c0cf43af36df0",
+            "78e5fb91d842bd8e",
+            "e776cb046dc8a74a"
+        ],
+        "x": 2995,
+        "y": 240,
+        "wires": [
+            [
+                "e56bd770b7ac0b73"
+            ]
+        ]
+    },
+    {
+        "id": "e56bd770b7ac0b73",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "inject [{}]",
+        "func": "return {\n    payload: [{}]\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3080,
+        "y": 240,
+        "wires": [
+            [
+                "e8db101137bdc559"
+            ]
+        ]
+    },
+    {
+        "id": "e776cb046dc8a74a",
+        "type": "link out",
+        "z": "059426315f218c0e",
+        "name": "link out 3",
+        "mode": "link",
+        "links": [
+            "25728821c35bf45d"
+        ],
+        "x": 4835,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "759c6343a8035b34",
+        "type": "mqtt in",
+        "z": "059426315f218c0e",
+        "name": "",
+        "topic": "smart-rack/rfid",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "cc2e6a8e86f3633d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2330,
+        "y": 460,
+        "wires": [
+            [
+                "b2f1c53396ead6f9"
+            ]
+        ]
+    },
+    {
+        "id": "999bfa30f4f17a62",
+        "type": "mongodb4",
+        "z": "059426315f218c0e",
+        "clientNode": "caf7992ea654b028",
+        "mode": "collection",
+        "collection": "rfid-card",
+        "operation": "find",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "db rfid-card find",
+        "x": 2700,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c83f840c62e8e473",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "inject [{}]",
+        "func": "return {\n    payload: [{}]\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2520,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b2f1c53396ead6f9",
+        "type": "debug",
+        "z": "059426315f218c0e",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2520,
+        "y": 540,
         "wires": []
     }
 ]

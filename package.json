@@ -8,6 +8,8 @@
         "dotenv": "^18.0.10",
         "jose": "^6.3.0",
         "node-red-contrib-cloud-firebase-auth": "~0.2.0",
-        "node-red-node-email": "^5.2.5"
+        "node-red-contrib-mongodb4": "~3.4.0",
+        "node-red-node-email": "^5.2.5",
+        "node-red-node-mongodb": "~0.2.5"
     }
 }
