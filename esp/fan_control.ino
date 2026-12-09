@@ -12,22 +12,15 @@ void setupFan() {
 
 // Node-RED gui JSON; ESP32 chi dat chan relay va tra ACK.
 void controlFan(byte* payload, unsigned int length) {
-  if (length == 0 || length > 512) return;
   JsonDocument command;
-  if (deserializeJson(command, payload, length) || !command.is<JsonObject>()) {
+  if (deserializeJson(command, payload, length)) {
     Serial.println("Lenh quat khong phai JSON hop le.");
     return;
   }
-  if (!command["schemaVersion"].is<int>() || command["schemaVersion"].as<int>() != 1 ||
-      !command["commandId"].is<const char*>() ||
-      !command["deviceId"].is<const char*>() ||
-      !command["desiredState"].is<const char*>()) return;
 
-  String commandId = command["commandId"].as<String>();
-  String deviceId = command["deviceId"].as<String>();
-  String state = command["desiredState"].as<String>();
-  if (commandId.isEmpty() || commandId.length() > 64 || deviceId != FAN_DEVICE_ID ||
-      (state != "on" && state != "off")) return;
+  String commandId = command["commandId"] | "";
+  String state = command["desiredState"] | "";
+  if (commandId.isEmpty() || (state != "on" && state != "off")) return;
 
   digitalWrite(FAN_PIN, state == "on" ? HIGH : LOW);
   Serial.println(state == "on" ? "Da bat quat." : "Da tat quat.");

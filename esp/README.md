@@ -16,7 +16,7 @@ Broker: broker.hivemq.com:1883, giống hai nhánh tham khảo. Command không r
 
 Command: smart-rack/qa/qa-rack-01/command/fan. ACK: smart-rack/qa/qa-rack-01/ack/fan. Khi đổi thiết bị/môi trường, sửa hai topic và FAN_DEVICE_ID cho khớp APP_ENV/DEFAULT_DEVICE_ID ở backend.
 
-Payload nhận: schemaVersion=1, commandId chuỗi 1–64 ký tự, deviceId đúng và desiredState là on/off. Các trường reason/issuedAt/expiresAt từ Node-RED không ảnh hưởng xử lý relay. ACK trả schemaVersion, commandId, deviceId, reportedState; flow hiện tại chấp nhận ACK không có acknowledgedAt và dùng thời gian nhận ở server.
+Payload nhận: JSON đọc được, commandId là chuỗi không rỗng và desiredState là on/off. Không kiểm tra schemaVersion, giới hạn độ dài ID hoặc deviceId trong payload; topic riêng xác định thiết bị. Các trường reason/issuedAt/expiresAt từ Node-RED không ảnh hưởng xử lý relay. ACK trả schemaVersion, commandId, deviceId, reportedState; flow hiện tại chấp nhận ACK không có acknowledgedAt và dùng thời gian nhận ở server.
 
 Bản đơn giản không kiểm tra expiresAt tại ESP32, không khử lệnh trùng và không tự gửi lại ACK. Lệnh bật/tắt được áp dụng mỗi lần nhận; ACK lỗi gửi chỉ được báo Serial, UI có thể timeout dù đầu ra đã đổi. Timeout ở Node-RED không hủy lệnh đã nằm trong đường truyền. Không dùng retained cho lệnh quạt. Mất mạng giữ đầu ra cuối; setup đưa về OFF. Cần kiểm tra trạng thái lúc boot/reset trên mạch thật.
 
