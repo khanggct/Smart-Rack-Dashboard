@@ -9,6 +9,11 @@ bool mqttAttempted = false;
 String mqttClientId;
 
 void callback(char* topic, byte* message, unsigned int length) {
+  if (String(topic) == TOPIC_FAN_COMMAND) {
+    controlFan(message, length);
+    return;
+  }
+
   String command;
   for (unsigned int i = 0; i < length; i++) command += (char)message[i];
   if (String(topic) == TOPIC_BUZZER) controlBuzzer(command);
@@ -44,6 +49,7 @@ void loopMqtt() {
   }
 
   if (!mqttClient.subscribe(TOPIC_BUZZER, 1) ||
+      !mqttClient.subscribe(TOPIC_FAN_COMMAND, 1) ||
       !mqttClient.publish(TOPIC_STATUS, "online", true)) {
     wifiClient.stop();
     return;

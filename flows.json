@@ -1,6 +1,6 @@
 [
     {
-        "id": "059426315f218c0e",
+        "id": "0a074705b042a58e",
         "type": "tab",
         "label": "Flow 1",
         "disabled": false,
@@ -8,96 +8,2246 @@
         "env": []
     },
     {
-        "id": "645b1098fa9def03",
-        "type": "websocket-listener",
-        "path": "ws/rack-temperature",
-        "wholemsg": "false"
-    },
-    {
-        "id": "ee12acec70bfb2ac",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control"
+        "id": "1b37c530ed6a28aa",
+        "type": "ui-chart",
+        "z": "0a074705b042a58e",
+        "group": "ca012aa97e562821",
+        "name": "",
+        "label": "chart",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Thời gian đã lưu cùng số đo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Giá trị nhiệt độ",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
         ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
-    },
-    {
-        "id": "48f9ccc915c30b7c",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#0d74ce",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
-        "id": "8d66d7a9e58359be",
-        "type": "ui-page",
-        "name": "Overview",
-        "ui": "ee12acec70bfb2ac",
-        "path": "/overview",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "48f9ccc915c30b7c",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
+        "textColor": [
+            "#666666"
         ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 1,
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "3",
         "className": "",
-        "visible": true,
-        "disabled": false
+        "interpolation": "linear",
+        "x": 3030,
+        "y": 1380,
+        "wires": [
+            []
+        ]
     },
     {
-        "id": "637376de6773f49c",
-        "type": "ui-group",
-        "name": "Nhiệt độ hiện tại",
-        "page": "8d66d7a9e58359be",
+        "id": "5541749a34c16836",
+        "type": "ui-text-input",
+        "z": "0a074705b042a58e",
+        "group": "f7bb698313da098a",
+        "name": "Nhập khoảng thời gian bắt đầu",
+        "label": "Từ lúc",
+        "order": 2,
+        "width": "5",
+        "height": "1",
+        "topic": "from",
+        "topicType": "str",
+        "mode": "datetime-local",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 3110,
+        "y": 1340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3b9b335e316263a3",
+        "type": "ui-text-input",
+        "z": "0a074705b042a58e",
+        "group": "f7bb698313da098a",
+        "name": "Nhập khoảng thời gian kết thúc",
+        "label": "Đến lúc",
+        "order": 3,
+        "width": "5",
+        "height": "1",
+        "topic": "to",
+        "topicType": "str",
+        "mode": "datetime-local",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 3390,
+        "y": 1340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d62ea4605bb0bcf8",
+        "type": "ui-button",
+        "z": "0a074705b042a58e",
+        "group": "f7bb698313da098a",
+        "name": "Tìm nhiệt độ theo thời gian",
+        "label": "Xem lịch sử",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 3660,
+        "y": 1340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9bfc6c819839d5f1",
+        "type": "ui-gauge",
+        "z": "0a074705b042a58e",
+        "name": "Đồng hồ hiện thị nhiệt độ trong 5ph tiếp theo",
+        "group": "7fe8289be75ebdc4",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
         "width": "3",
         "height": "2",
-        "order": 1,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "gauge",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 10,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 3150,
+        "y": 1140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "37430730d66ac652",
+        "type": "ui-text",
+        "z": "0a074705b042a58e",
+        "group": "b0c85597f19e79f6",
+        "order": 2,
+        "width": "2",
+        "height": "2",
+        "name": "Trạng thái quạt",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 3060,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "73292f07cb0eab9f",
+        "type": "ui-text",
+        "z": "0a074705b042a58e",
+        "group": "0f41bf785d57ef06",
+        "order": 2,
+        "width": "2",
+        "height": "2",
+        "name": "Trạng thái khoá",
+        "label": "Đang khoá",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 3060,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "78aa628dc1daac47",
+        "type": "ui-text",
+        "z": "0a074705b042a58e",
+        "group": "9e971f23c3932e7b",
+        "order": 2,
+        "width": "2",
+        "height": "2",
+        "name": "Trạng thái kết nối",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 3070,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "bee02e584f29df87",
+        "type": "ui-button-group",
+        "z": "0a074705b042a58e",
+        "name": "Chọn chế độ quạt",
+        "group": "3aa2fd43057e2220",
+        "order": 2,
+        "width": "12",
+        "height": 1,
+        "label": "Chế độ",
+        "className": "",
+        "rounded": true,
+        "useThemeColors": true,
+        "passthru": true,
+        "options": [
+            {
+                "label": "Auto",
+                "icon": "",
+                "value": "option_0",
+                "valueType": "str",
+                "color": "#009933"
+            },
+            {
+                "label": "Manual",
+                "icon": "",
+                "value": "option_1",
+                "valueType": "str",
+                "color": "#999999"
+            }
+        ],
+        "topic": "fan.mode",
+        "topicType": "str",
+        "x": 3070,
+        "y": 1480,
+        "wires": [
+            [
+                "2979612cf20a09d6"
+            ]
+        ]
+    },
+    {
+        "id": "16611e3a25549542",
+        "type": "ui-text",
+        "z": "0a074705b042a58e",
+        "group": "3aa2fd43057e2220",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "name": "Ngưỡng bật quạt",
+        "label": "Ngưỡng bật quạt",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 3070,
+        "y": 1560,
+        "wires": []
+    },
+    {
+        "id": "b582e1b5207d9904",
+        "type": "ui-text-input",
+        "z": "0a074705b042a58e",
+        "group": "3aa2fd43057e2220",
+        "name": "Giá trị ngưỡng bật",
+        "label": "Giá trị",
+        "order": 4,
+        "width": "8",
+        "height": "1",
+        "topic": "fan.onDraft",
+        "topicType": "str",
+        "mode": "number",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 3690,
+        "y": 1560,
+        "wires": [
+            [
+                "fada11622b687886"
+            ]
+        ]
+    },
+    {
+        "id": "d8569186abffb565",
+        "type": "ui-text",
+        "z": "0a074705b042a58e",
+        "group": "3aa2fd43057e2220",
+        "order": 5,
+        "width": "4",
+        "height": "1",
+        "name": "Ngưỡng tắt quạt",
+        "label": "Ngưỡng tắt quạt",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 3060,
+        "y": 1600,
+        "wires": []
+    },
+    {
+        "id": "f03c048b17708d76",
+        "type": "ui-text-input",
+        "z": "0a074705b042a58e",
+        "group": "3aa2fd43057e2220",
+        "name": "Giá trị ngưỡng tắt",
+        "label": "Giá trị ",
+        "order": 6,
+        "width": "8",
+        "height": "1",
+        "topic": "fan.offDraft",
+        "topicType": "str",
+        "mode": "number",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 3690,
+        "y": 1600,
+        "wires": [
+            [
+                "fada11622b687886"
+            ]
+        ]
+    },
+    {
+        "id": "afb9566e6976b3e4",
+        "type": "ui-button",
+        "z": "0a074705b042a58e",
+        "group": "3aa2fd43057e2220",
+        "name": "Lưu ngưỡng bật tắt",
+        "label": "Lưu",
+        "order": 7,
+        "width": "12",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "fan.save",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 3070,
+        "y": 1700,
+        "wires": [
+            [
+                "18d66106caf9a1ac"
+            ]
+        ]
+    },
+    {
+        "id": "2c50007136e9bd02",
+        "type": "ui-button-group",
+        "z": "0a074705b042a58e",
+        "name": "Bật/Tắt quạt",
+        "group": "3aa2fd43057e2220",
+        "order": 8,
+        "width": "12",
+        "height": 1,
+        "label": "Bật/Tắt",
+        "className": "",
+        "rounded": true,
+        "useThemeColors": true,
+        "passthru": false,
+        "options": [
+            {
+                "label": "On",
+                "icon": "",
+                "value": "on",
+                "valueType": "str",
+                "color": "#009933"
+            },
+            {
+                "label": "Off",
+                "icon": "",
+                "value": "off",
+                "valueType": "str",
+                "color": "#999999"
+            }
+        ],
+        "topic": "fan.manual",
+        "topicType": "str",
+        "x": 3050,
+        "y": 1740,
+        "wires": [
+            [
+                "558ea8e766282cb7"
+            ]
+        ]
+    },
+    {
+        "id": "5fcfbd3ead2e2392",
+        "type": "ui-button-group",
+        "z": "0a074705b042a58e",
+        "name": "Mở/Khoá tủ",
+        "group": "6cb25acc9a3a9970",
+        "order": 2,
+        "width": "12",
+        "height": 1,
+        "label": "Mở/Khoá",
+        "className": "",
+        "rounded": true,
+        "useThemeColors": true,
+        "passthru": false,
+        "options": [
+            {
+                "label": "Mở",
+                "icon": "",
+                "value": "option_0",
+                "valueType": "str",
+                "color": "#009933"
+            },
+            {
+                "label": "Khoá",
+                "icon": "",
+                "value": "option_1",
+                "valueType": "str",
+                "color": "#999999"
+            }
+        ],
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 3050,
+        "y": 1860,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f4b62c94165d5264",
+        "type": "ui-button-group",
+        "z": "0a074705b042a58e",
+        "name": "Chọn sự kiện",
+        "group": "7c407b6394fb7dcc",
+        "order": 2,
+        "width": "12",
+        "height": 1,
+        "label": "Chọn sự kiện",
+        "className": "",
+        "rounded": true,
+        "useThemeColors": true,
+        "passthru": false,
+        "options": [
+            {
+                "label": "Sự kiện nhiệt độ / sự kiện",
+                "icon": "",
+                "value": "option_0",
+                "valueType": "str",
+                "color": "#009933"
+            },
+            {
+                "label": "Lượt quét thẻ RFID",
+                "icon": "",
+                "value": "option_1",
+                "valueType": "str",
+                "color": "#999999"
+            }
+        ],
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 3050,
+        "y": 1960,
+        "wires": [
+            [
+                "a24749d9393c59db"
+            ]
+        ]
+    },
+    {
+        "id": "9e5503517df0a368",
+        "type": "ui-table",
+        "z": "0a074705b042a58e",
+        "group": "7c407b6394fb7dcc",
+        "name": "Bảng sự kiện RFID",
+        "label": "",
+        "order": 4,
+        "width": "12",
+        "height": "5",
+        "maxrows": "10",
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 3070,
+        "y": 2040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1d50f5c25e3a1e01",
+        "type": "ui-table",
+        "z": "0a074705b042a58e",
+        "group": "7c407b6394fb7dcc",
+        "name": "Bảng sự kiện quạt",
+        "label": "",
+        "order": 3,
+        "width": "12",
+        "height": "5",
+        "maxrows": "10",
+        "passthru": false,
+        "autocols": false,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "Thời gian",
+                "key": "time",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Sự kiện",
+                "key": "event",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Chi tiết",
+                "key": "details",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            }
+        ],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 3330,
+        "y": 2040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "558ea8e766282cb7",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Tạo lệnh quạt Manual",
+        "func": "// Chỉ cho phép điều khiển thủ công khi đang ở Manual.\nif (flow.get(\"fanMode\") !== \"manual\") {\n    return null;\n}\n\nconst action = msg.payload;\n\nif (action !== \"on\" && action !== \"off\") {\n    return null;\n}\n\nflow.set(\"fanLastCommand\", {\n    state: action,\n    mode: \"manual\"\n});\n\n// Topic mà ESP32 sẽ đăng ký nhận.\nmsg.topic = \"smart-rack/fan/set\";\n\n// Nội dung lệnh gửi đến ESP32.\nmsg.payload = JSON.stringify({\n    state: action,\n    mode: \"manual\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3280,
+        "y": 1740,
+        "wires": [
+            [
+                "467a88d7f0e40fdc",
+                "cbcc6559634313f5"
+            ]
+        ]
+    },
+    {
+        "id": "019b3890ef286f47",
+        "type": "ui-text",
+        "z": "0a074705b042a58e",
+        "group": "cde35cfee51eac06",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "name": "Ngưỡng cảnh báo mail",
+        "label": "Ngưỡng cảnh báo mail",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 3080,
+        "y": 2140,
+        "wires": []
+    },
+    {
+        "id": "602df5216f3ce0dd",
+        "type": "ui-text-input",
+        "z": "0a074705b042a58e",
+        "group": "cde35cfee51eac06",
+        "name": "Khung nhập giá trị ngưỡng cảnh báo",
+        "label": "",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "topic": "mail.thresholdDraft",
+        "topicType": "str",
+        "mode": "number",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 3370,
+        "y": 2180,
+        "wires": [
+            [
+                "58bee986cbe50a6b"
+            ]
+        ]
+    },
+    {
+        "id": "c525709c5fc67964",
+        "type": "ui-button",
+        "z": "0a074705b042a58e",
+        "group": "cde35cfee51eac06",
+        "name": "Nút lưu giá trị cảnh báo",
+        "label": "Lưu",
+        "order": 4,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 3930,
+        "y": 2180,
+        "wires": [
+            [
+                "45fcbbc1f337b703"
+            ]
+        ]
+    },
+    {
+        "id": "2979612cf20a09d6",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "function 2",
+        "func": "let mode;\n\nif (msg.payload === \"option_0\") {\n    mode = \"auto\";\n} else if (msg.payload === \"option_1\") {\n    mode = \"manual\";\n} else {\n    return null;\n}\n\n// Ghi nhớ chế độ để những Function khác kiểm tra.\nflow.set(\"fanMode\", mode);\n\nconst isAuto = mode === \"auto\";\n\nreturn [\n    // Output 1: ô ngưỡng bật, ô ngưỡng tắt và nút Lưu.\n    { enabled: isAuto },\n\n    // Output 2: nút On/Off thủ công.\n    { enabled: !isAuto }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3260,
+        "y": 1480,
+        "wires": [
+            [
+                "f03c048b17708d76",
+                "b582e1b5207d9904",
+                "afb9566e6976b3e4"
+            ],
+            [
+                "2c50007136e9bd02"
+            ]
+        ]
+    },
+    {
+        "id": "58bee986cbe50a6b",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Nhận ngưỡng cảnh báo",
+        "func": "const threshold = Number(msg.payload);\n\nif (!Number.isFinite(threshold) || threshold <= 0) {\n    node.warn(\"Ngưỡng phải là số lớn hơn 0\");\n    return null;\n}\n\nflow.set(\"mailThresholdDraft\", threshold);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3670,
+        "y": 2180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "45fcbbc1f337b703",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Lưu ngưỡng cảnh báo",
+        "func": "const threshold = flow.get(\"mailThresholdDraft\");\n\nif (typeof threshold !== \"number\") {\n    node.warn(\"Hãy nhập ngưỡng rồi rời ô nhập trước khi bấm Lưu\");\n    return null;\n}\n\nflow.set(\"mailThreshold\", threshold);\n\nmsg.payload = `Đã lưu ngưỡng cảnh báo: ${threshold} °C`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4220,
+        "y": 2180,
+        "wires": [
+            [
+                "27c7d25c501db2a5"
+            ]
+        ]
+    },
+    {
+        "id": "27c7d25c501db2a5",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4460,
+        "y": 2180,
+        "wires": []
+    },
+    {
+        "id": "0ba7831d475e4ba9",
+        "type": "inject",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "num",
+        "x": 2330,
+        "y": 2180,
+        "wires": [
+            [
+                "44c0245b49830c77"
+            ]
+        ]
+    },
+    {
+        "id": "44c0245b49830c77",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Set giá trị ngưỡng gửi mail mặc định",
+        "func": "let threshold = flow.get(\"mailThreshold\");\n\n// Chỉ đặt mặc định nếu chưa có ngưỡng được lưu\nif (threshold === undefined || threshold === null) {\n    threshold = 30;\n    flow.set(\"mailThreshold\", threshold);\n}\n\nflow.set(\"mailThresholdDraft\", threshold);\n\n// Gửi ngưỡng hiện tại tới ô nhập để hiển thị trên Dashboard\nmsg.payload = threshold;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2710,
+        "y": 2180,
+        "wires": [
+            [
+                "602df5216f3ce0dd"
+            ]
+        ]
+    },
+    {
+        "id": "b105f7a6b81803c0",
+        "type": "ui-gauge",
+        "z": "0a074705b042a58e",
+        "name": "Đồng hộ hiện thị nhiệt độ",
+        "group": "637376de6773f49c",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "2",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "gauge",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 10,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 3090,
+        "y": 1100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "38241f034a8938ac",
+        "type": "mqtt in",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "topic": "smart-rack/temperature",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5e76632a0e3075e7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2160,
+        "y": 1100,
+        "wires": [
+            [
+                "b105f7a6b81803c0",
+                "7bba2a5d1c085bc3",
+                "20d1d24ad7d374e7"
+            ]
+        ]
+    },
+    {
+        "id": "7bba2a5d1c085bc3",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Kiểm tra ngưỡng",
+        "func": "const temperature = Number(msg.payload);\nconst threshold = Number(flow.get(\"mailThreshold\"));\n\nif (temperature < threshold) {\n    return null; // Chưa vượt ngưỡng thì không gửi\n}\n\nconst now = Date.now();\nconst lastMailAt = flow.get(\"lastMailAt\") || 0;\nconst waitTime = 10 * 60 * 1000; // 10 phút\n\nif (now - lastMailAt < waitTime) {\n    return null; // Chưa đủ 10 phút thì bỏ qua\n}\n\nflow.set(\"lastMailAt\", now); // Ghi nhớ thời điểm gửi\n\nmsg.topic = \"Cảnh báo nhiệt độ Smart Rack\";\nmsg.payload = `Nhiệt độ ${temperature}°C đã vượt ngưỡng ${threshold}°C.`;\n\nreturn msg; // Gửi email",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2690,
+        "y": 2240,
+        "wires": [
+            [
+                "f4b9dd4869340a37"
+            ]
+        ]
+    },
+    {
+        "id": "f4b9dd4869340a37",
+        "type": "e-mail",
+        "z": "0a074705b042a58e",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "tiephua2008@gmail.com",
+        "dname": "Gửi mail cảnh báo",
+        "x": 3010,
+        "y": 2240,
+        "wires": []
+    },
+    {
+        "id": "8a0cbd81e9888830",
+        "type": "ui-control",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "connect",
+        "outputs": 1,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 3440,
+        "y": 1960,
+        "wires": [
+            [
+                "e7c7d061f2b7d918"
+            ]
+        ]
+    },
+    {
+        "id": "a24749d9393c59db",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "function 3",
+        "func": "if (msg.payload === \"option_0\") {\n    // Sự kiện nhiệt độ/quạt\n    msg.payload = {\n        widgets: {\n            show: [\"Bảng sự kiện quạt\"],\n            hide: [\"Bảng sự kiện RFID\"]\n        }\n    };\n    return msg;\n}\n\nif (msg.payload === \"option_1\") {\n    // Lượt quét RFID\n    msg.payload = {\n        widgets: {\n            show: [\"Bảng sự kiện RFID\"],\n            hide: [\"Bảng sự kiện quạt\"]\n        }\n    };\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3260,
+        "y": 1960,
+        "wires": [
+            [
+                "8a0cbd81e9888830"
+            ]
+        ]
+    },
+    {
+        "id": "e7c7d061f2b7d918",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Set giá trị chế độ hiện thị log mặc định",
+        "func": "// Chỉ chạy khi Dashboard vừa mở\nif (msg.payload !== \"connect\") {\n    return null;\n}\n\nreturn [\n    // Cổng 1: chọn mục \"Sự kiện nhiệt độ / sự kiện\"\n    { payload: \"option_0\" },\n\n    // Cổng 2: hiện bảng sự kiện, ẩn bảng RFID\n    {\n        payload: {\n            widgets: {\n                show: [\"Bảng sự kiện quạt\"],\n                hide: [\"Bảng lượt quét RFID\"]\n            }\n        }\n    }\n];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2750,
+        "y": 1960,
+        "wires": [
+            [
+                "f4b62c94165d5264"
+            ]
+        ]
+    },
+    {
+        "id": "5ba2d5787b0df4b4",
+        "type": "mqtt in",
+        "z": "0a074705b042a58e",
+        "name": "smart-rack/status",
+        "topic": "smart-rack/status",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5e76632a0e3075e7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2140,
+        "y": 1160,
+        "wires": [
+            [
+                "caf4afdc934264a0"
+            ]
+        ]
+    },
+    {
+        "id": "caf4afdc934264a0",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Set giá trị status theo mqtt",
+        "func": "const status = String(msg.payload).trim();\n\nif (status === \"online\") {\n    msg.payload = \"Đã kết nối\";\n} else if (status === \"offline\") {\n    msg.payload = \"Mất kết nối\";\n} else {\n    msg.payload = \"Chưa xác định\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2650,
+        "y": 1160,
+        "wires": [
+            [
+                "78aa628dc1daac47"
+            ]
+        ]
+    },
+    {
+        "id": "e3c0865fd9f341b4",
+        "type": "http in",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "url": "/firebase-config",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 3510,
+        "y": 2820,
+        "wires": [
+            [
+                "6674caa0763cf693"
+            ]
+        ]
+    },
+    {
+        "id": "3d42b0a601e09bc2",
+        "type": "http response",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "statusCode": "200",
+        "headers": {},
+        "x": 3960,
+        "y": 2820,
+        "wires": []
+    },
+    {
+        "id": "6674caa0763cf693",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "function 3",
+        "func": "msg.payload = {\n    apiKey: env.get(\"API_KEY\"),\n    authDomain: env.get(\"AUTH_DOMAIN\"),\n    projectId: env.get(\"PROJECT_ID\"),\n    appId: env.get(\"APP_ID\")\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3740,
+        "y": 2820,
+        "wires": [
+            [
+                "3d42b0a601e09bc2",
+                "3500e9340caffef3"
+            ]
+        ]
+    },
+    {
+        "id": "3500e9340caffef3",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3960,
+        "y": 2940,
+        "wires": []
+    },
+    {
+        "id": "38e3fdfb49552885",
+        "type": "inject",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 3500,
+        "y": 3020,
+        "wires": [
+            [
+                "5a30c245056bc121"
+            ]
+        ]
+    },
+    {
+        "id": "5a30c245056bc121",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "function 4",
+        "func": "msg.payload = {\n    chat_id: 9057158973,\n    text: \"testing...\"\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3700,
+        "y": 3020,
+        "wires": [
+            [
+                "2c3f594a2fa80377"
+            ]
+        ]
+    },
+    {
+        "id": "2c3f594a2fa80377",
+        "type": "http request",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.telegram.org/bot9028450504:AAFcOamyDNKJP3lOjeQB9YVqbdY6cCsBcuo/sendMessage",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 3910,
+        "y": 3020,
+        "wires": [
+            [
+                "caa27fc1c588d330"
+            ]
+        ]
+    },
+    {
+        "id": "caa27fc1c588d330",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4120,
+        "y": 3020,
+        "wires": []
+    },
+    {
+        "id": "115e2d0cf1bee8f6",
+        "type": "ui-table",
+        "z": "0a074705b042a58e",
+        "group": "fb1b0d854eb6fd43",
+        "name": "",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": false,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "click",
+        "columns": [
+            {
+                "title": "UID",
+                "key": "uid",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Tên chủ thẻ",
+                "key": "name",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Quyền mở khóa",
+                "key": "permission",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            }
+        ],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 3450,
+        "y": 180,
+        "wires": [
+            [
+                "30a105175733a0a9"
+            ]
+        ]
+    },
+    {
+        "id": "6080a216086f92c5",
+        "type": "inject",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[   { \"uid\": 1123123, \"name\": \"Nguyễn Văn A\", \"permission\": true, \"edit\": \"Chỉnh sửa\" },   { \"uid\": 2, \"name\": \"Trần Văn B\", \"permission\": true },   { \"uid\": 3, \"name\": \"Lê Văn C\", \"permission\": false } ]",
+        "payloadType": "json",
+        "x": 3230,
+        "y": 180,
+        "wires": [
+            [
+                "115e2d0cf1bee8f6"
+            ]
+        ]
+    },
+    {
+        "id": "30a105175733a0a9",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "send card info and show 'edit card' dialog",
+        "func": "let card_info = {\n    payload: {\n        uid: msg.payload.uid,\n        name: msg.payload.name,\n        permission: msg.payload.permission\n    }\n}\n\nlet dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn [card_info, dialog_control]",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3740,
+        "y": 180,
+        "wires": [
+            [
+                "14654ca9cd0c970a",
+                "f8635fa67c23d6a8"
+            ],
+            [
+                "ae7fe336a5e9072c"
+            ]
+        ]
+    },
+    {
+        "id": "ae7fe336a5e9072c",
+        "type": "ui-control",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 4020,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "14654ca9cd0c970a",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "extract uid and add uid to flow",
+        "func": "let new_msg = {\n    payload: msg.payload.uid\n}\nflow.set(\"uid\", msg.payload.uid);\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4090,
+        "y": 100,
+        "wires": [
+            [
+                "afe1f0cdea6c86c5"
+            ]
+        ]
+    },
+    {
+        "id": "f8635fa67c23d6a8",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "extract name and permission",
+        "func": "let new_msg = {\n    payload: {\n        name: msg.payload.name,\n        permission: msg.payload.permission\n    }\n}\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4080,
+        "y": 140,
+        "wires": [
+            [
+                "90e59992e6c506bb"
+            ]
+        ]
+    },
+    {
+        "id": "afe1f0cdea6c86c5",
+        "type": "ui-text",
+        "z": "0a074705b042a58e",
+        "group": "9f02bd76a4e7e87c",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "UID: ",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 4310,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "90e59992e6c506bb",
+        "type": "ui-form",
+        "z": "0a074705b042a58e",
+        "name": "edit card form",
+        "group": "9f02bd76a4e7e87c",
+        "label": "",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Tên chủ thẻ",
+                "key": "name",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Quyền mở khóa",
+                "key": "permission",
+                "type": "switch",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "name": "",
+            "permission": false
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 4300,
+        "y": 140,
+        "wires": [
+            [
+                "5ef51e613281464a",
+                "cbddfb73d24eb767"
+            ]
+        ]
+    },
+    {
+        "id": "5ef51e613281464a",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "hide 'edit card' dialog",
+        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            hide: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4520,
+        "y": 200,
+        "wires": [
+            [
+                "d3c1b7921b6f8419"
+            ]
+        ]
+    },
+    {
+        "id": "d3c1b7921b6f8419",
+        "type": "ui-control",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 4720,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "176209ddcd70072e",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4900,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "cbddfb73d24eb767",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "combine form data with uid and set action = 'update'",
+        "func": "let new_msg = {\n    payload: msg.payload\n}\nnew_msg.payload.uid = flow.get(\"uid\");\nnew_msg.payload.action = 'update'\n\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4610,
+        "y": 100,
+        "wires": [
+            [
+                "176209ddcd70072e"
+            ]
+        ]
+    },
+    {
+        "id": "6481655930450c4e",
+        "type": "ui-button",
+        "z": "0a074705b042a58e",
+        "group": "fb1b0d854eb6fd43",
+        "name": "Thêm thẻ",
+        "label": "+ Thêm thẻ",
+        "order": 3,
+        "width": "2",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 3460,
+        "y": 320,
+        "wires": [
+            [
+                "5bd5519c0e666225"
+            ]
+        ]
+    },
+    {
+        "id": "5bd5519c0e666225",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "show 'add card' dialog",
+        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Thêm thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3680,
+        "y": 320,
+        "wires": [
+            [
+                "8bef410efc762a9e"
+            ]
+        ]
+    },
+    {
+        "id": "8bef410efc762a9e",
+        "type": "ui-control",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 3900,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "0697474203a88b1c",
+        "type": "ui-form",
+        "z": "0a074705b042a58e",
+        "name": "add card form",
+        "group": "aa336f50f5d13414",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "UID",
+                "key": "uid",
+                "type": "number",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Tên chủ thẻ",
+                "key": "name",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Quyền mở khóa",
+                "key": "permission",
+                "type": "switch",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "uid": "",
+            "name": "",
+            "permission": false
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 3480,
+        "y": 400,
+        "wires": [
+            [
+                "ffcb7dcd98e4afba",
+                "7950bb8bbad7051f"
+            ]
+        ]
+    },
+    {
+        "id": "ffcb7dcd98e4afba",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "hide 'add card' dialog",
+        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            hide: [\"Thêm thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3680,
+        "y": 400,
+        "wires": [
+            [
+                "6b4c37e48dafacea"
+            ]
+        ]
+    },
+    {
+        "id": "6b4c37e48dafacea",
+        "type": "ui-control",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "ui": "ee12acec70bfb2ac",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 3900,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "b4f54a012ecb094f",
+        "type": "ui-button",
+        "z": "0a074705b042a58e",
+        "group": "9f02bd76a4e7e87c",
+        "name": "'delete card' button",
+        "label": "Xóa thẻ",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 4310,
+        "y": 280,
+        "wires": [
+            [
+                "5f4a38d840272d0e",
+                "5ef51e613281464a"
+            ]
+        ]
+    },
+    {
+        "id": "7950bb8bbad7051f",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "get form data and set action = 'create'",
+        "func": "let new_msg = {\n    payload: msg.payload\n}\nnew_msg.payload.action = 'create'\n\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3730,
+        "y": 460,
+        "wires": [
+            [
+                "b42f7e99a8c41d39"
+            ]
+        ]
+    },
+    {
+        "id": "b42f7e99a8c41d39",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3980,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "5f4a38d840272d0e",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "get uid and set action = 'delete'",
+        "func": "let new_msg = {\n    payload: {\n        uid: flow.get(\"uid\"),\n        action: 'delete'\n    }\n}\n\nreturn new_msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4550,
+        "y": 340,
+        "wires": [
+            [
+                "825e2dce8926d5d1"
+            ]
+        ]
+    },
+    {
+        "id": "825e2dce8926d5d1",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4800,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "c560d496496e9a91",
+        "type": "http in",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "url": "/logout",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 3830,
+        "y": 3300,
+        "wires": [
+            [
+                "e85aeb9baaa9fcdf",
+                "18b184f86ce62ccd"
+            ]
+        ]
+    },
+    {
+        "id": "e85aeb9baaa9fcdf",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "function 5",
+        "func": "msg.statusCode = 200;\n\nmsg.headers = {\n    \"Set-Cookie\": \"firebase_id_token=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0\"\n};\n\nmsg.payload = {\n    success: true,\n    message: \"Logout successful\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4020,
+        "y": 3300,
+        "wires": [
+            [
+                "59dc3e6a18015fec"
+            ]
+        ]
+    },
+    {
+        "id": "59dc3e6a18015fec",
+        "type": "http response",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "statusCode": "200",
+        "headers": {},
+        "x": 4200,
+        "y": 3300,
+        "wires": []
+    },
+    {
+        "id": "18b184f86ce62ccd",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4020,
+        "y": 3380,
+        "wires": []
+    },
+    {
+        "id": "7e33a3ec20c85a77",
+        "type": "ui-template",
+        "z": "0a074705b042a58e",
+        "group": "8546b59182fb44c4",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div style=\"display: flex; justify-content: flex-start; padding: 8px 0;\">\n        <v-btn\n            color=\"error\"\n            prepend-icon=\"mdi-logout\"\n            :loading=\"loading\"\n            @click=\"handleLogout\"\n        >\n            Đăng xuất\n        </v-btn>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            loading: false\n        }\n    },\n    methods: {\n        async handleLogout() {\n            this.loading = true;\n            try {\n                // 1. Lấy cấu hình Firebase từ endpoint có sẵn trong flow của bạn\n                const res = await fetch('/firebase-config');\n                const config = await res.json();\n\n                // 2. Import Firebase Auth SDK và gọi signOut()\n                const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');\n                const { getAuth, signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');\n\n                const app = getApps().length ? getApps()[0] : initializeApp(config);\n                const auth = getAuth(app);\n                await signOut(auth);\n\n                // 3. Gọi API xóa session/cookie ở server (nếu bạn có dùng cookie bảo vệ /dashboard)\n                await fetch('/logout', { method: 'POST', credentials: 'include' }).catch(() => {});\n\n                // 4. Xóa dữ liệu lưu tạm trên trình duyệt và chuyển về trang đăng nhập\n                localStorage.clear();\n                sessionStorage.clear();\n                window.location.replace('/'); // Đổi '/login' thành đường dẫn trang login của bạn\n            } catch (err) {\n                console.error('Lỗi đăng xuất:', err);\n                this.loading = false;\n            }\n        }\n    }\n}\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 3740,
+        "y": 3180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ce555ce935646ebd",
+        "type": "mqtt in",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "topic": "smart-rack/data/rfid-uid",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5e76632a0e3075e7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2160,
+        "y": 1000,
+        "wires": [
+            [
+                "b7037edc23b4d18a"
+            ]
+        ]
+    },
+    {
+        "id": "b7037edc23b4d18a",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2400,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "232a67273d7bd9d5",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Khởi tạo giá trị quạt",
+        "func": "// Đọc ngưỡng đã lưu trong bộ nhớ flow.\nlet onThreshold = flow.get(\"fanOnThreshold\");\nlet offThreshold = flow.get(\"fanOffThreshold\");\n\n// Chỉ đặt mặc định nếu chưa có giá trị.\nif (onThreshold === undefined) {\n    onThreshold = 30;\n}\n\nif (offThreshold === undefined) {\n    offThreshold = 28;\n}\n\n// Lưu ngưỡng đang áp dụng.\nflow.set(\"fanOnThreshold\", onThreshold);\nflow.set(\"fanOffThreshold\", offThreshold);\n\n// Chuẩn bị giá trị nháp cho hai ô nhập.\nflow.set(\"fanOnDraft\", onThreshold);\nflow.set(\"fanOffDraft\", offThreshold);\n\n// Đặt chế độ mặc định nếu chưa có.\nlet mode = flow.get(\"fanMode\");\n\nif (mode === undefined) {\n    mode = \"auto\";\n    flow.set(\"fanMode\", mode);\n}\n\n// Gửi dữ liệu ra ba cổng.\nreturn [\n    { payload: onThreshold },\n    { payload: offThreshold },\n    { payload: mode === \"auto\" ? \"option_0\" : \"option_1\" }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2610,
+        "y": 1480,
+        "wires": [
+            [
+                "b582e1b5207d9904"
+            ],
+            [
+                "f03c048b17708d76"
+            ],
+            [
+                "bee02e584f29df87"
+            ]
+        ]
+    },
+    {
+        "id": "44f7bdf2f4401121",
+        "type": "inject",
+        "z": "0a074705b042a58e",
+        "name": "Khởi tạo điều khiển quạt",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 2350,
+        "y": 1480,
+        "wires": [
+            [
+                "232a67273d7bd9d5"
+            ]
+        ]
+    },
+    {
+        "id": "fada11622b687886",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Nhận ngưỡng quạt đang nhập",
+        "func": "// Xác định ô nào vừa gửi dữ liệu.\nlet key;\n\nif (msg.topic === \"fan.onDraft\") {\n    key = \"fanOnDraft\";\n} else if (msg.topic === \"fan.offDraft\") {\n    key = \"fanOffDraft\";\n} else {\n    return null;\n}\n\n// Giữ nguyên dữ liệu nhập để nút Lưu kiểm tra.\n// Ví dụ ô trống phải được nhận diện là trống,\n// không tự chuyển thành số 0.\nflow.set(key, msg.payload);\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4010,
+        "y": 1560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "18d66106caf9a1ac",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Lưu ngưỡng điều khiển quạt",
+        "func": "const onDraft = flow.get(\"fanOnDraft\");\nconst offDraft = flow.get(\"fanOffDraft\");\n\n// Kiểm tra ô chưa nhập hoặc đã bị xóa trống.\nfunction isEmpty(value) {\n    return value === undefined ||\n           value === null ||\n           String(value).trim() === \"\";\n}\n\nif (isEmpty(onDraft) || isEmpty(offDraft)) {\n    return [\n        null,\n        null,\n        { payload: \"Hãy nhập đủ ngưỡng bật và ngưỡng tắt.\" }\n    ];\n}\n\nconst onThreshold = Number(onDraft);\nconst offThreshold = Number(offDraft);\n\n// Kiểm tra dữ liệu có phải số hợp lệ.\nif (!Number.isFinite(onThreshold) ||\n    !Number.isFinite(offThreshold)) {\n    return [\n        null,\n        null,\n        { payload: \"Ngưỡng bật và ngưỡng tắt phải là số.\" }\n    ];\n}\n\n// Giới hạn hợp lệ của cảm biến DHT22.\nif (onThreshold < -40 || onThreshold > 80 ||\n    offThreshold < -40 || offThreshold > 80) {\n    return [\n        null,\n        null,\n        { payload: \"Ngưỡng phải nằm trong khoảng -40 đến 80 °C.\" }\n    ];\n}\n\n// Hai ngưỡng phải tạo được khoảng giữ trạng thái.\nif (offThreshold >= onThreshold) {\n    return [\n        null,\n        null,\n        { payload: \"Ngưỡng tắt phải nhỏ hơn ngưỡng bật.\" }\n    ];\n}\n\n// Chỉ cập nhật ngưỡng áp dụng sau khi kiểm tra thành công.\nflow.set(\"fanOnThreshold\", onThreshold);\nflow.set(\"fanOffThreshold\", offThreshold);\n\nreturn [\n    { payload: onThreshold },\n    { payload: offThreshold },\n    {\n        payload:\n            `Đã lưu: bật khi nhiệt độ ≥ ${onThreshold} °C; ` +\n            `tắt khi nhiệt độ ≤ ${offThreshold} °C.`\n    }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3320,
+        "y": 1680,
+        "wires": [
+            [
+                "b582e1b5207d9904"
+            ],
+            [
+                "f03c048b17708d76"
+            ],
+            [
+                "7fef83b8f59a1ee5"
+            ]
+        ]
+    },
+    {
+        "id": "7fef83b8f59a1ee5",
+        "type": "ui-notification",
+        "z": "0a074705b042a58e",
+        "ui": "ee12acec70bfb2ac",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Thông báo lưu ngưỡng",
+        "x": 3670,
+        "y": 1680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "467a88d7f0e40fdc",
+        "type": "mqtt out",
+        "z": "0a074705b042a58e",
+        "name": "Gửi lệnh điều khiển quạt",
+        "topic": "smart-rack/fan/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5e76632a0e3075e7",
+        "x": 4670,
+        "y": 1740,
+        "wires": []
+    },
+    {
+        "id": "cbcc6559634313f5",
+        "type": "debug",
+        "z": "0a074705b042a58e",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3660,
+        "y": 1840,
+        "wires": []
+    },
+    {
+        "id": "20d1d24ad7d374e7",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Điều khiển quạt auto",
+        "func": "// Đọc nhiệt độ từ MQTT.\n// Chấp nhận số hoặc chuỗi số, ví dụ 29.5 hoặc \"29.5\".\nif (\n    msg.payload === null ||\n    msg.payload === undefined ||\n    String(msg.payload).trim() === \"\"\n) {\n    return null;\n}\n\nconst temperature = Number(msg.payload);\n\nif (!Number.isFinite(temperature)) {\n    return null;\n}\n\n// Ghi nhớ số đo gần nhất.\nflow.set(\"fanTemperature\", temperature);\n\n// Manual thì không tự điều khiển quạt.\nif (flow.get(\"fanMode\") !== \"auto\") {\n    return null;\n}\n\n// Đọc hai ngưỡng đã bấm Lưu.\nconst onThreshold = flow.get(\"fanOnThreshold\");\nconst offThreshold = flow.get(\"fanOffThreshold\");\n\nif (\n    !Number.isFinite(onThreshold) ||\n    !Number.isFinite(offThreshold) ||\n    offThreshold >= onThreshold\n) {\n    return null;\n}\n\n// Xác định lệnh cần gửi.\nlet action;\n\nif (temperature >= onThreshold) {\n    action = \"on\";\n} else if (temperature <= offThreshold) {\n    action = \"off\";\n} else {\n    // Trong khoảng giữa hai ngưỡng: không gửi lệnh mới.\n    return null;\n}\n\n// Tránh gửi lặp cùng một lệnh ở mọi số đo.\nconst lastCommand = flow.get(\"fanLastCommand\");\n\nif (\n    lastCommand &&\n    lastCommand.state === action &&\n    lastCommand.mode === \"auto\"\n) {\n    return null;\n}\n\nflow.set(\"fanLastCommand\", {\n    state: action,\n    mode: \"auto\"\n});\n\nmsg.topic = \"smart-rack/fan/set\";\n\nmsg.payload = JSON.stringify({\n    state: action,\n    mode: \"auto\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3980,
+        "y": 1520,
+        "wires": [
+            [
+                "467a88d7f0e40fdc"
+            ]
+        ]
+    },
+    {
+        "id": "dfead55dfb5b269c",
+        "type": "mqtt in",
+        "z": "0a074705b042a58e",
+        "name": "",
+        "topic": "smart-rack/fan/status",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5e76632a0e3075e7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2160,
+        "y": 1220,
+        "wires": [
+            [
+                "092064a23956185d"
+            ]
+        ]
+    },
+    {
+        "id": "092064a23956185d",
+        "type": "function",
+        "z": "0a074705b042a58e",
+        "name": "Cập nhật trạng thái và sự kiện quạt",
+        "func": "// 1. Đọc phản hồi JSON từ ESP32.\nlet data;\n\ntry {\n    let payload = msg.payload;\n\n    if (Buffer.isBuffer(payload)) {\n        payload = payload.toString();\n    }\n\n    data = typeof payload === \"string\"\n        ? JSON.parse(payload)\n        : payload;\n} catch {\n    node.warn(\"Phản hồi quạt không phải JSON hợp lệ.\");\n    return null;\n}\n\nif (!data || typeof data !== \"object\") {\n    return null;\n}\n\nconst state = data.state;\nconst mode = data.mode;\n\n// 2. Kiểm tra nội dung phản hồi.\nif (state !== \"on\" && state !== \"off\") {\n    node.warn(\"Trạng thái quạt phải là on hoặc off.\");\n    return null;\n}\n\nif (mode !== \"auto\" && mode !== \"manual\") {\n    node.warn(\"Chế độ quạt phải là auto hoặc manual.\");\n    return null;\n}\n\n// 3. Đọc phản hồi trước đó để kiểm tra trùng.\nconst previous = flow.get(\"fanLastFeedback\");\n\n// Lưu trạng thái ESP32 đã báo về.\n// Không thay đổi fanMode: đó là chế độ người dùng đang chọn.\nflow.set(\"fanActualState\", state);\nflow.set(\"fanActualMode\", mode);\n\nflow.set(\"fanLastFeedback\", {\n    state: state,\n    mode: mode\n});\n\n// 4. Chuẩn bị dữ liệu cho ô trạng thái.\nconst statusMessage = {\n    payload:\n        (state === \"on\" ? \"Đang bật\" : \"Đang tắt\") +\n        (mode === \"auto\" ? \" — Auto\" : \" — Manual\")\n};\n\n// Chuẩn bị dữ liệu đồng bộ nút On/Off.\nconst manualMessage = {\n    payload: state\n};\n\n// 5. Tin retained chỉ cập nhật giao diện,\n// không ghi thành một sự kiện mới.\nif (msg.retain) {\n    return [\n        statusMessage,\n        null,\n        manualMessage\n    ];\n}\n\n// Phản hồi giống lần trước:\n// vẫn đồng bộ giao diện nhưng không thêm log trùng.\nif (\n    previous &&\n    previous.state === state &&\n    previous.mode === mode\n) {\n    return [\n        statusMessage,\n        null,\n        manualMessage\n    ];\n}\n\n// 6. Tạo sự kiện từ phản hồi mới.\nconst event = {\n    time: new Date().toLocaleString(\"vi-VN\", {\n        timeZone: \"Asia/Ho_Chi_Minh\"\n    }),\n\n    event: state === \"on\"\n        ? \"ESP32 xác nhận bật quạt\"\n        : \"ESP32 xác nhận tắt quạt\",\n\n    details: mode === \"auto\"\n        ? \"Chế độ Auto\"\n        : \"Chế độ Manual\"\n};\n\n// 7. Thêm sự kiện mới lên đầu danh sách.\nlet events = flow.get(\"fanEvents\");\n\nif (!Array.isArray(events)) {\n    events = [];\n}\n\nevents.unshift(event);\n\n// Chỉ giữ 100 sự kiện gần nhất.\nevents = events.slice(0, 100);\n\nflow.set(\"fanEvents\", events);\n\n// 8. Gửi dữ liệu qua ba đầu ra.\nreturn [\n    statusMessage,\n    { payload: events },\n    manualMessage\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2660,
+        "y": 1260,
+        "wires": [
+            [
+                "37430730d66ac652"
+            ],
+            [
+                "1d50f5c25e3a1e01"
+            ],
+            [
+                "2c50007136e9bd02"
+            ]
+        ]
+    },
+    {
+        "id": "ca012aa97e562821",
+        "type": "ui-group",
+        "name": "Hiện thị nhiệt độ theo chart",
+        "page": "8d66d7a9e58359be",
+        "width": "12",
+        "height": "3",
+        "order": 8,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -114,22 +2264,6 @@
         "width": "12",
         "height": 1,
         "order": 7,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "ca012aa97e562821",
-        "type": "ui-group",
-        "name": "Hiện thị nhiệt độ theo chart",
-        "page": "8d66d7a9e58359be",
-        "width": "12",
-        "height": "3",
-        "order": 8,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -267,70 +2401,27 @@
         "tab": ""
     },
     {
-        "id": "f7fe18bed26cc7ba",
-        "type": "ui-page",
-        "name": "Login",
-        "ui": "ee12acec70bfb2ac",
-        "path": "/login",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "48f9ccc915c30b7c",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 2,
+        "id": "637376de6773f49c",
+        "type": "ui-group",
+        "name": "Nhiệt độ hiện tại",
+        "page": "8d66d7a9e58359be",
+        "width": "3",
+        "height": "2",
+        "order": 1,
+        "showTitle": true,
         "className": "",
         "visible": "true",
-        "disabled": "false"
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
     },
     {
-        "id": "5623094f5611c1f8",
-        "type": "tls-config",
-        "name": "EMQX TLS",
-        "certType": "files",
-        "cert": "",
-        "key": "",
-        "p12": "",
-        "p12name": "",
-        "ca": "",
-        "certname": "",
-        "keyname": "",
-        "caname": "emqxsl-ca.crt",
-        "servername": "uee61e0f.ala.asia-southeast1.emqxsl.com",
-        "verifyservercert": true,
-        "alpnprotocol": "",
-        "certEnv": "",
-        "keyEnv": "",
-        "caEnv": ""
-    },
-    {
-        "id": "cc2e6a8e86f3633d",
+        "id": "5e76632a0e3075e7",
         "type": "mqtt-broker",
-        "name": "Server MQTT Broker",
+        "name": "Hivemq Broker",
         "broker": "broker.hivemq.com",
-        "port": "1883",
-        "tls": "5623094f5611c1f8",
+        "port": 1883,
         "clientid": "",
         "autoConnect": true,
         "usetls": false,
@@ -357,72 +2448,24 @@
         "sessionExpiry": ""
     },
     {
-        "id": "526c379e1aa1431b",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "@flowfuse/node-red-dashboard": "1.38.0",
-            "node-red-node-email": "5.2.5"
-        }
-    },
-    {
-        "id": "fb0b117673e34c0c",
-        "type": "firebase admin",
-        "name": "firebase-auth"
-    },
-    {
-        "id": "779504825be8cd2c",
-        "type": "ui-group",
-        "name": "Group 12",
-        "page": "8d66d7a9e58359be",
-        "width": 6,
-        "height": 1,
-        "order": 12,
-        "showTitle": true,
-        "className": "",
-        "visible": true,
-        "disabled": false,
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "add50c4f16c756c9",
-        "type": "ui-page",
-        "name": "Quản lý thẻ RFID",
-        "ui": "ee12acec70bfb2ac",
-        "path": "/page2",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "48f9ccc915c30b7c",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
+        "id": "ee12acec70bfb2ac",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
         ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 3,
-        "className": "",
-        "visible": true,
-        "disabled": false
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
     },
     {
         "id": "fb1b0d854eb6fd43",
@@ -473,36 +2516,96 @@
         "tab": ""
     },
     {
-        "id": "fa1be4aa4a169549",
+        "id": "8546b59182fb44c4",
         "type": "ui-group",
-        "name": "Group 16",
-        "page": "8d66d7a9e58359be",
+        "name": "Account",
+        "page": "751e19ed1a5ab281",
         "width": 6,
         "height": 1,
-        "order": 13,
+        "order": 1,
         "showTitle": true,
         "className": "",
-        "visible": true,
-        "disabled": false,
+        "visible": "true",
+        "disabled": "false",
         "groupType": "default",
         "keepLoaded": false,
         "tab": ""
     },
     {
-        "id": "f018f2d93c079a84",
-        "type": "ui-group",
-        "name": "Group 17",
-        "page": "add50c4f16c756c9",
-        "width": 6,
-        "height": 1,
-        "order": 4,
-        "showTitle": true,
+        "id": "8d66d7a9e58359be",
+        "type": "ui-page",
+        "name": "Overview",
+        "ui": "ee12acec70bfb2ac",
+        "path": "/overview",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "48f9ccc915c30b7c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
         "className": "",
         "visible": true,
-        "disabled": false,
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
+        "disabled": false
+    },
+    {
+        "id": "add50c4f16c756c9",
+        "type": "ui-page",
+        "name": "Quản lý thẻ RFID",
+        "ui": "ee12acec70bfb2ac",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "48f9ccc915c30b7c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 3,
+        "className": "",
+        "visible": true,
+        "disabled": false
     },
     {
         "id": "751e19ed1a5ab281",
@@ -543,2126 +2646,31 @@
         "disabled": "false"
     },
     {
-        "id": "8546b59182fb44c4",
-        "type": "ui-group",
-        "name": "Account",
-        "page": "751e19ed1a5ab281",
-        "width": 6,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "699c459834803c6e",
-        "type": "ui-chart",
-        "z": "059426315f218c0e",
-        "group": "ca012aa97e562821",
-        "name": "",
-        "label": "chart",
-        "order": 1,
-        "chartType": "line",
-        "category": "topic",
-        "categoryType": "msg",
-        "xAxisLabel": "Thời gian đã lưu cùng số đo",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Giá trị nhiệt độ",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "",
-        "ymax": "",
-        "bins": 10,
-        "action": "replace",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "3600",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": "12",
-        "height": "3",
-        "className": "",
-        "interpolation": "linear",
-        "x": 3030,
-        "y": 1380,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "e63708219aab9ffc",
-        "type": "ui-text-input",
-        "z": "059426315f218c0e",
-        "group": "f7bb698313da098a",
-        "name": "Nhập khoảng thời gian bắt đầu",
-        "label": "Từ lúc",
-        "order": 1,
-        "width": "5",
-        "height": "1",
-        "topic": "from",
-        "topicType": "str",
-        "mode": "datetime-local",
-        "tooltip": "",
-        "delay": 300,
-        "passthru": false,
-        "sendOnDelay": false,
-        "sendOnBlur": true,
-        "sendOnEnter": true,
-        "className": "",
-        "clearable": false,
-        "sendOnClear": false,
-        "icon": "",
-        "iconPosition": "left",
-        "iconInnerPosition": "inside",
-        "x": 3110,
-        "y": 1340,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "9fdb8dadea8aca8a",
-        "type": "ui-text-input",
-        "z": "059426315f218c0e",
-        "group": "f7bb698313da098a",
-        "name": "Nhập khoảng thời gian kết thúc",
-        "label": "Đến lúc",
-        "order": 2,
-        "width": "5",
-        "height": "1",
-        "topic": "to",
-        "topicType": "str",
-        "mode": "datetime-local",
-        "tooltip": "",
-        "delay": 300,
-        "passthru": false,
-        "sendOnDelay": false,
-        "sendOnBlur": true,
-        "sendOnEnter": true,
-        "className": "",
-        "clearable": false,
-        "sendOnClear": false,
-        "icon": "",
-        "iconPosition": "left",
-        "iconInnerPosition": "inside",
-        "x": 3390,
-        "y": 1340,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "19afb34a8759eaaa",
-        "type": "ui-button",
-        "z": "059426315f218c0e",
-        "group": "f7bb698313da098a",
-        "name": "Tìm nhiệt độ theo thời gian",
-        "label": "Xem lịch sử",
-        "order": 3,
-        "width": "2",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 3660,
-        "y": 1340,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "2c15880113852515",
-        "type": "ui-gauge",
-        "z": "059426315f218c0e",
-        "name": "Đồng hồ hiện thị nhiệt độ trong 5ph tiếp theo",
-        "group": "7fe8289be75ebdc4",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": "3",
-        "height": "2",
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "gauge",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "units",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": 10,
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 3150,
-        "y": 1140,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "c0fef54d59735054",
-        "type": "ui-text",
-        "z": "059426315f218c0e",
-        "group": "b0c85597f19e79f6",
-        "order": 1,
-        "width": "2",
-        "height": "2",
-        "name": "Trạng thái quạt",
-        "label": "",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 3060,
-        "y": 1180,
-        "wires": []
-    },
-    {
-        "id": "d13fbe0182e82ad1",
-        "type": "ui-text",
-        "z": "059426315f218c0e",
-        "group": "0f41bf785d57ef06",
-        "order": 1,
-        "width": "2",
-        "height": "2",
-        "name": "Trạng thái khoá",
-        "label": "Đang khoá",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 3060,
-        "y": 1220,
-        "wires": []
-    },
-    {
-        "id": "84a9f4e6f53338ce",
-        "type": "ui-text",
-        "z": "059426315f218c0e",
-        "group": "9e971f23c3932e7b",
-        "order": 1,
-        "width": "2",
-        "height": "2",
-        "name": "Trạng thái kết nối",
-        "label": "",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 3070,
-        "y": 1260,
-        "wires": []
-    },
-    {
-        "id": "34b17d099e7790d1",
-        "type": "ui-button-group",
-        "z": "059426315f218c0e",
-        "name": "Chọn chế độ quạt",
-        "group": "3aa2fd43057e2220",
-        "order": 1,
-        "width": "12",
-        "height": 1,
-        "label": "Chế độ",
-        "className": "",
-        "rounded": true,
-        "useThemeColors": true,
-        "passthru": false,
-        "options": [
-            {
-                "label": "Auto",
-                "icon": "",
-                "value": "option_0",
-                "valueType": "str",
-                "color": "#009933"
-            },
-            {
-                "label": "Manual",
-                "icon": "",
-                "value": "option_1",
-                "valueType": "str",
-                "color": "#999999"
-            }
-        ],
-        "topic": "fan.mode",
-        "topicType": "str",
-        "x": 3070,
-        "y": 1480,
-        "wires": [
-            [
-                "c9c0dd6e38853dd0"
-            ]
-        ]
-    },
-    {
-        "id": "f9183bf22c017c63",
-        "type": "ui-text",
-        "z": "059426315f218c0e",
-        "group": "3aa2fd43057e2220",
-        "order": 2,
-        "width": "4",
-        "height": "1",
-        "name": "Ngưỡng bật quạt",
-        "label": "Ngưỡng bật quạt",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 3070,
-        "y": 1560,
-        "wires": []
-    },
-    {
-        "id": "ac7d36c6de1bf20a",
-        "type": "ui-text-input",
-        "z": "059426315f218c0e",
-        "group": "3aa2fd43057e2220",
-        "name": "Giá trị ngưỡng bật",
-        "label": "Giá trị",
-        "order": 3,
-        "width": "8",
-        "height": "1",
-        "topic": "fan.onDraft",
-        "topicType": "str",
-        "mode": "number",
-        "tooltip": "",
-        "delay": 300,
-        "passthru": false,
-        "sendOnDelay": false,
-        "sendOnBlur": true,
-        "sendOnEnter": true,
-        "className": "",
-        "clearable": false,
-        "sendOnClear": false,
-        "icon": "",
-        "iconPosition": "left",
-        "iconInnerPosition": "inside",
-        "x": 3270,
-        "y": 1560,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "2c90de69a9529061",
-        "type": "ui-text",
-        "z": "059426315f218c0e",
-        "group": "3aa2fd43057e2220",
-        "order": 4,
-        "width": "4",
-        "height": "1",
-        "name": "Ngưỡng tắt quạt",
-        "label": "Ngưỡng tắt quạt",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 3060,
-        "y": 1600,
-        "wires": []
-    },
-    {
-        "id": "2b824e5aa7ba9e05",
-        "type": "ui-text-input",
-        "z": "059426315f218c0e",
-        "group": "3aa2fd43057e2220",
-        "name": "Giá trị ngưỡng tắt",
-        "label": "Giá trị ",
-        "order": 5,
-        "width": "8",
-        "height": "1",
-        "topic": "fan.offDraft",
-        "topicType": "str",
-        "mode": "number",
-        "tooltip": "",
-        "delay": 300,
-        "passthru": false,
-        "sendOnDelay": false,
-        "sendOnBlur": true,
-        "sendOnEnter": true,
-        "className": "",
-        "clearable": false,
-        "sendOnClear": false,
-        "icon": "",
-        "iconPosition": "left",
-        "iconInnerPosition": "inside",
-        "x": 3270,
-        "y": 1600,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "87e4f4e0ae3c5656",
-        "type": "ui-button",
-        "z": "059426315f218c0e",
-        "group": "3aa2fd43057e2220",
-        "name": "Lưu ngưỡng bật tắt",
-        "label": "Lưu",
-        "order": 6,
-        "width": "12",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "",
-        "payloadType": "str",
-        "topic": "fan.save",
-        "topicType": "str",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 3070,
-        "y": 1700,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "a3c61b64edc85e5b",
-        "type": "ui-button-group",
-        "z": "059426315f218c0e",
-        "name": "Bật/Tắt quạt",
-        "group": "3aa2fd43057e2220",
-        "order": 7,
-        "width": "12",
-        "height": 1,
-        "label": "Bật/Tắt",
-        "className": "",
-        "rounded": true,
-        "useThemeColors": true,
-        "passthru": false,
-        "options": [
-            {
-                "label": "On",
-                "icon": "",
-                "value": "on",
-                "valueType": "str",
-                "color": "#009933"
-            },
-            {
-                "label": "Off",
-                "icon": "",
-                "value": "off",
-                "valueType": "str",
-                "color": "#999999"
-            }
-        ],
-        "topic": "fan.manual",
-        "topicType": "str",
-        "x": 3050,
-        "y": 1740,
-        "wires": [
-            [
-                "e9d72005fb2b1f87"
-            ]
-        ]
-    },
-    {
-        "id": "808bb17f017acec5",
-        "type": "ui-button-group",
-        "z": "059426315f218c0e",
-        "name": "Mở/Khoá tủ",
-        "group": "6cb25acc9a3a9970",
-        "order": 1,
-        "width": "12",
-        "height": 1,
-        "label": "Mở/Khoá",
-        "className": "",
-        "rounded": true,
-        "useThemeColors": true,
-        "passthru": false,
-        "options": [
-            {
-                "label": "Mở",
-                "icon": "",
-                "value": "option_0",
-                "valueType": "str",
-                "color": "#009933"
-            },
-            {
-                "label": "Khoá",
-                "icon": "",
-                "value": "option_1",
-                "valueType": "str",
-                "color": "#999999"
-            }
-        ],
-        "topic": "topic",
-        "topicType": "msg",
-        "x": 3050,
-        "y": 1860,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "762058e7f095bcbd",
-        "type": "ui-button-group",
-        "z": "059426315f218c0e",
-        "name": "Chọn sự kiện",
-        "group": "7c407b6394fb7dcc",
-        "order": 1,
-        "width": "12",
-        "height": 1,
-        "label": "Chọn sự kiện",
-        "className": "",
-        "rounded": true,
-        "useThemeColors": true,
-        "passthru": false,
-        "options": [
-            {
-                "label": "Sự kiện nhiệt độ / sự kiện",
-                "icon": "",
-                "value": "option_0",
-                "valueType": "str",
-                "color": "#009933"
-            },
-            {
-                "label": "Lượt quét thẻ RFID",
-                "icon": "",
-                "value": "option_1",
-                "valueType": "str",
-                "color": "#999999"
-            }
-        ],
-        "topic": "topic",
-        "topicType": "msg",
-        "x": 3050,
-        "y": 1960,
-        "wires": [
-            [
-                "207c4551d99308db"
-            ]
-        ]
-    },
-    {
-        "id": "6f413cc0478d9bed",
-        "type": "ui-table",
-        "z": "059426315f218c0e",
-        "group": "7c407b6394fb7dcc",
-        "name": "Bảng sự kiện RFID",
-        "label": "",
-        "order": 3,
-        "width": "12",
-        "height": "5",
-        "maxrows": "10",
-        "passthru": false,
-        "autocols": true,
-        "showSearch": true,
-        "deselect": true,
-        "selectionType": "none",
-        "columns": [],
-        "mobileBreakpoint": "sm",
-        "mobileBreakpointType": "defaults",
-        "action": "replace",
-        "className": "",
-        "x": 3070,
-        "y": 2040,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "6187dee64b6020a4",
-        "type": "ui-table",
-        "z": "059426315f218c0e",
-        "group": "7c407b6394fb7dcc",
-        "name": "Bảng sự kiện quạt",
-        "label": "",
-        "order": 2,
-        "width": "12",
-        "height": "5",
-        "maxrows": "10",
-        "passthru": false,
-        "autocols": false,
-        "showSearch": true,
-        "deselect": true,
-        "selectionType": "none",
-        "columns": [
-            {
-                "title": "Thời gian",
-                "key": "time",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            },
-            {
-                "title": "Sự kiện",
-                "key": "event",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            },
-            {
-                "title": "Chi tiết",
-                "key": "details",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            }
-        ],
-        "mobileBreakpoint": "sm",
-        "mobileBreakpointType": "defaults",
-        "action": "replace",
-        "className": "",
-        "x": 3310,
-        "y": 2040,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "e9d72005fb2b1f87",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "function 1",
-        "func": "// Nhận lựa chọn từ nút On/Off.\nconst action = msg.payload;\n\nif (action !== \"on\" && action !== \"off\") {\n    node.warn(\"Giá trị cần là on hoặc off\");\n    return null;\n}\n\n// Tạo một dòng sự kiện.\nconst event = {\n    time: new Date().toLocaleString(\"vi-VN\", {\n        timeZone: \"Asia/Ho_Chi_Minh\"\n    }),\n\n    event: action === \"on\"\n        ? \"Yêu cầu bật quạt\"\n        : \"Yêu cầu tắt quạt\",\n\n    details: \"Thử giao diện — chưa gửi lệnh đến ESP32\"\n};\n\n// Lấy các sự kiện đã giữ trong bộ nhớ.\nlet events = flow.get(\"rackEventPreview\") || [];\n\n// Thêm sự kiện mới lên đầu danh sách.\nevents.unshift(event);\n\n// Chỉ giữ 100 sự kiện gần nhất cho bài thử.\nevents = events.slice(0, 100);\n\nflow.set(\"rackEventPreview\", events);\n\n// Đưa toàn bộ danh sách hiện tại sang bảng.\nmsg.payload = events;\nmsg.action = \"replace\";\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3240,
-        "y": 1740,
-        "wires": [
-            [
-                "6187dee64b6020a4"
-            ]
-        ]
-    },
-    {
-        "id": "7ee9c932f0b4f862",
-        "type": "ui-text",
-        "z": "059426315f218c0e",
-        "group": "cde35cfee51eac06",
-        "order": 1,
-        "width": "4",
-        "height": "1",
-        "name": "Ngưỡng cảnh báo mail",
-        "label": "Ngưỡng cảnh báo mail",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 3080,
-        "y": 2140,
-        "wires": []
-    },
-    {
-        "id": "1c737296c8cf7326",
-        "type": "ui-text-input",
-        "z": "059426315f218c0e",
-        "group": "cde35cfee51eac06",
-        "name": "Khung nhập giá trị ngưỡng cảnh báo",
-        "label": "",
-        "order": 2,
-        "width": "4",
-        "height": "1",
-        "topic": "mail.thresholdDraft",
-        "topicType": "str",
-        "mode": "number",
-        "tooltip": "",
-        "delay": 300,
-        "passthru": true,
-        "sendOnDelay": false,
-        "sendOnBlur": true,
-        "sendOnEnter": true,
-        "className": "",
-        "clearable": false,
-        "sendOnClear": false,
-        "icon": "",
-        "iconPosition": "left",
-        "iconInnerPosition": "inside",
-        "x": 3370,
-        "y": 2180,
-        "wires": [
-            [
-                "b7729dc7db59d572"
-            ]
-        ]
-    },
-    {
-        "id": "4c267aa8fc9ee338",
-        "type": "ui-button",
-        "z": "059426315f218c0e",
-        "group": "cde35cfee51eac06",
-        "name": "Nút lưu giá trị cảnh báo",
-        "label": "Lưu",
-        "order": 3,
-        "width": "4",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 3930,
-        "y": 2180,
-        "wires": [
-            [
-                "992d1cda133d3a7d"
-            ]
-        ]
-    },
-    {
-        "id": "c9c0dd6e38853dd0",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "function 2",
-        "func": "// option_0 là Auto, option_1 là Manual\nconst isAuto = msg.payload === \"option_0\";\n\nif (!isAuto && msg.payload !== \"option_1\") {\n    return null;\n}\n\n// Output 1: ô ngưỡng và nút Lưu\n// Output 2: nút On/Off thủ công\nreturn [\n    { enabled: isAuto },\n    { enabled: !isAuto }\n];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3300,
-        "y": 1480,
-        "wires": [
-            [
-                "2b824e5aa7ba9e05",
-                "ac7d36c6de1bf20a",
-                "87e4f4e0ae3c5656"
-            ],
-            [
-                "a3c61b64edc85e5b"
-            ]
-        ]
-    },
-    {
-        "id": "b7729dc7db59d572",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "Nhận ngưỡng cảnh báo",
-        "func": "const threshold = Number(msg.payload);\n\nif (!Number.isFinite(threshold) || threshold <= 0) {\n    node.warn(\"Ngưỡng phải là số lớn hơn 0\");\n    return null;\n}\n\nflow.set(\"mailThresholdDraft\", threshold);\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3670,
-        "y": 2180,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "992d1cda133d3a7d",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "Lưu ngưỡng cảnh báo",
-        "func": "const threshold = flow.get(\"mailThresholdDraft\");\n\nif (typeof threshold !== \"number\") {\n    node.warn(\"Hãy nhập ngưỡng rồi rời ô nhập trước khi bấm Lưu\");\n    return null;\n}\n\nflow.set(\"mailThreshold\", threshold);\n\nmsg.payload = `Đã lưu ngưỡng cảnh báo: ${threshold} °C`;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 4220,
-        "y": 2180,
-        "wires": [
-            [
-                "10834ec380088c6f"
-            ]
-        ]
-    },
-    {
-        "id": "10834ec380088c6f",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 2",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 4460,
-        "y": 2180,
-        "wires": []
-    },
-    {
-        "id": "49914a58d4a3ed38",
-        "type": "inject",
-        "z": "059426315f218c0e",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "0.5",
-        "topic": "",
-        "payload": "",
-        "payloadType": "num",
-        "x": 2510,
-        "y": 2180,
-        "wires": [
-            [
-                "a9646d5d98d8b216"
-            ]
-        ]
-    },
-    {
-        "id": "a9646d5d98d8b216",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "Set giá trị ngưỡng gửi mail mặc định",
-        "func": "let threshold = flow.get(\"mailThreshold\");\n\n// Chỉ đặt mặc định nếu chưa có ngưỡng được lưu\nif (threshold === undefined || threshold === null) {\n    threshold = 30;\n    flow.set(\"mailThreshold\", threshold);\n}\n\nflow.set(\"mailThresholdDraft\", threshold);\n\n// Gửi ngưỡng hiện tại tới ô nhập để hiển thị trên Dashboard\nmsg.payload = threshold;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 2750,
-        "y": 2180,
-        "wires": [
-            [
-                "1c737296c8cf7326"
-            ]
-        ]
-    },
-    {
-        "id": "1b792726de0b1059",
-        "type": "ui-gauge",
-        "z": "059426315f218c0e",
-        "name": "Đồng hộ hiện thị nhiệt độ",
-        "group": "637376de6773f49c",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": "3",
-        "height": "2",
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "gauge",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "units",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": 10,
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 3090,
-        "y": 1100,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "18a3e1ad773a6ade",
-        "type": "mqtt in",
-        "z": "059426315f218c0e",
-        "name": "",
-        "topic": "smart-rack/temperature",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "cc2e6a8e86f3633d",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 2160,
-        "y": 1100,
-        "wires": [
-            [
-                "1b792726de0b1059",
-                "c31fb0f9dce9b6df"
-            ]
-        ]
-    },
-    {
-        "id": "c31fb0f9dce9b6df",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "Kiểm tra ngưỡng",
-        "func": "const temperature = Number(msg.payload);\nconst threshold = Number(flow.get(\"mailThreshold\"));\n\nif (temperature < threshold) {\n    return null; // Chưa vượt ngưỡng thì không gửi\n}\n\nconst now = Date.now();\nconst lastMailAt = flow.get(\"lastMailAt\") || 0;\nconst waitTime = 10 * 60 * 1000; // 10 phút\n\nif (now - lastMailAt < waitTime) {\n    return null; // Chưa đủ 10 phút thì bỏ qua\n}\n\nflow.set(\"lastMailAt\", now); // Ghi nhớ thời điểm gửi\n\nmsg.topic = \"Cảnh báo nhiệt độ Smart Rack\";\nmsg.payload = `Nhiệt độ ${temperature}°C đã vượt ngưỡng ${threshold}°C.`;\n\nreturn msg; // Gửi email",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 2770,
-        "y": 2240,
-        "wires": [
-            [
-                "fadca91503bfe776"
-            ]
-        ]
-    },
-    {
-        "id": "fadca91503bfe776",
-        "type": "e-mail",
-        "z": "059426315f218c0e",
-        "server": "smtp.gmail.com",
-        "port": "465",
-        "authtype": "BASIC",
-        "saslformat": true,
-        "token": "oauth2Response.access_token",
-        "secure": true,
-        "tls": true,
-        "name": "tiephua2008@gmail.com",
-        "dname": "Gửi mail cảnh báo",
-        "x": 3010,
-        "y": 2240,
-        "wires": []
-    },
-    {
-        "id": "7ddec9727fb58814",
-        "type": "ui-control",
-        "z": "059426315f218c0e",
-        "name": "",
-        "ui": "ee12acec70bfb2ac",
-        "events": "connect",
-        "outputs": 1,
-        "inputMode": "payload",
-        "actions": [],
-        "x": 3440,
-        "y": 1960,
-        "wires": [
-            [
-                "2fd323971c399c0b"
-            ]
-        ]
-    },
-    {
-        "id": "207c4551d99308db",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "function 3",
-        "func": "if (msg.payload === \"option_0\") {\n    // Sự kiện nhiệt độ/quạt\n    msg.payload = {\n        widgets: {\n            show: [\"Bảng sự kiện quạt\"],\n            hide: [\"Bảng sự kiện RFID\"]\n        }\n    };\n    return msg;\n}\n\nif (msg.payload === \"option_1\") {\n    // Lượt quét RFID\n    msg.payload = {\n        widgets: {\n            show: [\"Bảng sự kiện RFID\"],\n            hide: [\"Bảng sự kiện quạt\"]\n        }\n    };\n    return msg;\n}\n\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3260,
-        "y": 1960,
-        "wires": [
-            [
-                "7ddec9727fb58814"
-            ]
-        ]
-    },
-    {
-        "id": "2fd323971c399c0b",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "Set giá trị chế độ hiện thị log mặc định",
-        "func": "// Chỉ chạy khi Dashboard vừa mở\nif (msg.payload !== \"connect\") {\n    return null;\n}\n\nreturn [\n    // Cổng 1: chọn mục \"Sự kiện nhiệt độ / sự kiện\"\n    { payload: \"option_0\" },\n\n    // Cổng 2: hiện bảng sự kiện, ẩn bảng RFID\n    {\n        payload: {\n            widgets: {\n                show: [\"Bảng sự kiện quạt\"],\n                hide: [\"Bảng lượt quét RFID\"]\n            }\n        }\n    }\n];",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 2750,
-        "y": 1960,
-        "wires": [
-            [
-                "762058e7f095bcbd"
-            ]
-        ]
-    },
-    {
-        "id": "14394a2052c9eebe",
-        "type": "mqtt in",
-        "z": "059426315f218c0e",
-        "name": "smart-rack/status",
-        "topic": "smart-rack/status",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "cc2e6a8e86f3633d",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 2140,
-        "y": 1160,
-        "wires": [
-            [
-                "a154ccf8e39c04ef"
-            ]
-        ]
-    },
-    {
-        "id": "a154ccf8e39c04ef",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "Set giá trị status theo mqtt",
-        "func": "const status = String(msg.payload).trim();\n\nif (status === \"online\") {\n    msg.payload = \"Đã kết nối\";\n} else if (status === \"offline\") {\n    msg.payload = \"Mất kết nối\";\n} else {\n    msg.payload = \"Chưa xác định\";\n}\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 2710,
-        "y": 1160,
-        "wires": [
-            [
-                "84a9f4e6f53338ce"
-            ]
-        ]
-    },
-    {
-        "id": "650b89fe188f900c",
-        "type": "inject",
-        "z": "059426315f218c0e",
-        "name": "Mỗi 3 giây.",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "3",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 3070,
-        "y": 920,
-        "wires": [
-            [
-                "1681883e46037614"
-            ]
-        ]
-    },
-    {
-        "id": "1681883e46037614",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "Khởi tạo nhiệt độ",
-        "func": "// Tạo nhiệt độ từ 26 đến 34°C.\nconst temperature = Number(\n    (26 + Math.random() * 8).toFixed(1)\n);\n\nconst state = {\n    temperature,\n    updatedAt: new Date().toISOString(),\n    source: \"simulation\"\n};\n\n// Lưu giá trị gần nhất để API có thể đọc.\nflow.set(\"rackState\", state);\n\n// Chuyển sang Debug để kiểm tra.\nmsg.payload = temperature;\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3290,
-        "y": 920,
-        "wires": [
-            [
-                "5d04d90c25162b28",
-                "1b792726de0b1059"
-            ]
-        ]
-    },
-    {
-        "id": "5d04d90c25162b28",
-        "type": "websocket out",
-        "z": "059426315f218c0e",
-        "name": "Gửi nhiệt độ qua socket",
-        "server": "645b1098fa9def03",
-        "client": "",
-        "x": 3570,
-        "y": 840,
-        "wires": []
-    },
-    {
-        "id": "93c151252173306f",
-        "type": "http in",
-        "z": "059426315f218c0e",
-        "name": "Trang smart rack",
-        "url": "/rack",
-        "method": "get",
-        "upload": false,
-        "skipBodyParsing": false,
-        "swaggerDoc": "",
-        "x": 3040,
-        "y": 780,
-        "wires": [
-            [
-                "69f89b60bc9cd227"
-            ]
-        ]
-    },
-    {
-        "id": "69f89b60bc9cd227",
-        "type": "template",
-        "z": "059426315f218c0e",
-        "name": "Giao diện nhiệt độ",
-        "field": "payload",
-        "fieldType": "msg",
-        "format": "handlebars",
-        "syntax": "mustache",
-        "template": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\"\n        content=\"width=device-width, initial-scale=1\">\n  <title>Smart Rack</title>\n\n  <style>\n    body {\n      margin: 0;\n      background: #f3f4f6;\n      color: #1f2937;\n      font-family: Arial, sans-serif;\n    }\n\n    main {\n      max-width: 600px;\n      margin: 40px auto;\n      padding: 0 20px;\n    }\n\n    .card {\n      margin-top: 24px;\n      padding: 28px;\n      background: white;\n      border: 1px solid #ddd;\n      border-radius: 12px;\n    }\n\n    #temperature {\n      margin: 24px 0;\n      color: #2563eb;\n      font-size: 56px;\n      font-weight: bold;\n    }\n\n    .detail {\n      color: #666;\n      font-size: 14px;\n    }\n  </style>\n</head>\n\n<body>\n  <main>\n    <h1>Smart Rack</h1>\n    <p>Giám sát nhiệt độ tủ</p>\n\n    <section class=\"card\">\n      <h2>Nhiệt độ hiện tại</h2>\n\n      <div id=\"temperature\">-- °C</div>\n\n      <p id=\"connection\">Đang kết nối...</p>\n\n      <p class=\"detail\">\n        Cập nhật lúc:\n        <span id=\"updatedAt\">Chưa có dữ liệu</span>\n      </p>\n\n      <p class=\"detail\">\n        Nguồn:\n        <span id=\"source\">Chưa có dữ liệu</span>\n      </p>\n    </section>\n  </main>\n\n  <script>\n    const temperatureElement =\n      document.getElementById(\"temperature\");\n\n    const connectionElement =\n      document.getElementById(\"connection\");\n\n    const updatedAtElement =\n      document.getElementById(\"updatedAt\");\n\n    const sourceElement =\n      document.getElementById(\"source\");\n\n    function connect() {\n      // Dùng địa chỉ của chính server đang cung cấp trang web.\n      const protocol =\n        location.protocol === \"https:\" ? \"wss:\" : \"ws:\";\n\n      const socket = new WebSocket(\n        `${protocol}//${location.host}/ws/rack-temperature`\n      );\n\n      // Khi kết nối thành công.\n      socket.onopen = function () {\n        connectionElement.textContent =\n          \"Đã kết nối — đang chờ dữ liệu mới.\";\n      };\n\n      // Khi Node-RED gửi dữ liệu đến.\n      socket.onmessage = function (event) {\n        try {\n          const state = JSON.parse(event.data);\n\n          if (\n            typeof state.temperature !== \"number\" ||\n            !Number.isFinite(state.temperature)\n          ) {\n            throw new Error(\"Nhiệt độ không hợp lệ\");\n          }\n\n          temperatureElement.textContent =\n            state.temperature.toFixed(1) + \" °C\";\n\n          updatedAtElement.textContent =\n            new Date(state.updatedAt)\n              .toLocaleTimeString(\"vi-VN\");\n\n          sourceElement.textContent =\n            state.source === \"simulation\"\n              ? \"Mô phỏng\"\n              : state.source;\n\n          connectionElement.textContent =\n            \"Đang nhận dữ liệu.\";\n        } catch (error) {\n          connectionElement.textContent =\n            \"Nhận được dữ liệu không hợp lệ.\";\n\n          console.error(error);\n        }\n      };\n\n      // Khi mất kết nối, tự thử kết nối lại.\n      socket.onclose = function () {\n        connectionElement.textContent =\n          \"Mất kết nối — đang thử kết nối lại.\";\n\n        setTimeout(connect, 2000);\n      };\n\n      socket.onerror = function () {\n        socket.close();\n      };\n    }\n\n    connect();\n  </script>\n</body>\n</html>",
-        "output": "str",
-        "x": 3290,
-        "y": 780,
-        "wires": [
-            [
-                "11c615d6952ae6ae"
-            ]
-        ]
-    },
-    {
-        "id": "11c615d6952ae6ae",
-        "type": "http response",
-        "z": "059426315f218c0e",
-        "name": "Kết quả response",
-        "statusCode": "",
-        "headers": {},
-        "x": 3550,
-        "y": 780,
-        "wires": []
-    },
-    {
-        "id": "2c6c96c9d513f720",
-        "type": "http in",
-        "z": "059426315f218c0e",
-        "name": "",
-        "url": "/firebase-config",
-        "method": "get",
-        "upload": false,
-        "skipBodyParsing": false,
-        "swaggerDoc": "",
-        "x": 3110,
-        "y": 2200,
-        "wires": [
-            [
-                "975b7efd5222685e"
-            ]
-        ]
-    },
-    {
-        "id": "d9361eb5319c944e",
-        "type": "http response",
-        "z": "059426315f218c0e",
-        "name": "",
-        "statusCode": "200",
-        "headers": {},
-        "x": 3560,
-        "y": 2200,
-        "wires": []
-    },
-    {
-        "id": "975b7efd5222685e",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "function 3",
-        "func": "msg.payload = {\n    apiKey: env.get(\"API_KEY\"),\n    authDomain: env.get(\"AUTH_DOMAIN\"),\n    projectId: env.get(\"PROJECT_ID\"),\n    appId: env.get(\"APP_ID\")\n}\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3340,
-        "y": 2200,
-        "wires": [
-            [
-                "d9361eb5319c944e",
-                "7d5d61d0f680d42a"
-            ]
-        ]
-    },
-    {
-        "id": "7d5d61d0f680d42a",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 2",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 3560,
-        "y": 2320,
-        "wires": []
-    },
-    {
-        "id": "c11784260ff1332f",
-        "type": "inject",
-        "z": "059426315f218c0e",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 3140,
-        "y": 2420,
-        "wires": [
-            [
-                "070fa7931c8f0fde"
-            ]
-        ]
-    },
-    {
-        "id": "070fa7931c8f0fde",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "function 4",
-        "func": "msg.payload = {\n    chat_id: 9057158973,\n    text: \"testing...\"\n}\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3340,
-        "y": 2420,
-        "wires": [
-            [
-                "be32bf1ca0e55909"
-            ]
-        ]
-    },
-    {
-        "id": "be32bf1ca0e55909",
-        "type": "http request",
-        "z": "059426315f218c0e",
-        "name": "",
-        "method": "POST",
-        "ret": "obj",
-        "paytoqs": "ignore",
-        "url": "https://api.telegram.org/bot9028450504:AAFcOamyDNKJP3lOjeQB9YVqbdY6cCsBcuo/sendMessage",
-        "tls": "",
-        "persist": false,
-        "proxy": "",
-        "insecureHTTPParser": false,
-        "authType": "",
-        "senderr": false,
-        "headers": [],
-        "x": 3550,
-        "y": 2420,
-        "wires": [
-            [
-                "fb3b600b38bf4513"
-            ]
-        ]
-    },
-    {
-        "id": "fb3b600b38bf4513",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 3760,
-        "y": 2420,
-        "wires": []
-    },
-    {
-        "id": "35dfd3224cf9e8b0",
-        "type": "ui-table",
-        "z": "059426315f218c0e",
-        "group": "fb1b0d854eb6fd43",
-        "name": "",
-        "label": "",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "maxrows": 0,
-        "passthru": false,
-        "autocols": false,
-        "showSearch": true,
-        "deselect": true,
-        "selectionType": "click",
-        "columns": [
-            {
-                "title": "UID",
-                "key": "uid",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            },
-            {
-                "title": "Tên chủ thẻ",
-                "key": "name",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            },
-            {
-                "title": "Quyền mở khóa",
-                "key": "permission",
-                "keyType": "key",
-                "type": "text",
-                "width": "",
-                "align": "start"
-            }
-        ],
-        "mobileBreakpoint": "sm",
-        "mobileBreakpointType": "defaults",
-        "action": "replace",
-        "className": "",
-        "x": 3450,
-        "y": 180,
-        "wires": [
-            [
-                "d8bfa2e7df103980"
-            ]
-        ]
-    },
-    {
-        "id": "192883795680621f",
-        "type": "inject",
-        "z": "059426315f218c0e",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "[   { \"uid\": 1123123, \"name\": \"Nguyễn Văn A\", \"permission\": true, \"edit\": \"Chỉnh sửa\" },   { \"uid\": 2, \"name\": \"Trần Văn B\", \"permission\": true },   { \"uid\": 3, \"name\": \"Lê Văn C\", \"permission\": false } ]",
-        "payloadType": "json",
-        "x": 3230,
-        "y": 180,
-        "wires": [
-            [
-                "35dfd3224cf9e8b0"
-            ]
-        ]
-    },
-    {
-        "id": "d8bfa2e7df103980",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "send card info and show 'edit card' dialog",
-        "func": "let card_info = {\n    payload: {\n        uid: msg.payload.uid,\n        name: msg.payload.name,\n        permission: msg.payload.permission\n    }\n}\n\nlet dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn [card_info, dialog_control]",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3740,
-        "y": 180,
-        "wires": [
-            [
-                "890e9d8ba4d6b096",
-                "3cd638101314151f"
-            ],
-            [
-                "43b8448756efa212"
-            ]
-        ]
-    },
-    {
-        "id": "43b8448756efa212",
-        "type": "ui-control",
-        "z": "059426315f218c0e",
-        "name": "",
-        "ui": "ee12acec70bfb2ac",
-        "events": "none",
-        "outputs": 0,
-        "inputMode": "payload",
-        "actions": [],
-        "x": 4020,
-        "y": 260,
-        "wires": []
-    },
-    {
-        "id": "890e9d8ba4d6b096",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "extract uid and add uid to flow",
-        "func": "let new_msg = {\n    payload: msg.payload.uid\n}\nflow.set(\"uid\", msg.payload.uid);\nreturn new_msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 4090,
-        "y": 100,
-        "wires": [
-            [
-                "3375c5121593bce8"
-            ]
-        ]
-    },
-    {
-        "id": "3cd638101314151f",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "extract name and permission",
-        "func": "let new_msg = {\n    payload: {\n        name: msg.payload.name,\n        permission: msg.payload.permission\n    }\n}\nreturn new_msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 4080,
-        "y": 140,
-        "wires": [
-            [
-                "f8f4f9048f90728d"
-            ]
-        ]
-    },
-    {
-        "id": "3375c5121593bce8",
-        "type": "ui-text",
-        "z": "059426315f218c0e",
-        "group": "9f02bd76a4e7e87c",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "name": "",
-        "label": "UID: ",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 4310,
-        "y": 40,
-        "wires": []
-    },
-    {
-        "id": "f8f4f9048f90728d",
-        "type": "ui-form",
-        "z": "059426315f218c0e",
-        "name": "edit card form",
-        "group": "9f02bd76a4e7e87c",
-        "label": "",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "options": [
-            {
-                "label": "Tên chủ thẻ",
-                "key": "name",
-                "type": "text",
-                "required": true,
-                "rows": null
-            },
-            {
-                "label": "Quyền mở khóa",
-                "key": "permission",
-                "type": "switch",
-                "required": false,
-                "rows": null
-            }
-        ],
-        "formValue": {
-            "name": "",
-            "permission": false
+        "id": "48f9ccc915c30b7c",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
         },
-        "payload": "",
-        "submit": "submit",
-        "cancel": "clear",
-        "resetOnSubmit": false,
-        "topic": "topic",
-        "topicType": "msg",
-        "splitLayout": "",
-        "className": "",
-        "passthru": false,
-        "dropdownOptions": [],
-        "x": 4300,
-        "y": 140,
-        "wires": [
-            [
-                "135eac025fc3ac08",
-                "ed783c06086f8d15"
-            ]
-        ]
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
     },
     {
-        "id": "135eac025fc3ac08",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "hide 'edit card' dialog",
-        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            hide: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 4520,
-        "y": 200,
-        "wires": [
-            [
-                "1d7230e83c5e6276"
-            ]
-        ]
-    },
-    {
-        "id": "1d7230e83c5e6276",
-        "type": "ui-control",
-        "z": "059426315f218c0e",
-        "name": "",
-        "ui": "ee12acec70bfb2ac",
-        "events": "none",
-        "outputs": 0,
-        "inputMode": "payload",
-        "actions": [],
-        "x": 4720,
-        "y": 200,
-        "wires": []
-    },
-    {
-        "id": "4b0b9c3c38a11712",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 3",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 4900,
-        "y": 100,
-        "wires": []
-    },
-    {
-        "id": "ed783c06086f8d15",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "combine form data with uid and set action = 'update'",
-        "func": "let new_msg = {\n    payload: msg.payload\n}\nnew_msg.payload.uid = flow.get(\"uid\");\nnew_msg.payload.action = 'update'\n\nreturn new_msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 4610,
-        "y": 100,
-        "wires": [
-            [
-                "4b0b9c3c38a11712"
-            ]
-        ]
-    },
-    {
-        "id": "f2bb13547435a568",
-        "type": "ui-button",
-        "z": "059426315f218c0e",
-        "group": "fb1b0d854eb6fd43",
-        "name": "Thêm thẻ",
-        "label": "+ Thêm thẻ",
-        "order": 2,
-        "width": "2",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 3460,
-        "y": 320,
-        "wires": [
-            [
-                "b6df05988ba3fc40"
-            ]
-        ]
-    },
-    {
-        "id": "b6df05988ba3fc40",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "show 'add card' dialog",
-        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Thêm thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3680,
-        "y": 320,
-        "wires": [
-            [
-                "b1f8269d877add47"
-            ]
-        ]
-    },
-    {
-        "id": "b1f8269d877add47",
-        "type": "ui-control",
-        "z": "059426315f218c0e",
-        "name": "",
-        "ui": "ee12acec70bfb2ac",
-        "events": "none",
-        "outputs": 0,
-        "inputMode": "payload",
-        "actions": [],
-        "x": 3900,
-        "y": 320,
-        "wires": []
-    },
-    {
-        "id": "0b082422c55b7c57",
-        "type": "ui-form",
-        "z": "059426315f218c0e",
-        "name": "add card form",
-        "group": "aa336f50f5d13414",
-        "label": "",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "options": [
-            {
-                "label": "UID",
-                "key": "uid",
-                "type": "number",
-                "required": true,
-                "rows": null
-            },
-            {
-                "label": "Tên chủ thẻ",
-                "key": "name",
-                "type": "text",
-                "required": true,
-                "rows": null
-            },
-            {
-                "label": "Quyền mở khóa",
-                "key": "permission",
-                "type": "switch",
-                "required": false,
-                "rows": null
-            }
-        ],
-        "formValue": {
-            "uid": "",
-            "name": "",
-            "permission": false
-        },
-        "payload": "",
-        "submit": "submit",
-        "cancel": "clear",
-        "resetOnSubmit": false,
-        "topic": "topic",
-        "topicType": "msg",
-        "splitLayout": "",
-        "className": "",
-        "passthru": false,
-        "dropdownOptions": [],
-        "x": 3480,
-        "y": 400,
-        "wires": [
-            [
-                "498dd75d39b0ebdc",
-                "11dfcc92778541f4"
-            ]
-        ]
-    },
-    {
-        "id": "498dd75d39b0ebdc",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "hide 'add card' dialog",
-        "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            hide: [\"Thêm thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3680,
-        "y": 400,
-        "wires": [
-            [
-                "12751c61fb09e427"
-            ]
-        ]
-    },
-    {
-        "id": "12751c61fb09e427",
-        "type": "ui-control",
-        "z": "059426315f218c0e",
-        "name": "",
-        "ui": "ee12acec70bfb2ac",
-        "events": "none",
-        "outputs": 0,
-        "inputMode": "payload",
-        "actions": [],
-        "x": 3900,
-        "y": 400,
-        "wires": []
-    },
-    {
-        "id": "56c0b09fd9f462ae",
-        "type": "ui-button",
-        "z": "059426315f218c0e",
-        "group": "9f02bd76a4e7e87c",
-        "name": "'delete card' button",
-        "label": "Xóa thẻ",
-        "order": 3,
-        "width": "2",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 4310,
-        "y": 280,
-        "wires": [
-            [
-                "8b10f2ce49051500",
-                "135eac025fc3ac08"
-            ]
-        ]
-    },
-    {
-        "id": "11dfcc92778541f4",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "get form data and set action = 'create'",
-        "func": "let new_msg = {\n    payload: msg.payload\n}\nnew_msg.payload.action = 'create'\n\nreturn new_msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3730,
-        "y": 460,
-        "wires": [
-            [
-                "385a024baaa4b94f"
-            ]
-        ]
-    },
-    {
-        "id": "385a024baaa4b94f",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 4",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 3980,
-        "y": 460,
-        "wires": []
-    },
-    {
-        "id": "8b10f2ce49051500",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "get uid and set action = 'delete'",
-        "func": "let new_msg = {\n    payload: {\n        uid: flow.get(\"uid\"),\n        action: 'delete'\n    }\n}\n\nreturn new_msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 4550,
-        "y": 340,
-        "wires": [
-            [
-                "d5ca4369c9be8932"
-            ]
-        ]
-    },
-    {
-        "id": "d5ca4369c9be8932",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 5",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 4800,
-        "y": 340,
-        "wires": []
-    },
-    {
-        "id": "e6cd1fd56cf6bf79",
-        "type": "http in",
-        "z": "059426315f218c0e",
-        "name": "",
-        "url": "/logout",
-        "method": "post",
-        "upload": false,
-        "skipBodyParsing": false,
-        "swaggerDoc": "",
-        "x": 3470,
-        "y": 2700,
-        "wires": [
-            [
-                "3cdb0f0eb5853825",
-                "f9fa94f248f88f98"
-            ]
-        ]
-    },
-    {
-        "id": "3cdb0f0eb5853825",
-        "type": "function",
-        "z": "059426315f218c0e",
-        "name": "function 5",
-        "func": "msg.statusCode = 200;\n\nmsg.headers = {\n    \"Set-Cookie\": \"firebase_id_token=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0\"\n};\n\nmsg.payload = {\n    success: true,\n    message: \"Logout successful\"\n};\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 3660,
-        "y": 2700,
-        "wires": [
-            [
-                "f3a3d41f728a2151"
-            ]
-        ]
-    },
-    {
-        "id": "f3a3d41f728a2151",
-        "type": "http response",
-        "z": "059426315f218c0e",
-        "name": "",
-        "statusCode": "200",
-        "headers": {},
-        "x": 3840,
-        "y": 2700,
-        "wires": []
-    },
-    {
-        "id": "f9fa94f248f88f98",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 6",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 3660,
-        "y": 2780,
-        "wires": []
-    },
-    {
-        "id": "09c2d57f4972fafe",
-        "type": "ui-template",
-        "z": "059426315f218c0e",
-        "group": "8546b59182fb44c4",
-        "page": "",
-        "ui": "",
-        "name": "",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "head": "",
-        "format": "<template>\n    <div style=\"display: flex; justify-content: flex-start; padding: 8px 0;\">\n        <v-btn\n            color=\"error\"\n            prepend-icon=\"mdi-logout\"\n            :loading=\"loading\"\n            @click=\"handleLogout\"\n        >\n            Đăng xuất\n        </v-btn>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            loading: false\n        }\n    },\n    methods: {\n        async handleLogout() {\n            this.loading = true;\n            try {\n                // 1. Lấy cấu hình Firebase từ endpoint có sẵn trong flow của bạn\n                const res = await fetch('/firebase-config');\n                const config = await res.json();\n\n                // 2. Import Firebase Auth SDK và gọi signOut()\n                const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');\n                const { getAuth, signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');\n\n                const app = getApps().length ? getApps()[0] : initializeApp(config);\n                const auth = getAuth(app);\n                await signOut(auth);\n\n                // 3. Gọi API xóa session/cookie ở server (nếu bạn có dùng cookie bảo vệ /dashboard)\n                await fetch('/logout', { method: 'POST', credentials: 'include' }).catch(() => {});\n\n                // 4. Xóa dữ liệu lưu tạm trên trình duyệt và chuyển về trang đăng nhập\n                localStorage.clear();\n                sessionStorage.clear();\n                window.location.replace('/'); // Đổi '/login' thành đường dẫn trang login của bạn\n            } catch (err) {\n                console.error('Lỗi đăng xuất:', err);\n                this.loading = false;\n            }\n        }\n    }\n}\n</script>",
-        "noerr": 0,
-        "storeOutMessages": true,
-        "passthru": true,
-        "resendOnRefresh": true,
-        "templateScope": "local",
-        "className": "",
-        "x": 3380,
-        "y": 2580,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "759c6343a8035b34",
-        "type": "mqtt in",
-        "z": "059426315f218c0e",
-        "name": "",
-        "topic": "smart-rack/data/rfid-uid",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "cc2e6a8e86f3633d",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 2160,
-        "y": 1000,
-        "wires": [
-            [
-                "13d415ad7756e07c"
-            ]
-        ]
-    },
-    {
-        "id": "13d415ad7756e07c",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 7",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 2400,
-        "y": 1000,
-        "wires": []
+        "id": "5af9031a54b245c9",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.38.0",
+            "node-red-node-email": "5.2.5"
+        }
     }
 ]

@@ -13,6 +13,7 @@ String temp_status = "Chua co du lieu";
 void setup() {
   Serial.begin(115200);
   setupBuzzer();
+  setupFan();
   setupTemperature();
   setupLcd();
   setupMfrc();
@@ -24,6 +25,7 @@ void setup() {
 void loop() {
   loopWifi();
   loopMqtt();
+  loopFan();
   loopTemperature();
   loopBuzzer();
   loopMfrc();

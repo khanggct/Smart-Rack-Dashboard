@@ -1,6 +1,6 @@
 enum BuzzerMode { BUZZER_OFF, BUZZER_SHORT, BUZZER_LONG };
 
-const int buzzer_pin = 25;
+const int buzzer_pin = 27;
 const unsigned long BUZZER_SHORT_BEEP_MS = 100;
 const unsigned long BUZZER_LONG_BEEP_MS = 500;
 const int NUMBER_SHORT_BEEP = 3;
