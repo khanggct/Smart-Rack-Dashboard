@@ -590,16 +590,6 @@
         "tab": ""
     },
     {
-        "id": "75559c401a409a69",
-        "type": "mongodb",
-        "hostname": "cluster0.omq4ghs.mongodb.net",
-        "topology": "dnscluster",
-        "connectOptions": "",
-        "port": 27017,
-        "db": "iot",
-        "name": "MongoDB Atlas"
-    },
-    {
         "id": "caf7992ea654b028",
         "type": "mongodb4-client",
         "name": "MongdoDB Atlas",
@@ -2489,21 +2479,6 @@
         "statusType": "auto",
         "x": 4280,
         "y": 200,
-        "wires": []
-    },
-    {
-        "id": "b1ee94fcaf74de47",
-        "type": "mongodb out",
-        "z": "059426315f218c0e",
-        "mongodb": "75559c401a409a69",
-        "name": "atlas rfid-card update by uid",
-        "collection": "rfid-card",
-        "payonly": true,
-        "upsert": false,
-        "multi": false,
-        "operation": "update",
-        "x": 4720,
-        "y": 40,
         "wires": []
     },
     {
