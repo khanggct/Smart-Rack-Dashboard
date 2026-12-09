@@ -7,32 +7,25 @@ const char* TOPIC_FAN_ACK = "smart-rack/qa/qa-rack-01/ack/fan";
 
 void setupFan() {
   pinMode(FAN_PIN, OUTPUT);
-  digitalWrite(FAN_PIN, LOW); // Quat tat khi khoi dong.
+  digitalWrite(FAN_PIN, LOW);
 }
 
-// Node-RED gui JSON; ESP32 chi dat chan relay va tra ACK.
+// Nhom thong nhat gui dung JSON: commandId va desiredState (on/off).
 void controlFan(byte* payload, unsigned int length) {
   JsonDocument command;
-  if (deserializeJson(command, payload, length)) {
-    Serial.println("Lenh quat khong phai JSON hop le.");
-    return;
-  }
+  deserializeJson(command, payload, length);
+  String state = command["desiredState"].as<String>();
 
-  String commandId = command["commandId"] | "";
-  String state = command["desiredState"] | "";
-  if (commandId.isEmpty() || (state != "on" && state != "off")) return;
-
-  digitalWrite(FAN_PIN, state == "on" ? HIGH : LOW);
-  Serial.println(state == "on" ? "Da bat quat." : "Da tat quat.");
+  if (state == "on") digitalWrite(FAN_PIN, HIGH);
+  else if (state == "off") digitalWrite(FAN_PIN, LOW);
+  else return;
 
   JsonDocument ack;
   ack["schemaVersion"] = 1;
-  ack["commandId"] = commandId;
+  ack["commandId"] = command["commandId"].as<String>();
   ack["deviceId"] = FAN_DEVICE_ID;
   ack["reportedState"] = state;
   String result;
   serializeJson(ack, result);
-  if (!mqttClient.publish(TOPIC_FAN_ACK, result.c_str(), false)) {
-    Serial.println("Khong gui duoc ACK quat.");
-  }
+  mqttClient.publish(TOPIC_FAN_ACK, result.c_str(), false);
 }

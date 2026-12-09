@@ -4,7 +4,7 @@ Tham khảo main ef268d4 và new-tip 2c465fc. Phần quạt dùng cùng kiểu s
 
 ## Code cần đọc
 
-- fan_control.ino: setupFan đặt GPIO33 LOW; controlFan nhận JSON, đặt HIGH khi on hoặc LOW khi off, rồi gửi ACK.
+- fan_control.ino: setupFan đặt GPIO33 LOW; controlFan đọc JSON đã thống nhất, đặt HIGH khi on hoặc LOW khi off, rồi gửi ACK.
 - mqtt_control.ino: nhận lệnh, gọi controlFan, kết nối lại HiveMQ mỗi 5 giây.
 - esp.ino: gọi setupFan trước Wi-Fi/MQTT và giữ setup/loop chung của nhóm.
 
@@ -16,9 +16,9 @@ Broker: broker.hivemq.com:1883, giống hai nhánh tham khảo. Command không r
 
 Command: smart-rack/qa/qa-rack-01/command/fan. ACK: smart-rack/qa/qa-rack-01/ack/fan. Khi đổi thiết bị/môi trường, sửa hai topic và FAN_DEVICE_ID cho khớp APP_ENV/DEFAULT_DEVICE_ID ở backend.
 
-Payload nhận: JSON đọc được, commandId là chuỗi không rỗng và desiredState là on/off. Không kiểm tra schemaVersion, giới hạn độ dài ID hoặc deviceId trong payload; topic riêng xác định thiết bị. Các trường reason/issuedAt/expiresAt từ Node-RED không ảnh hưởng xử lý relay. ACK trả schemaVersion, commandId, deviceId, reportedState; flow hiện tại chấp nhận ACK không có acknowledgedAt và dùng thời gian nhận ở server.
+Nhóm chịu trách nhiệm gửi đúng JSON với commandId và desiredState. Firmware chỉ đọc dữ liệu và rẽ nhánh on/off như module buzzer của new-tip; giá trị khác được bỏ qua. Không có lớp kiểm tra schema, ID, deviceId hoặc xử lý lỗi parse riêng; topic riêng xác định thiết bị. Các trường reason/issuedAt/expiresAt từ Node-RED không ảnh hưởng xử lý relay. ACK trả schemaVersion, commandId, deviceId, reportedState; flow hiện tại chấp nhận ACK không có acknowledgedAt và dùng thời gian nhận ở server.
 
-Bản đơn giản không kiểm tra expiresAt tại ESP32, không khử lệnh trùng và không tự gửi lại ACK. Lệnh bật/tắt được áp dụng mỗi lần nhận; ACK lỗi gửi chỉ được báo Serial, UI có thể timeout dù đầu ra đã đổi. Timeout ở Node-RED không hủy lệnh đã nằm trong đường truyền. Không dùng retained cho lệnh quạt. Mất mạng giữ đầu ra cuối; setup đưa về OFF. Cần kiểm tra trạng thái lúc boot/reset trên mạch thật.
+Bản đơn giản không kiểm tra expiresAt tại ESP32, không khử lệnh trùng và không tự gửi lại ACK. Lệnh bật/tắt được áp dụng mỗi lần nhận; Không có nhánh xử lý lỗi gửi ACK riêng; UI có thể timeout dù đầu ra đã đổi. Timeout ở Node-RED không hủy lệnh đã nằm trong đường truyền. Không dùng retained cho lệnh quạt. Mất mạng giữ đầu ra cuối; setup đưa về OFF. Cần kiểm tra trạng thái lúc boot/reset trên mạch thật.
 
 ## Cài và ghép nhóm
 
