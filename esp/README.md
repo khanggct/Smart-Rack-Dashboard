@@ -1,38 +1,35 @@
-# Firmware quạt CB1 — source bàn giao 08/12/2026
+# Quạt GPIO33 — bản rút gọn
 
-## Phạm vi
+Tham khảo main ef268d4 và new-tip 2c465fc. Phần quạt dùng cùng kiểu setup/loop và một MQTT client chung. Các module RFID/servo và Wi-Fi hiện tại của nhánh hoang được giữ nguyên; không merge toàn bộ firmware new-tip trong lượt này.
 
-GPIO 33: HIGH bật, LOW tắt. Khởi tạo LOW đầu tiên trước Wi-Fi/MQTT. Không có cảm biến giả, ACK giả, tự blink hay mã RFID/servo mới. Khi mất mạng, giữ mức đầu ra cuối; reset đưa về OFF khi setup chạy. Khoảng reset/bootloader trước setup cần kiểm tra điện thực tế.
+## Code cần đọc
 
-## Hợp đồng
+- fan_control.ino: setupFan đặt GPIO33 LOW; controlFan nhận JSON, đặt HIGH khi on hoặc LOW khi off, rồi gửi ACK.
+- mqtt_control.ino: nhận lệnh, gọi controlFan, kết nối lại HiveMQ mỗi 5 giây.
+- esp.ino: gọi setupFan trước Wi-Fi/MQTT và giữ setup/loop chung của nhóm.
 
-Broker theo main hiện tại: broker.hivemq.com:1883, không TLS. Đây là broker công cộng; deviceId/topic riêng không thay thế xác thực. Không mô tả kết nối này là đã có bảo mật broker riêng.
+Đã bỏ header riêng, cache 16 lệnh, parser UTC, đồng bộ NTP và hàng đợi gửi lại ACK. Auto/Manual và ngưỡng nhiệt độ vẫn do Node-RED quyết định; ESP32 thực hiện lệnh on/off.
 
-Topic: smart-rack/<SMART_RACK_ENV>/<SMART_RACK_DEVICE_ID>/command/fan; ack/fan; status. Status online/offline dùng LWT retained theo thiết bị; command và ACK không retained. Cập nhật MQTT In status trên UI sang topic có môi trường/thiết bị nếu dùng status mới.
+## MQTT
 
-Command bắt buộc schemaVersion integer 1, commandId 1–64 ký tự a-z/A-Z/0-9/underscore/dot/hyphen, deviceId đúng, desiredState on/off, reason manual/auto, issuedAt/expiresAt ISO UTC. TTL tối đa 60 giây; expiresAt phải lớn hơn issuedAt. Chưa có NTP, lệnh tương lai quá 5 giây hoặc lệnh hết hạn đều bị từ chối, không đổi GPIO. Không tự chuyển thuật toán Auto từ backend xuống ESP32.
+Broker: broker.hivemq.com:1883, giống hai nhánh tham khảo. Command không retained. Status dùng smart-rack/status như new-tip và widget hiện tại.
 
-Dùng ArduinoJson 7.x, giới hạn payload 512 byte và MQTT buffer 1024 byte. Cache 16 commandId còn hạn; không đẩy ID còn hạn ra khỏi cache. ID dùng lại với nội dung khác bị từ chối. Lệnh trùng hợp lệ chỉ gửi lại ACK của lần thực hiện ban đầu, không đổi GPIO. ACK có acknowledgedAt; publish thất bại được thử lại khi còn hạn. ACK xác nhận đầu ra đã đặt ở thời điểm thực hiện, không phải cảm biến chứng minh quạt đang quay.
+Command: smart-rack/qa/qa-rack-01/command/fan. ACK: smart-rack/qa/qa-rack-01/ack/fan. Khi đổi thiết bị/môi trường, sửa hai topic và FAN_DEVICE_ID cho khớp APP_ENV/DEFAULT_DEVICE_ID ở backend.
 
-MQTT reconnect dùng lịch retry 5 giây, bỏ vòng while/delay vô hạn; lời gọi connect của PubSubClient vẫn đồng bộ, không được gọi là hoàn toàn non-blocking. Đã đặt socket timeout 1 giây; cần đo độ trễ trên mạng thật khi tích hợp các ngoại vi.
+Payload nhận: schemaVersion=1, commandId chuỗi 1–64 ký tự, deviceId đúng và desiredState là on/off. Các trường reason/issuedAt/expiresAt từ Node-RED không ảnh hưởng xử lý relay. ACK trả schemaVersion, commandId, deviceId, reportedState; flow hiện tại chấp nhận ACK không có acknowledgedAt và dùng thời gian nhận ở server.
 
-## Cấu hình và build thật
+Bản đơn giản không kiểm tra expiresAt tại ESP32, không khử lệnh trùng và không tự gửi lại ACK. Lệnh bật/tắt được áp dụng mỗi lần nhận; ACK lỗi gửi chỉ được báo Serial, UI có thể timeout dù đầu ra đã đổi. Timeout ở Node-RED không hủy lệnh đã nằm trong đường truyền. Không dùng retained cho lệnh quạt. Mất mạng giữ đầu ra cuối; setup đưa về OFF. Cần kiểm tra trạng thái lúc boot/reset trên mạch thật.
 
-- Cài ESP32 Arduino core, PubSubClient 2.8.x và ArduinoJson 7.x.
-- Copy wifi_secrets.h.example thành wifi_secrets.h tại thư mục sketch rồi điền SSID/password riêng. File thật phải được ignore, không gửi credential vào chat/GitHub.
-- Chốt SMART_RACK_ENV và SMART_RACK_DEVICE_ID trong fan_control.h giống backend. GPIO33 chỉ do module quạt sở hữu.
-- Bản tích hợp nhóm nằm trực tiếp trong esp/: giữ esp.ino cùng tên thư mục, kèm các module quạt/MQTT/Wi-Fi và RFID/servo hiện có.
-- Biên dịch ví dụ cho ESP32 Dev Module cổ điển: arduino-cli compile --fqbn esp32:esp32:esp32 <thu-muc-esp>. Chọn đúng board thực tế nếu khác, không dùng board ESP32-C3 chỉ vì tên gần giống.
-- Upload lên cổng USB đúng board, kiểm tra GPIO/mạch thật. Không có thao tác upload nào được chạy từ agent trong lượt này.
+## Cài và ghép nhóm
 
-## Ghép firmware nhóm
+Chọn đúng ESP32 board, cài PubSubClient 2.8.x, ArduinoJson 7.x, MFRC522 và ESP32Servo. Mở esp/esp.ino trong Arduino IDE. Wi-Fi dùng wifi_secrets.h cục bộ theo file mẫu; file thật bị ignore.
 
-Module quạt đã nằm trong esp/. esp.ino khởi tạo relay trước Wi-Fi/MQTT và giữ setupMfrc/setupServo/loopMfrc của nhóm. Chỉ dùng một MQTT client và một setup/loop; loopMqtt gọi loopFanModule để gửi lại ACK. Không copy thêm bản standalone hoặc team-module vào đây.
+Nếu ghép vào new-tip: chỉ thêm fan_control.ino; dùng WiFiClient/PubSubClient đã có trong esp.ino của new-tip, gọi setupFan trước các setup khác. Trong callback MQTT thêm nhánh topic quạt gọi controlFan(message,length); trong nhánh kết nối thành công subscribe thêm TOPIC_FAN_COMMAND. Giữ callback và subscribe buzzer cùng các module DHT/LCD/Wi-Fi của new-tip, không ghi đè cả mqtt_control.ino bằng bản quạt-only này.
 
-Không sửa việc chuyển UID hoặc chính sách servo trong lượt này; phần đó của Khang.
+Lưu ý nhánh tham khảo new-tip đang gán buzzer_pin=25 và lcd_sda_pin=25. Nhóm cần chốt lại pin trước khi chạy đồng thời hai ngoại vi; phần quạt chỉ dùng GPIO33. Code DHT22 publish nhiệt độ thuộc new-tip, chưa được copy vào bản esp trên nhánh hoang.
 
-## Trạng thái QA trung thực
+## Kiểm tra thực tế còn phải làm
 
-Đã hoàn thiện source và rà các đường xử lý. CHƯA COMPILE trong môi trường agent: Arduino CLI chính thức đã tải nhưng Windows Application Control chặn thực thi. Chưa nạp hoặc nghiệm thu mạch thật. Không dùng mock/stub/mô phỏng phần cứng để báo PASS.
+Chưa compile/nạp board trong lượt này. Toolchain Arduino CLI trước đó bị Windows Application Control chặn; không dùng mock để báo firmware PASS.
 
-Trên máy cho phép compiler: cần compile; kiểm tra boot/reset OFF; HIGH/LOW thật; command sai device/kiểu/ngày/hết hạn; chưa có NTP; duplicate không tác động lại; ACK/reconnect; mất Wi-Fi và nguồn. Ghi kết quả thực tế trước khi gọi là nghiệm thu phần cứng.
+Sau khi build trên máy có toolchain: kiểm tra boot OFF, lệnh on bật và off tắt, ACK đúng commandId, JSON/sai device/sai state không đổi relay, mất và nối lại Wi-Fi/MQTT. Đối chiếu trạng thái web với GPIO/relay thật; ACK chỉ xác nhận phần mềm đã đặt chân, không chứng minh cánh quạt quay.

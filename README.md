@@ -42,3 +42,5 @@ Node-RED integration uses root flows.json and settings.js. Open the Function nod
 Hoang’s Node-RED runtime is now stored directly in flows.json. Open “Khởi tạo kết nối database và trạng thái quạt”, then On Start for database/fan initialization or On Stop for cleanup. Other Hoang Function nodes perform telemetry ingestion, Manual/Auto dispatch, ACK handling, settings and history queries. The larger setup node retains existing validation, retry, per-client drafts and timeout rules; it is not a simulated replacement.
 
 Verification after conversion: 81/81 local unit tests passed, including execution of the Function source read from flows.json, database error recovery, device isolation and draining active tasks on stop. No fresh Atlas, live Node-RED browser or physical hardware acceptance was performed. The independent AI Worker remains under ai-worker/.
+
+Firmware fan simplification: see esp/README.md. The compact controller preserves GPIO33 active-HIGH and the existing command/ACK JSON fields. NTP/expiry enforcement, duplicate cache and ACK retry are intentionally removed. This does not change the Node-RED prediction/database code or certify physical hardware.

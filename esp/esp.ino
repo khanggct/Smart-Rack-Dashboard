@@ -1,11 +1,13 @@
-#include "fan_control.h"
+#include <WiFi.h>
+#include <PubSubClient.h>
+
+// Mot ket noi MQTT dung chung, giong cach to chuc tren new-tip.
+WiFiClient wifiClient;
+PubSubClient mqttClient(wifiClient);
 
 void setup() {
-  // Initialize fan relay OFF before Serial, Wi-Fi, or MQTT.
-  setupFanRelayEarly();
-
+  setupFan();
   Serial.begin(115200);
-  setupFanTopics();
   setupWifi();
   setupMqtt();
   setupMfrc();
@@ -16,5 +18,4 @@ void loop() {
   loopWifi();
   loopMqtt();
   loopMfrc();
-  // loopServo();
 }
