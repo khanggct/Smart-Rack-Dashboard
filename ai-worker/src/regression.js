@@ -1,4 +1,4 @@
-const { parseUtcDate } = require('../../shared/validation/validators');
+const { parseUtcDate } = require('./config');
 
 const DEFAULT_MIN_SAMPLES = 30;
 const DEFAULT_MAX_SAMPLES = 60;

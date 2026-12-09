@@ -1,13 +1,16 @@
 # Quạt GPIO33
 
-setupFan đặt GPIO33 LOW khi khởi động. Node-RED gửi JSON {"desiredState":"on"} hoặc {"desiredState":"off"}; controlFan đặt HIGH hoặc LOW. Không có ACK, chờ phản hồi hay timeout lệnh ở phần quạt.
+- setupFan đặt GPIO33 LOW khi khởi động.
+- Node-RED gửi chuỗi on/off vào smart-rack/fan/set.
+- controlFan đặt HIGH khi on, LOW khi off; sau đó gửi cùng chuỗi vào smart-rack/fan/status.
+- fan/status báo đầu ra vừa đặt theo lệnh, không phải cảm biến chứng minh quạt quay. Không dùng commandId, JSON ACK, khóa chờ hoặc timer phản hồi.
 
-Topic: smart-rack/qa/qa-rack-01/command/fan. Broker: broker.hivemq.com:1883. Sửa topic theo APP_ENV/DEFAULT_DEVICE_ID khi triển khai; lệnh không retained. MQTT status online/offline vẫn là thông tin kết nối, không phải xác nhận quạt quay.
+Broker vẫn là broker.hivemq.com:1883. Firmware dùng một MQTT client chung. Không sửa module RFID/servo/Wi-Fi của nhóm.
 
-Web hiển thị “Đã yêu cầu bật/tắt quạt”; nhật ký ghi fan.command.requested. Auto dùng yêu cầu gần nhất để tránh gửi lặp trong cùng ngưỡng, không dùng nó làm bằng chứng trạng thái relay thật.
+Mở esp/esp.ino trên Arduino IDE; chọn đúng ESP32 board và cài PubSubClient, MFRC522, ESP32Servo. Phần quạt không cần ArduinoJson nữa. Wi-Fi điền trong wifi_secrets.h cục bộ, không push file này.
 
-Mở esp/esp.ino, chọn đúng ESP32 board; cài PubSubClient 2.8.x, ArduinoJson 7.x, MFRC522 và ESP32Servo. Điền Wi-Fi trong wifi_secrets.h cục bộ theo mẫu; file thật không đưa lên GitHub. Firmware chỉ dùng một WiFiClient và một MQTT client.
+Khi ghép vào firmware nhóm: thêm fan_control.ino, gọi setupFan trước Wi-Fi/MQTT; callback lấy payload thành String rồi gọi controlFan cho TOPIC_FAN_COMMAND. Khi kết nối thì subscribe topic này; giữ các handler khác.
 
-Khi ghép vào firmware nhóm: thêm fan_control.ino, gọi setupFan trước Wi-Fi/MQTT; callback MQTT gọi controlFan cho TOPIC_FAN_COMMAND và subscribe topic này khi kết nối. Giữ các module và handler khác của nhóm.
+Flow Node-RED cũ trên nhánh này chưa đổi vì nhóm đang sửa riêng: nó còn dùng topic dài và JSON. Firmware mới chỉ chạy cùng flow đã chuyển sang fan/set với chuỗi on/off; flow cần subscribe fan/status để hiện đầu ra đã báo. Hai phía chưa được nghiệm thu chung.
 
-Chưa compile/nạp board trong môi trường agent. Arduino CLI trước đó bị Windows Application Control chặn. Cần kiểm tra thật: boot OFF, on bật/off tắt, mất và nối lại MQTT. Không dùng mock để kết luận phần cứng PASS. ACK không còn nên trạng thái web là yêu cầu; cần quan sát relay/quạt thật để xác nhận thực thi.
+Chưa compile/nạp board trong môi trường agent. Cần kiểm tra trên mạch thật: boot OFF, on bật, off tắt, status đúng, mất và nối lại MQTT. Không có báo cáo PASS phần cứng bằng mock.

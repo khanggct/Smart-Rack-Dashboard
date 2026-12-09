@@ -6,7 +6,10 @@ bool mqttAttempted = false;
 String mqttClientId;
 
 void callback(char* topic, byte* payload, unsigned int length) {
-  if (String(topic) == TOPIC_FAN_COMMAND) controlFan(payload, length);
+  if (String(topic) != TOPIC_FAN_COMMAND) return;
+  String command;
+  for (unsigned int i = 0; i < length; i++) command += (char)payload[i];
+  controlFan(command);
 }
 
 void setupMqtt() {
@@ -14,7 +17,6 @@ void setupMqtt() {
   mqttClient.setCallback(callback);
   mqttClient.setKeepAlive(15);
   mqttClient.setSocketTimeout(2);
-  if (!mqttClient.setBufferSize(768)) Serial.println("Khong cap phat duoc bo dem MQTT.");
   mqttClientId = "rack-" + WiFi.macAddress();
 }
 
