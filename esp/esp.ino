@@ -17,5 +17,6 @@ void setup() {
 void loop() {
   loopWifi();
   loopMqtt();
+  loopFan();
   loopMfrc();
 }

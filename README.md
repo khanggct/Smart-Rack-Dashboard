@@ -20,9 +20,9 @@ Worker đọc temperature_readings với environment, deviceId, source, temperat
 
 ## Firmware quạt
 
-Xem [hướng dẫn quạt](esp/README.md). Topic mới: smart-rack/fan/set nhận chuỗi on/off; smart-rack/fan/status báo cùng chuỗi sau khi đặt GPIO33. Đây là phản hồi trạng thái đơn giản, không phải cơ chế ACK theo mã lệnh.
+Xem [hướng dẫn quạt](esp/README.md). Theo flow new-tip 76d35f8: smart-rack/fan/set nhận JSON state/mode; smart-rack/fan/status báo JSON cùng hai trường sau khi đặt GPIO33, retained=true. Đây là phản hồi trạng thái đơn giản, không phải cơ chế ACK theo mã lệnh.
 
-Quan trọng khi tích hợp: flow hiện tại vẫn theo hợp đồng topic/JSON cũ và đang được nhóm sửa riêng. Cần dùng flow mới theo hai topic trên trước khi điều khiển firmware mới. Lượt này chưa nghiệm thu ghép flow và thiết bị thật.
+Quan trọng khi tích hợp: flow hiện tại vẫn theo hợp đồng topic/JSON cũ và đang được nhóm sửa riêng. Cần dùng flow mới của nhóm theo hai topic và JSON state/mode trên trước khi điều khiển firmware mới. Lượt này chưa nghiệm thu ghép flow và thiết bị thật.
 
 ## Database RFID
 

@@ -5,11 +5,8 @@ unsigned long lastMqttRetryAt = 0;
 bool mqttAttempted = false;
 String mqttClientId;
 
-void callback(char* topic, byte* payload, unsigned int length) {
-  if (String(topic) != TOPIC_FAN_COMMAND) return;
-  String command;
-  for (unsigned int i = 0; i < length; i++) command += (char)payload[i];
-  controlFan(command);
+void callback(char* topic, byte* message, unsigned int length) {
+  if (String(topic) == TOPIC_FAN_COMMAND) controlFan(message, length);
 }
 
 void setupMqtt() {
@@ -44,5 +41,6 @@ void loopMqtt() {
     wifiClient.stop();
     return;
   }
+  fanStatusPending = true; // Bao lai dau ra hien tai sau khi ket noi lai.
   Serial.println("Da ket noi HiveMQ.");
 }

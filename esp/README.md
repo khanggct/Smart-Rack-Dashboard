@@ -1,16 +1,17 @@
-# Quạt GPIO33
+# Quạt GPIO33 — theo flow new-tip
 
-- setupFan đặt GPIO33 LOW khi khởi động.
-- Node-RED gửi chuỗi on/off vào smart-rack/fan/set.
-- controlFan đặt HIGH khi on, LOW khi off; sau đó gửi cùng chuỗi vào smart-rack/fan/status.
-- fan/status báo đầu ra vừa đặt theo lệnh, không phải cảm biến chứng minh quạt quay. Không dùng commandId, JSON ACK, khóa chờ hoặc timer phản hồi.
+Hợp đồng được đối chiếu với new-tip commit 76d35f8 (flows.json và fan_control.ino). main 3793566 chưa có MQTT Out điều khiển quạt. Không sửa flow hoặc module phần cứng của các bạn khác trong lượt này.
 
-Broker vẫn là broker.hivemq.com:1883. Firmware dùng một MQTT client chung. Không sửa module RFID/servo/Wi-Fi của nhóm.
+- Topic nhận: smart-rack/fan/set; payload JSON gồm state=on/off và mode=auto/manual.
+- Topic trả: smart-rack/fan/status; payload cùng hai trường, retained=true theo node đọc trạng thái của new-tip.
+- GPIO33 HIGH bật, LOW tắt; khởi động OFF. Auto và ngưỡng vẫn do Node-RED xử lý.
+- fan_control.ino giữ nguyên bản đã có trên new-tip. loopFan gửi trạng thái còn chờ; gửi thành công thì xóa cờ. MQTT reconnect đánh dấu báo lại trạng thái đầu ra hiện tại.
+- Không có commandId, timer chờ phản hồi hoặc khóa lệnh. Mode trong trạng thái là mode của lệnh vừa thực hiện, không phải thuật toán Auto chạy tại ESP32. Trạng thái GPIO không chứng minh cánh quạt quay.
 
-Mở esp/esp.ino trên Arduino IDE; chọn đúng ESP32 board và cài PubSubClient, MFRC522, ESP32Servo. Phần quạt không cần ArduinoJson nữa. Wi-Fi điền trong wifi_secrets.h cục bộ, không push file này.
+Mở esp/esp.ino, cài PubSubClient, ArduinoJson 7.x, MFRC522 và ESP32Servo; chọn đúng board ESP32. Điền Wi-Fi cục bộ theo file mẫu, không push mật khẩu.
 
-Khi ghép vào firmware nhóm: thêm fan_control.ino, gọi setupFan trước Wi-Fi/MQTT; callback lấy payload thành String rồi gọi controlFan cho TOPIC_FAN_COMMAND. Khi kết nối thì subscribe topic này; giữ các handler khác.
+Ghép firmware: setup gọi setupFan; loop gọi loopFan sau loopMqtt. Callback chuyển message/length vào controlFan; khi MQTT kết nối, subscribe TOPIC_FAN_COMMAND. Chỉ dùng một WiFiClient và một PubSubClient.
 
-Flow Node-RED cũ trên nhánh này chưa đổi vì nhóm đang sửa riêng: nó còn dùng topic dài và JSON. Firmware mới chỉ chạy cùng flow đã chuyển sang fan/set với chuỗi on/off; flow cần subscribe fan/status để hiện đầu ra đã báo. Hai phía chưa được nghiệm thu chung.
+Flow cũ của hoang giữ nguyên theo phạm vi đã chốt. Để chạy chung, dùng nhánh flow mới của nhóm theo hợp đồng JSON trên; không dùng payload chuỗi on/off hoặc desiredState của những bản hoang trước đó.
 
-Chưa compile/nạp board trong môi trường agent. Cần kiểm tra trên mạch thật: boot OFF, on bật, off tắt, status đúng, mất và nối lại MQTT. Không có báo cáo PASS phần cứng bằng mock.
+Đã kiểm tra source và hợp đồng của các Function node trên new-tip. Chưa compile/nạp ESP32, chưa chạy Dashboard với mạch thật; không dùng mock phần cứng để báo PASS.
