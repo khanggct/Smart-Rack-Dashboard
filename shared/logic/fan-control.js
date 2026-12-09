@@ -59,8 +59,7 @@ function validateFanSettingsForLogic(settings) {
  *   temperatureC?: number | null,
  *   measuredAt?: Date | string | null,
  *   settings: { fan?: { mode: string, onThresholdC: number, offThresholdC: number } } | { mode: string, onThresholdC: number, offThresholdC: number },
- *   currentFanState?: 'on' | 'off' | 'unknown',
- *   hasPendingCommand?: boolean,
+ *   lastRequestedState?: 'on' | 'off' | 'unknown',
  *   now?: Date | string,
  *   freshnessSec?: number
  * }} input
@@ -101,8 +100,8 @@ function evaluateAutoFan(input) {
     };
   }
 
-  const currentFanState = input.currentFanState === undefined ? 'unknown' : input.currentFanState;
-  if (!VALID_FAN_RUNTIME_STATES.includes(currentFanState)) {
+  const lastRequestedState = input.lastRequestedState === undefined ? 'unknown' : input.lastRequestedState;
+  if (!VALID_FAN_RUNTIME_STATES.includes(lastRequestedState)) {
     return {
       ok: false,
       action: 'keep',
@@ -110,7 +109,7 @@ function evaluateAutoFan(input) {
       reason: 'INVALID_FAN_STATE',
       isStale: false,
       errorCode: 'INVALID_FAN_STATE',
-      errors: [`currentFanState must be one of: ${VALID_FAN_RUNTIME_STATES.join(', ')}`]
+      errors: [`lastRequestedState must be one of: ${VALID_FAN_RUNTIME_STATES.join(', ')}`]
     };
   }
 
@@ -121,16 +120,6 @@ function evaluateAutoFan(input) {
       action: 'keep',
       desiredState: null,
       reason: 'MODE_MANUAL',
-      isStale: false
-    };
-  }
-
-  if (input.hasPendingCommand === true) {
-    return {
-      ok: true,
-      action: 'keep',
-      desiredState: null,
-      reason: 'COMMAND_PENDING',
       isStale: false
     };
   }
@@ -226,12 +215,12 @@ function evaluateAutoFan(input) {
   }
 
   if (input.temperatureC >= onThresholdC) {
-    if (currentFanState === 'on') {
+    if (lastRequestedState === 'on') {
       return {
         ok: true,
         action: 'keep',
         desiredState: null,
-        reason: 'ALREADY_ON',
+        reason: 'ALREADY_REQUESTED_ON',
         isStale: false,
         ageSec
       };
@@ -247,12 +236,12 @@ function evaluateAutoFan(input) {
   }
 
   if (input.temperatureC <= offThresholdC) {
-    if (currentFanState === 'off') {
+    if (lastRequestedState === 'off') {
       return {
         ok: true,
         action: 'keep',
         desiredState: null,
-        reason: 'ALREADY_OFF',
+        reason: 'ALREADY_REQUESTED_OFF',
         isStale: false,
         ageSec
       };
@@ -282,7 +271,6 @@ function evaluateAutoFan(input) {
  * @param {{
  *   desiredState: 'on' | 'off',
  *   settings: object,
- *   hasPendingCommand?: boolean,
  *   brokerConnected?: boolean
  * }} input
  */
@@ -305,14 +293,6 @@ function evaluateManualFanCommand(input) {
       ok: false,
       errorCode: 'MODE_CONFLICT',
       errors: ['Manual fan command is only allowed when fan.mode is manual']
-    };
-  }
-
-  if (input.hasPendingCommand === true) {
-    return {
-      ok: false,
-      errorCode: 'COMMAND_PENDING',
-      errors: ['Another fan command is already pending']
     };
   }
 
