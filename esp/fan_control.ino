@@ -4,8 +4,7 @@ const int FAN_PIN = 33;
 // Relay kich muc LOW thi doi cho HIGH va LOW.
 const int FAN_ON_LEVEL = HIGH;
 const int FAN_OFF_LEVEL = LOW;
-const char* TOPIC_FAN_COMMAND = "smart-rack/fan/set";
-const char* TOPIC_FAN_STATUS = "smart-rack/fan/status";
+
 
 bool fanIsOn = false;
 String fanMode = "auto";

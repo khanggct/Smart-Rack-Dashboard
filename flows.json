@@ -357,6 +357,37 @@
         "sessionExpiry": ""
     },
     {
+        "id": "5e76632a0e3075e7",
+        "type": "mqtt-broker",
+        "name": "Hivemq Broker",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
         "id": "526c379e1aa1431b",
         "type": "global-config",
         "env": [],
@@ -648,8 +679,8 @@
         "height": "3",
         "className": "",
         "interpolation": "linear",
-        "x": 3030,
-        "y": 1380,
+        "x": 3870,
+        "y": 1500,
         "wires": [
             []
         ]
@@ -679,8 +710,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 3110,
-        "y": 1340,
+        "x": 3950,
+        "y": 1460,
         "wires": [
             []
         ]
@@ -710,8 +741,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 3390,
-        "y": 1340,
+        "x": 4210,
+        "y": 1240,
         "wires": [
             []
         ]
@@ -747,8 +778,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 3660,
-        "y": 1340,
+        "x": 4480,
+        "y": 1240,
         "wires": [
             []
         ]
@@ -801,8 +832,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 3150,
-        "y": 1140,
+        "x": 4010,
+        "y": 1560,
         "wires": [
             []
         ]
@@ -827,8 +858,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3060,
-        "y": 1180,
+        "x": 2980,
+        "y": 1680,
         "wires": []
     },
     {
@@ -840,7 +871,7 @@
         "width": "2",
         "height": "2",
         "name": "Trạng thái khoá",
-        "label": "Đang khoá",
+        "label": "",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "style": false,
@@ -851,8 +882,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3060,
-        "y": 1220,
+        "x": 2940,
+        "y": 820,
         "wires": []
     },
     {
@@ -875,8 +906,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3070,
-        "y": 1260,
+        "x": 2850,
+        "y": 980,
         "wires": []
     },
     {
@@ -911,8 +942,8 @@
         ],
         "topic": "fan.mode",
         "topicType": "str",
-        "x": 3070,
-        "y": 1480,
+        "x": 2710,
+        "y": 2060,
         "wires": [
             [
                 "c9c0dd6e38853dd0"
@@ -939,8 +970,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3070,
-        "y": 1560,
+        "x": 3910,
+        "y": 1360,
         "wires": []
     },
     {
@@ -968,8 +999,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 3270,
-        "y": 1560,
+        "x": 3130,
+        "y": 2160,
         "wires": [
             [
                 "fada11622b687886"
@@ -996,8 +1027,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3060,
-        "y": 1600,
+        "x": 3900,
+        "y": 1400,
         "wires": []
     },
     {
@@ -1025,8 +1056,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 3270,
-        "y": 1600,
+        "x": 3130,
+        "y": 2120,
         "wires": [
             [
                 "fada11622b687886"
@@ -1064,8 +1095,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 3070,
-        "y": 1700,
+        "x": 3370,
+        "y": 2000,
         "wires": [
             [
                 "18d66106caf9a1ac"
@@ -1104,8 +1135,8 @@
         ],
         "topic": "fan.manual",
         "topicType": "str",
-        "x": 3050,
-        "y": 1740,
+        "x": 2970,
+        "y": 1760,
         "wires": [
             [
                 "558ea8e766282cb7"
@@ -1144,10 +1175,12 @@
         ],
         "topic": "topic",
         "topicType": "msg",
-        "x": 3050,
-        "y": 1860,
+        "x": 2930,
+        "y": 860,
         "wires": [
-            []
+            [
+                "20943ddf7886a23a"
+            ]
         ]
     },
     {
@@ -1163,10 +1196,10 @@
         "className": "",
         "rounded": true,
         "useThemeColors": true,
-        "passthru": false,
+        "passthru": true,
         "options": [
             {
-                "label": "Sự kiện nhiệt độ / sự kiện",
+                "label": "Sự kiện quạt",
                 "icon": "",
                 "value": "option_0",
                 "valueType": "str",
@@ -1182,8 +1215,8 @@
         ],
         "topic": "topic",
         "topicType": "msg",
-        "x": 3050,
-        "y": 1960,
+        "x": 3170,
+        "y": 2400,
         "wires": [
             [
                 "207c4551d99308db"
@@ -1202,17 +1235,34 @@
         "height": "5",
         "maxrows": "10",
         "passthru": false,
-        "autocols": true,
-        "showSearch": true,
+        "autocols": false,
+        "showSearch": false,
         "deselect": true,
         "selectionType": "none",
-        "columns": [],
+        "columns": [
+            {
+                "title": "Thời gian",
+                "key": "time",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Sự kiện",
+                "key": "log",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            }
+        ],
         "mobileBreakpoint": "sm",
         "mobileBreakpointType": "defaults",
         "action": "replace",
         "className": "",
-        "x": 3070,
-        "y": 2040,
+        "x": 3050,
+        "y": 360,
         "wires": [
             []
         ]
@@ -1230,7 +1280,7 @@
         "maxrows": "10",
         "passthru": false,
         "autocols": false,
-        "showSearch": true,
+        "showSearch": false,
         "deselect": true,
         "selectionType": "none",
         "columns": [
@@ -1263,8 +1313,8 @@
         "mobileBreakpointType": "defaults",
         "action": "replace",
         "className": "",
-        "x": 3310,
-        "y": 2040,
+        "x": 2990,
+        "y": 1720,
         "wires": [
             []
         ]
@@ -1289,8 +1339,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3080,
-        "y": 2140,
+        "x": 2380,
+        "y": 1240,
         "wires": []
     },
     {
@@ -1318,8 +1368,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 3370,
-        "y": 2180,
+        "x": 2930,
+        "y": 1280,
         "wires": [
             [
                 "b7729dc7db59d572"
@@ -1357,8 +1407,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 3930,
-        "y": 2180,
+        "x": 2950,
+        "y": 1220,
         "wires": [
             [
                 "992d1cda133d3a7d"
@@ -1377,8 +1427,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3300,
-        "y": 1480,
+        "x": 2800,
+        "y": 1960,
         "wires": [
             [
                 "2b824e5aa7ba9e05",
@@ -1402,8 +1452,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3670,
-        "y": 2180,
+        "x": 3250,
+        "y": 1280,
         "wires": [
             []
         ]
@@ -1420,11 +1470,12 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 4220,
-        "y": 2180,
+        "x": 3240,
+        "y": 1220,
         "wires": [
             [
-                "10834ec380088c6f"
+                "10834ec380088c6f",
+                "115ad36c5cbb3515"
             ]
         ]
     },
@@ -1441,8 +1492,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 4460,
-        "y": 2180,
+        "x": 3480,
+        "y": 1220,
         "wires": []
     },
     {
@@ -1466,8 +1517,8 @@
         "topic": "",
         "payload": "",
         "payloadType": "num",
-        "x": 2510,
-        "y": 2180,
+        "x": 2350,
+        "y": 1280,
         "wires": [
             [
                 "a9646d5d98d8b216"
@@ -1486,8 +1537,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2750,
-        "y": 2180,
+        "x": 2590,
+        "y": 1280,
         "wires": [
             [
                 "1c737296c8cf7326"
@@ -1542,8 +1593,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 3090,
-        "y": 1100,
+        "x": 2790,
+        "y": 1420,
         "wires": [
             []
         ]
@@ -1561,8 +1612,8 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2160,
-        "y": 1100,
+        "x": 2380,
+        "y": 1420,
         "wires": [
             [
                 "1b792726de0b1059",
@@ -1576,7 +1627,7 @@
         "type": "function",
         "z": "059426315f218c0e",
         "name": "Kiểm tra ngưỡng",
-        "func": "const temperature = Number(msg.payload);\nconst threshold = Number(flow.get(\"mailThreshold\"));\n\nif (temperature < threshold) {\n    return null; // Chưa vượt ngưỡng thì không gửi\n}\n\nconst now = Date.now();\nconst lastMailAt = flow.get(\"lastMailAt\") || 0;\nconst waitTime = 10 * 60 * 1000; // 10 phút\n\nif (now - lastMailAt < waitTime) {\n    return null; // Chưa đủ 10 phút thì bỏ qua\n}\n\nflow.set(\"lastMailAt\", now); // Ghi nhớ thời điểm gửi\n\nmsg.topic = \"Cảnh báo nhiệt độ Smart Rack\";\nmsg.payload = `Nhiệt độ ${temperature}°C đã vượt ngưỡng ${threshold}°C.`;\n\nreturn msg; // Gửi email",
+        "func": "const temperature = Number(msg.payload);\nconst threshold = Number(flow.get(\"mailThreshold\"));\n\nif (temperature < threshold) {\n    return null; // Chưa vượt ngưỡng thì không gửi\n}\n\nconst now = Date.now();\nconst lastMailAt = flow.get(\"lastMailAt\") || 0;\nconst waitTime = 3 * 60 * 1000; // 10 phút\n\nif (now - lastMailAt < waitTime) {\n    return null; // Chưa đủ 10 phút thì bỏ qua\n}\n\nflow.set(\"lastMailAt\", now); // Ghi nhớ thời điểm gửi\n\nmsg.topic = \"Cảnh báo nhiệt độ Smart Rack\";\nmsg.payload = `Nhiệt độ ${temperature}°C đã vượt ngưỡng ${threshold}°C.`;\n\nreturn msg; // Gửi email",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1584,7 +1635,7 @@
         "finalize": "",
         "libs": [],
         "x": 2770,
-        "y": 2240,
+        "y": 1360,
         "wires": [
             [
                 "fadca91503bfe776"
@@ -1604,8 +1655,8 @@
         "tls": true,
         "name": "tiephua2008@gmail.com",
         "dname": "Gửi mail cảnh báo",
-        "x": 3010,
-        "y": 2240,
+        "x": 2990,
+        "y": 1360,
         "wires": []
     },
     {
@@ -1618,8 +1669,8 @@
         "outputs": 1,
         "inputMode": "payload",
         "actions": [],
-        "x": 3440,
-        "y": 1960,
+        "x": 3560,
+        "y": 2400,
         "wires": [
             [
                 "2fd323971c399c0b"
@@ -1638,8 +1689,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3260,
-        "y": 1960,
+        "x": 3380,
+        "y": 2400,
         "wires": [
             [
                 "7ddec9727fb58814"
@@ -1658,8 +1709,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2750,
-        "y": 1960,
+        "x": 2870,
+        "y": 2400,
         "wires": [
             [
                 "762058e7f095bcbd"
@@ -1679,8 +1730,8 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2140,
-        "y": 1160,
+        "x": 2340,
+        "y": 980,
         "wires": [
             [
                 "a154ccf8e39c04ef"
@@ -1699,8 +1750,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2710,
-        "y": 1160,
+        "x": 2590,
+        "y": 980,
         "wires": [
             [
                 "84a9f4e6f53338ce"
@@ -1717,8 +1768,8 @@
         "upload": false,
         "skipBodyParsing": false,
         "swaggerDoc": "",
-        "x": 3110,
-        "y": 2200,
+        "x": 3250,
+        "y": 2780,
         "wires": [
             [
                 "975b7efd5222685e"
@@ -1732,8 +1783,8 @@
         "name": "",
         "statusCode": "200",
         "headers": {},
-        "x": 3560,
-        "y": 2200,
+        "x": 3680,
+        "y": 2760,
         "wires": []
     },
     {
@@ -1748,8 +1799,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3340,
-        "y": 2200,
+        "x": 3480,
+        "y": 2780,
         "wires": [
             [
                 "d9361eb5319c944e",
@@ -1770,53 +1821,24 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 3560,
-        "y": 2320,
+        "x": 3680,
+        "y": 2800,
         "wires": []
-    },
-    {
-        "id": "c11784260ff1332f",
-        "type": "inject",
-        "z": "059426315f218c0e",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 3140,
-        "y": 2420,
-        "wires": [
-            [
-                "070fa7931c8f0fde"
-            ]
-        ]
     },
     {
         "id": "070fa7931c8f0fde",
         "type": "function",
         "z": "059426315f218c0e",
         "name": "function 4",
-        "func": "msg.payload = {\n    chat_id: 9057158973,\n    text: \"testing...\"\n}\nreturn msg;",
+        "func": "let data = msg.payload[0];\nlet message = \"\"\nif (!data) message = \"Thẻ không xác định đang truy cập (uid:\" + flow.get(\"uid\") + \")\"\nelse message = \"Nhân viên \" + data.userName \n            + \" (uid: \" + data.uid + \") đang truy cập tủ \"\n            + \"[Trạng thái: \" + data.permission +\"]\"\n\nlet new_msg = {\n    payload: {\n        chat_id: 9057158973,\n        text: message\n    }\n}\nreturn new_msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3340,
-        "y": 2420,
+        "x": 2680,
+        "y": 720,
         "wires": [
             [
                 "be32bf1ca0e55909"
@@ -1839,30 +1861,13 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 3550,
-        "y": 2420,
+        "x": 2890,
+        "y": 720,
         "wires": [
             [
                 "fb3b600b38bf4513"
             ]
         ]
-    },
-    {
-        "id": "fb3b600b38bf4513",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 3760,
-        "y": 2420,
-        "wires": []
     },
     {
         "id": "35dfd3224cf9e8b0",
@@ -2358,8 +2363,8 @@
         "upload": false,
         "skipBodyParsing": false,
         "swaggerDoc": "",
-        "x": 3470,
-        "y": 2700,
+        "x": 3590,
+        "y": 3140,
         "wires": [
             [
                 "3cdb0f0eb5853825",
@@ -2379,8 +2384,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3660,
-        "y": 2700,
+        "x": 3780,
+        "y": 3140,
         "wires": [
             [
                 "f3a3d41f728a2151"
@@ -2394,8 +2399,8 @@
         "name": "",
         "statusCode": "200",
         "headers": {},
-        "x": 3840,
-        "y": 2700,
+        "x": 3960,
+        "y": 3140,
         "wires": []
     },
     {
@@ -2411,8 +2416,8 @@
         "targetType": "full",
         "statusVal": "",
         "statusType": "auto",
-        "x": 3660,
-        "y": 2780,
+        "x": 3780,
+        "y": 3220,
         "wires": []
     },
     {
@@ -2434,8 +2439,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 3380,
-        "y": 2580,
+        "x": 3500,
+        "y": 3020,
         "wires": [
             []
         ]
@@ -2675,7 +2680,7 @@
         "y": 460,
         "wires": [
             [
-                "b2f1c53396ead6f9"
+                "c83f840c62e8e473"
             ]
         ]
     },
@@ -2694,15 +2699,19 @@
         "x": 2700,
         "y": 460,
         "wires": [
-            []
+            [
+                "1d3f403d0765bea3",
+                "070fa7931c8f0fde",
+                "bcb5d2e406a9703a"
+            ]
         ]
     },
     {
         "id": "c83f840c62e8e473",
         "type": "function",
         "z": "059426315f218c0e",
-        "name": "inject [{}]",
-        "func": "return {\n    payload: [{}]\n};",
+        "name": "",
+        "func": "flow.set(\"uid\", msg.payload)\nreturn {\n    payload: [{uid: msg.payload}]\n};",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2712,24 +2721,10 @@
         "x": 2520,
         "y": 460,
         "wires": [
-            []
+            [
+                "999bfa30f4f17a62"
+            ]
         ]
-    },
-    {
-        "id": "b2f1c53396ead6f9",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 3",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 2520,
-        "y": 540,
-        "wires": []
     },
     {
         "id": "558ea8e766282cb7",
@@ -2744,7 +2739,7 @@
         "finalize": "",
         "libs": [],
         "x": 3280,
-        "y": 1740,
+        "y": 1660,
         "wires": [
             [
                 "467a88d7f0e40fdc",
@@ -2773,8 +2768,8 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 2350,
-        "y": 1480,
+        "x": 2290,
+        "y": 2160,
         "wires": [
             [
                 "232a67273d7bd9d5"
@@ -2786,24 +2781,24 @@
         "type": "function",
         "z": "059426315f218c0e",
         "name": "Khởi tạo giá trị quạt",
-        "func": "// Đọc ngưỡng đã lưu trong bộ nhớ flow.\nlet onThreshold = flow.get(\"fanOnThreshold\");\nlet offThreshold = flow.get(\"fanOffThreshold\");\n\n// Chỉ đặt mặc định nếu chưa có giá trị.\nif (onThreshold === undefined) {\n    onThreshold = 30;\n}\n\nif (offThreshold === undefined) {\n    offThreshold = 28;\n}\n\n// Lưu ngưỡng đang áp dụng.\nflow.set(\"fanOnThreshold\", onThreshold);\nflow.set(\"fanOffThreshold\", offThreshold);\n\n// Chuẩn bị giá trị nháp cho hai ô nhập.\nflow.set(\"fanOnDraft\", onThreshold);\nflow.set(\"fanOffDraft\", offThreshold);\n\n// Đặt chế độ mặc định nếu chưa có.\nlet mode = flow.get(\"fanMode\");\n\nif (mode === undefined) {\n    mode = \"auto\";\n    flow.set(\"fanMode\", mode);\n}\n\n// Gửi dữ liệu ra ba cổng.\nreturn [\n    { payload: onThreshold },\n    { payload: offThreshold },\n    { payload: mode === \"auto\" ? \"option_0\" : \"option_1\" }\n];",
+        "func": "// Đọc ngưỡng đã lưu trong bộ nhớ flow.\nlet onThreshold = flow.get(\"fanOnThreshold\");\nlet offThreshold = flow.get(\"fanOffThreshold\");\n\n// Chỉ đặt mặc định nếu chưa có giá trị.\nif (onThreshold === undefined) {\n    onThreshold = 30;\n}\n\nif (offThreshold === undefined) {\n    offThreshold = 28;\n}\n\n// Lưu ngưỡng đang áp dụng.\nflow.set(\"fanOnThreshold\", onThreshold);\nflow.set(\"fanOffThreshold\", offThreshold);\n\n// Chuẩn bị giá trị nháp cho hai ô nhập.\nflow.set(\"fanOnDraft\", onThreshold);\nflow.set(\"fanOffDraft\", offThreshold);\n\n// Đặt chế độ mặc định nếu chưa có.\nlet mode = flow.get(\"fanMode\");\n\nif (mode === undefined) {\n    mode = \"auto\";\n    flow.set(\"fanMode\", mode);\n}\n\n// Gửi dữ liệu ra ba cổng.\nreturn [\n    { payload: mode === \"auto\" ? \"option_0\" : \"option_1\" },\n    { payload: offThreshold },\n    { payload: onThreshold },\n];",
         "outputs": 3,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2610,
-        "y": 1480,
+        "x": 2510,
+        "y": 2160,
         "wires": [
             [
-                "ac7d36c6de1bf20a"
+                "34b17d099e7790d1"
             ],
             [
                 "2b824e5aa7ba9e05"
             ],
             [
-                "34b17d099e7790d1"
+                "ac7d36c6de1bf20a"
             ]
         ]
     },
@@ -2819,8 +2814,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 4010,
-        "y": 1560,
+        "x": 3410,
+        "y": 2160,
         "wires": [
             []
         ]
@@ -2837,8 +2832,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3320,
-        "y": 1680,
+        "x": 3680,
+        "y": 2000,
         "wires": [
             [
                 "ac7d36c6de1bf20a"
@@ -2872,8 +2867,8 @@
         "raw": false,
         "className": "",
         "name": "Thông báo lưu ngưỡng",
-        "x": 3670,
-        "y": 1680,
+        "x": 4030,
+        "y": 1900,
         "wires": [
             []
         ]
@@ -2882,7 +2877,7 @@
         "id": "467a88d7f0e40fdc",
         "type": "mqtt out",
         "z": "059426315f218c0e",
-        "name": "Gửi lệnh điều khiển quạt",
+        "name": "",
         "topic": "smart-rack/fan/set",
         "qos": "1",
         "retain": "false",
@@ -2892,24 +2887,8 @@
         "correl": "",
         "expiry": "",
         "broker": "cc2e6a8e86f3633d",
-        "x": 4670,
-        "y": 1740,
-        "wires": []
-    },
-    {
-        "id": "cbcc6559634313f5",
-        "type": "debug",
-        "z": "059426315f218c0e",
-        "name": "debug 8",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 3660,
-        "y": 1840,
+        "x": 3570,
+        "y": 1600,
         "wires": []
     },
     {
@@ -2924,8 +2903,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3980,
-        "y": 1520,
+        "x": 2780,
+        "y": 1480,
         "wires": [
             [
                 "467a88d7f0e40fdc"
@@ -2945,8 +2924,8 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2160,
-        "y": 1220,
+        "x": 2380,
+        "y": 1760,
         "wires": [
             [
                 "092064a23956185d"
@@ -2965,8 +2944,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2660,
-        "y": 1260,
+        "x": 2680,
+        "y": 1760,
         "wires": [
             [
                 "c0fef54d59735054"
@@ -2980,31 +2959,291 @@
         ]
     },
     {
-        "id": "ce555ce935646ebd",
-        "type": "mqtt in",
+        "id": "1d3f403d0765bea3",
+        "type": "switch",
         "z": "059426315f218c0e",
         "name": "",
-        "topic": "smart-rack/data/rfid-uid",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "cc2e6a8e86f3633d",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 2160,
-        "y": 1000,
+        "property": "payload.0.permission",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 2890,
+        "y": 460,
         "wires": [
             [
-                "b7037edc23b4d18a"
+                "ff49c63895c187fc",
+                "987387600b0a6537"
+            ],
+            [
+                "c27eb67889ddde1c"
             ]
         ]
     },
     {
-        "id": "b7037edc23b4d18a",
+        "id": "18ac1783057320a0",
+        "type": "mqtt out",
+        "z": "059426315f218c0e",
+        "name": "",
+        "topic": "smart-rack/lock/set",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cc2e6a8e86f3633d",
+        "x": 3230,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "ff49c63895c187fc",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "function 1",
+        "func": "msg.payload = \"temp_unlock\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3040,
+        "y": 460,
+        "wires": [
+            [
+                "18ac1783057320a0"
+            ]
+        ]
+    },
+    {
+        "id": "31fd396784ebfb1c",
+        "type": "mqtt out",
+        "z": "059426315f218c0e",
+        "name": "",
+        "topic": "smart-rack/buzzer",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cc2e6a8e86f3633d",
+        "x": 3230,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "987387600b0a6537",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "function 6",
+        "func": "msg.payload = \"long\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3040,
+        "y": 420,
+        "wires": [
+            [
+                "31fd396784ebfb1c"
+            ]
+        ]
+    },
+    {
+        "id": "c27eb67889ddde1c",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "function 7",
+        "func": "msg.payload = \"short\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3040,
+        "y": 580,
+        "wires": [
+            [
+                "6b85b61b6d41cc23",
+                "373d3f25ace9a089"
+            ]
+        ]
+    },
+    {
+        "id": "6b85b61b6d41cc23",
+        "type": "mqtt out",
+        "z": "059426315f218c0e",
+        "name": "",
+        "topic": "smart-rack/buzzer",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cc2e6a8e86f3633d",
+        "x": 3230,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "373d3f25ace9a089",
         "type": "debug",
         "z": "059426315f218c0e",
-        "name": "debug 7",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3200,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "7d1a07b3551e2ba5",
+        "type": "mqtt in",
+        "z": "059426315f218c0e",
+        "name": "smart-rack/lock/status",
+        "topic": "smart-rack/lock/status",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5e76632a0e3075e7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2360,
+        "y": 820,
+        "wires": [
+            [
+                "5afc39a61d7f23e0",
+                "0005e7a51d26f4e7"
+            ]
+        ]
+    },
+    {
+        "id": "5afc39a61d7f23e0",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "Cập nhật trạng thái khoá",
+        "func": "let data = msg.payload;\n\nconst isLocked = data === \"locked\";\n\n// Giữ trạng thái gần nhất trong flow.\nflow.set(\"lockActualState\", data.state);\n\nreturn [\n    // Output 1: cập nhật chữ trạng thái.\n    {\n        payload: isLocked ? \"Đóng\" : \"Mở\"\n    },\n\n    // Output 2: cập nhật vị trí nút Mở/Khoá.\n    {\n        payload: isLocked ? \"option_1\" : \"option_0\"\n    }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2670,
+        "y": 820,
+        "wires": [
+            [
+                "d13fbe0182e82ad1"
+            ],
+            [
+                "808bb17f017acec5"
+            ]
+        ]
+    },
+    {
+        "id": "20943ddf7886a23a",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "Gửi lệnh khoá",
+        "func": "const selection = msg.payload;\n\nif (selection !== \"option_0\" && selection !== \"option_1\") {\n    return null;\n}\n\nconst isUnlock = selection === \"option_0\";\n\n// Output 1: lệnh mở/khoá.\nconst lockMsg = {\n    payload: isUnlock ? \"perm_unlock\" : \"lock\",\n    retain: false\n};\n\n// Output 2: chỉ kêu dài khi bấm Mở.\nconst buzzerMsg = isUnlock\n    ? {\n        payload: \"long\",\n        retain: false\n    }\n    : null;\n\nreturn [lockMsg, buzzerMsg];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3160,
+        "y": 860,
+        "wires": [
+            [
+                "2e6cd811c613ad6d"
+            ],
+            [
+                "c0eea316ac8c84b1"
+            ]
+        ]
+    },
+    {
+        "id": "2e6cd811c613ad6d",
+        "type": "mqtt out",
+        "z": "059426315f218c0e",
+        "name": "",
+        "topic": "smart-rack/lock/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5e76632a0e3075e7",
+        "x": 3410,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "c0eea316ac8c84b1",
+        "type": "mqtt out",
+        "z": "059426315f218c0e",
+        "name": "",
+        "topic": "smart-rack/buzzer",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5e76632a0e3075e7",
+        "x": 3410,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "0005e7a51d26f4e7",
+        "type": "debug",
+        "z": "059426315f218c0e",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2620,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "fb3b600b38bf4513",
+        "type": "debug",
+        "z": "059426315f218c0e",
+        "name": "debug 1",
         "active": true,
         "tosidebar": true,
         "console": false,
@@ -3013,8 +3252,71 @@
         "targetType": "full",
         "statusVal": "",
         "statusType": "auto",
-        "x": 2400,
-        "y": 1000,
+        "x": 3100,
+        "y": 720,
         "wires": []
+    },
+    {
+        "id": "cbcc6559634313f5",
+        "type": "debug",
+        "z": "059426315f218c0e",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3540,
+        "y": 1680,
+        "wires": []
+    },
+    {
+        "id": "bcb5d2e406a9703a",
+        "type": "function",
+        "z": "059426315f218c0e",
+        "name": "",
+        "func": "let data = msg.payload[0];\n\nlet message = \"\"\nif (!data) message = \"Thẻ không xác định đang truy cập (uid:\" + flow.get(\"uid\") + \")\"\nelse message = \"Nhân viên \" + data.userName \n            + \" (uid: \" + data.uid + \") đang truy cập tủ \"\n            + \"[Trạng thái: \" + data.permission +\"]\"\n\nconst event = {\n    time: new Date().toLocaleString(\"vi-VN\", {\n        timeZone: \"Asia/Ho_Chi_Minh\"\n    }),\n    log: message\n\n};\n\nlet events = flow.get(\"rfidEvents\");\n\nif (!Array.isArray(events)) {\n    events = [];\n}\n\nevents.unshift(event);\n\n// Chỉ giữ 100 sự kiện gần nhất.\nevents = events.slice(0, 100);\n\nflow.set(\"rfidEvents\", events);\n\n// 8. Gửi dữ liệu qua ba đầu ra.\nreturn {\n    payload: events\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2880,
+        "y": 360,
+        "wires": [
+            [
+                "6f413cc0478d9bed"
+            ]
+        ]
+    },
+    {
+        "id": "115ad36c5cbb3515",
+        "type": "ui-notification",
+        "z": "059426315f218c0e",
+        "ui": "ee12acec70bfb2ac",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 3500,
+        "y": 1160,
+        "wires": [
+            []
+        ]
     }
 ]

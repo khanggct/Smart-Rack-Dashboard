@@ -1,9 +1,6 @@
 const char* MQTT_SERVER = "broker.hivemq.com";
 const uint16_t MQTT_PORT = 1883;
-const char* TOPIC_TEMPERATURE = "smart-rack/temperature";
-const char* TOPIC_STATUS = "smart-rack/status";
-const char* TOPIC_BUZZER = "smart-rack/buzzer";
-const char* TOPIC_RFID = "smart-rack/data/rfid-uid";
+
 unsigned long lastMqttRetryAt = 0;
 bool mqttAttempted = false;
 String mqttClientId;
@@ -11,6 +8,11 @@ String mqttClientId;
 void callback(char* topic, byte* message, unsigned int length) {
   if (String(topic) == TOPIC_FAN_COMMAND) {
     controlFan(message, length);
+    return;
+  }
+
+  if (String(topic) == TOPIC_SERVO_COMMAND) {
+    controlServo(message, length);
     return;
   }
 
@@ -50,7 +52,9 @@ void loopMqtt() {
 
   if (!mqttClient.subscribe(TOPIC_BUZZER, 1) ||
       !mqttClient.subscribe(TOPIC_FAN_COMMAND, 1) ||
-      !mqttClient.publish(TOPIC_STATUS, "online", true)) {
+      !mqttClient.subscribe(TOPIC_SERVO_COMMAND, 1) ||
+      !mqttClient.publish(TOPIC_STATUS, "online", true) ||
+      !mqttClient.publish(TOPIC_SERVO_STATUS, "locked")) {
     wifiClient.stop();
     return;
   }

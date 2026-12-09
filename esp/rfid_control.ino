@@ -14,19 +14,11 @@ void loopMfrc() {
   if (!mfrc.PICC_IsNewCardPresent() || !mfrc.PICC_ReadCardSerial()) return;
 
   String uid;
-  if (mfrc.uid.size == 4) {
-    // Giu dinh dang so cu cho the 4 byte.
-    uint32_t number = 0;
-    for (byte i = 0; i < 4; i++) number |= uint32_t(mfrc.uid.uidByte[i]) << (8 * i);
-    uid = String(number);
-  } else {
-    // The 7/10 byte dung chuoi hex de khong tran bo nho.
-    for (byte i = 0; i < mfrc.uid.size; i++) {
-      if (mfrc.uid.uidByte[i] < 16) uid += '0';
-      uid += String(mfrc.uid.uidByte[i], HEX);
-    }
-    uid.toUpperCase();
+  for (byte i = 0; i < mfrc.uid.size; i++) {
+    if (mfrc.uid.uidByte[i] < 16) uid += '0';
+    uid += String(mfrc.uid.uidByte[i], HEX);
   }
+  uid.toUpperCase();
 
   Serial.println(uid);
   if (mqttClient.connected()) mqttClient.publish(TOPIC_RFID, uid.c_str());
