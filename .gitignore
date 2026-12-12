@@ -13,3 +13,8 @@ flows_cred.json
 
 # Auto-generated backup files
 *.backup
+# Private environment variants and Node-RED backups
+.env.*
+!.env.example
+*_cred.json
+*.bak

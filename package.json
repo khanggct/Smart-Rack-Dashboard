@@ -7,7 +7,14 @@
         "@flowfuse/node-red-dashboard": "~1.38.0",
         "dotenv": "^18.0.10",
         "jose": "^6.3.0",
+        "mongodb": "^7.9.1",
         "node-red-contrib-cloud-firebase-auth": "~0.2.0",
-        "node-red-node-email": "^5.2.5"
+        "node-red-contrib-mongodb4": "^3.4.0",
+        "node-red-node-email": "^5.2.5",
+        "socket.io": "^4.8.4",
+        "socket.io-client": "^4.8.4"
+    },
+    "scripts": {
+        "dev:ai": "node ai-worker/src/index.js"
     }
 }

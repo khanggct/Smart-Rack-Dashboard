@@ -1,6 +1,6 @@
 [
     {
-        "id": "059426315f218c0e",
+        "id": "20ccdc5fe617c907",
         "type": "tab",
         "label": "Flow 1",
         "disabled": false,
@@ -116,7 +116,7 @@
         "order": 7,
         "showTitle": true,
         "className": "",
-        "visible": "true",
+        "visible": false,
         "disabled": "false",
         "groupType": "default",
         "keepLoaded": false,
@@ -132,7 +132,7 @@
         "order": 8,
         "showTitle": true,
         "className": "",
-        "visible": "true",
+        "visible": false,
         "disabled": "false",
         "groupType": "default",
         "keepLoaded": false,
@@ -237,7 +237,7 @@
     {
         "id": "7c407b6394fb7dcc",
         "type": "ui-group",
-        "name": "Sự kiện",
+        "name": "Sự kiện gần đây",
         "page": "8d66d7a9e58359be",
         "width": "12",
         "height": "10",
@@ -393,6 +393,8 @@
         "env": [],
         "modules": {
             "@flowfuse/node-red-dashboard": "1.38.0",
+            "node-red-contrib-cloud-firebase-auth": "0.2.0",
+            "node-red-contrib-mongodb4": "3.4.0",
             "node-red-node-email": "5.2.5"
         }
     },
@@ -408,7 +410,7 @@
         "page": "8d66d7a9e58359be",
         "width": 6,
         "height": 1,
-        "order": 12,
+        "order": 13,
         "showTitle": true,
         "className": "",
         "visible": true,
@@ -510,7 +512,7 @@
         "page": "8d66d7a9e58359be",
         "width": 6,
         "height": 1,
-        "order": 13,
+        "order": 14,
         "showTitle": true,
         "className": "",
         "visible": true,
@@ -614,27 +616,67 @@
         "uriTabActive": "tab-uri-simple"
     },
     {
-        "id": "699c459834803c6e",
+        "id": "07bc63bd9a362b41",
+        "type": "mongodb4-client",
+        "name": "Mongo DB Atlas Hoàng",
+        "protocol": "mongodb+srv",
+        "hostname": "cluster0.uvz0tsl.mongodb.net",
+        "port": "",
+        "dbName": "smart_rack",
+        "appName": "",
+        "authSource": "admin",
+        "authMechanism": "DEFAULT",
+        "tls": false,
+        "tlsCAFile": "",
+        "tlsCertificateKeyFile": "",
+        "tlsInsecure": false,
+        "connectTimeoutMS": "30000",
+        "socketTimeoutMS": "0",
+        "minPoolSize": "0",
+        "maxPoolSize": "100",
+        "maxIdleTimeMS": "0",
+        "uri": "",
+        "advanced": "{}",
+        "uriTabActive": "tab-uri-simple"
+    },
+    {
+        "id": "a3a71d938802283d",
+        "type": "ui-group",
+        "name": "Tra cứu lịch sử từ cloud",
+        "page": "8d66d7a9e58359be",
+        "width": "12",
+        "height": 1,
+        "order": 12,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0e029810b1303f21",
         "type": "ui-chart",
-        "z": "059426315f218c0e",
-        "group": "ca012aa97e562821",
-        "name": "",
-        "label": "chart",
-        "order": 1,
+        "z": "20ccdc5fe617c907",
+        "group": "a3a71d938802283d",
+        "name": "Biểu đồ lịch sử nhiệt độ",
+        "label": "Lịch sử nhiệt độ (°C)",
+        "order": 4,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
         "xAxisLabel": "Thời gian đã lưu cùng số đo",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
         "xAxisType": "time",
         "xAxisFormat": "",
         "xAxisFormatType": "auto",
         "xmin": "",
         "xmax": "",
         "yAxisLabel": "Giá trị nhiệt độ",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
         "ymin": "",
         "ymax": "",
         "bins": 10,
@@ -643,7 +685,7 @@
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": 1,
+        "removeOlder": "0",
         "removeOlderUnit": "3600",
         "removeOlderPoints": "",
         "colors": [
@@ -669,17 +711,17 @@
         "height": "3",
         "className": "",
         "interpolation": "linear",
-        "x": 3870,
-        "y": 1500,
+        "x": 5610,
+        "y": 1220,
         "wires": [
             []
         ]
     },
     {
-        "id": "e63708219aab9ffc",
+        "id": "67623ae0628a9a85",
         "type": "ui-text-input",
-        "z": "059426315f218c0e",
-        "group": "f7bb698313da098a",
+        "z": "20ccdc5fe617c907",
+        "group": "a3a71d938802283d",
         "name": "Nhập khoảng thời gian bắt đầu",
         "label": "Từ lúc",
         "order": 1,
@@ -700,17 +742,20 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 3950,
-        "y": 1460,
+        "x": 4330,
+        "y": 1240,
         "wires": [
-            []
+            [
+                "fbfaea54e41ae1e3",
+                "84743e8232ce57c2"
+            ]
         ]
     },
     {
-        "id": "9fdb8dadea8aca8a",
+        "id": "6e9acfd7eecf4b64",
         "type": "ui-text-input",
-        "z": "059426315f218c0e",
-        "group": "f7bb698313da098a",
+        "z": "20ccdc5fe617c907",
+        "group": "a3a71d938802283d",
         "name": "Nhập khoảng thời gian kết thúc",
         "label": "Đến lúc",
         "order": 2,
@@ -731,19 +776,22 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 4210,
-        "y": 1240,
+        "x": 4330,
+        "y": 1300,
         "wires": [
-            []
+            [
+                "fbfaea54e41ae1e3",
+                "84743e8232ce57c2"
+            ]
         ]
     },
     {
-        "id": "19afb34a8759eaaa",
+        "id": "eb3762ef6890e8d0",
         "type": "ui-button",
-        "z": "059426315f218c0e",
-        "group": "f7bb698313da098a",
-        "name": "Tìm nhiệt độ theo thời gian",
-        "label": "Xem lịch sử",
+        "z": "20ccdc5fe617c907",
+        "group": "a3a71d938802283d",
+        "name": "Tra cứu lịch sử ",
+        "label": "Tra cứu",
         "order": 3,
         "width": "2",
         "height": "1",
@@ -768,17 +816,20 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 4480,
-        "y": 1240,
+        "x": 4380,
+        "y": 1360,
         "wires": [
-            []
+            [
+                "fbfaea54e41ae1e3",
+                "84743e8232ce57c2"
+            ]
         ]
     },
     {
-        "id": "2c15880113852515",
+        "id": "d5d29702d20129f4",
         "type": "ui-gauge",
-        "z": "059426315f218c0e",
-        "name": "Đồng hồ hiện thị nhiệt độ trong 5ph tiếp theo",
+        "z": "20ccdc5fe617c907",
+        "name": "Đồng hồ hiển thị nhiệt độ trong 5ph tiếp theo",
         "group": "7fe8289be75ebdc4",
         "order": 1,
         "value": "payload",
@@ -787,10 +838,10 @@
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
-        "title": "gauge",
+        "title": "Dự đoán sau 5 phút",
         "alwaysShowTitle": false,
         "floatingTitlePosition": "top-left",
-        "units": "units",
+        "units": "°C",
         "icon": "",
         "prefix": "",
         "suffix": "",
@@ -802,36 +853,36 @@
                 "textType": "label"
             },
             {
-                "from": "4",
+                "from": "30",
                 "color": "#ffc800",
                 "text": "",
                 "textType": "label"
             },
             {
-                "from": "7",
+                "from": "40",
                 "color": "#ea5353",
                 "text": "",
                 "textType": "label"
             }
         ],
         "min": 0,
-        "max": 10,
+        "max": "80",
         "sizeThickness": 16,
         "sizeGap": 4,
         "sizeKeyThickness": 8,
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 4010,
-        "y": 1560,
+        "x": 5090,
+        "y": 1640,
         "wires": [
             []
         ]
     },
     {
-        "id": "c0fef54d59735054",
+        "id": "6f98d8ee16923b41",
         "type": "ui-text",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "b0c85597f19e79f6",
         "order": 1,
         "width": "2",
@@ -853,9 +904,9 @@
         "wires": []
     },
     {
-        "id": "d13fbe0182e82ad1",
+        "id": "636856417c38543e",
         "type": "ui-text",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "0f41bf785d57ef06",
         "order": 1,
         "width": "2",
@@ -877,9 +928,9 @@
         "wires": []
     },
     {
-        "id": "84a9f4e6f53338ce",
+        "id": "4ac32d90abc1dd2d",
         "type": "ui-text",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "9e971f23c3932e7b",
         "order": 1,
         "width": "2",
@@ -901,9 +952,9 @@
         "wires": []
     },
     {
-        "id": "34b17d099e7790d1",
+        "id": "1eac80c3e96a5a63",
         "type": "ui-button-group",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Chọn chế độ quạt",
         "group": "3aa2fd43057e2220",
         "order": 1,
@@ -936,14 +987,14 @@
         "y": 2060,
         "wires": [
             [
-                "c9c0dd6e38853dd0"
+                "5bf6bbcc2f34e024"
             ]
         ]
     },
     {
-        "id": "f9183bf22c017c63",
+        "id": "d21a225266a4abc5",
         "type": "ui-text",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "3aa2fd43057e2220",
         "order": 2,
         "width": "4",
@@ -960,14 +1011,14 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3910,
+        "x": 3850,
         "y": 1360,
         "wires": []
     },
     {
-        "id": "ac7d36c6de1bf20a",
+        "id": "2f73d8ead5611cdb",
         "type": "ui-text-input",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "3aa2fd43057e2220",
         "name": "Giá trị ngưỡng bật",
         "label": "Giá trị",
@@ -993,14 +1044,14 @@
         "y": 2160,
         "wires": [
             [
-                "fada11622b687886"
+                "723f0cce5c2fbe43"
             ]
         ]
     },
     {
-        "id": "2c90de69a9529061",
+        "id": "8434f091da292034",
         "type": "ui-text",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "3aa2fd43057e2220",
         "order": 4,
         "width": "4",
@@ -1017,14 +1068,14 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 3900,
-        "y": 1400,
+        "x": 3840,
+        "y": 1420,
         "wires": []
     },
     {
-        "id": "2b824e5aa7ba9e05",
+        "id": "3b03bd39dd00a2ec",
         "type": "ui-text-input",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "3aa2fd43057e2220",
         "name": "Giá trị ngưỡng tắt",
         "label": "Giá trị ",
@@ -1050,14 +1101,14 @@
         "y": 2120,
         "wires": [
             [
-                "fada11622b687886"
+                "723f0cce5c2fbe43"
             ]
         ]
     },
     {
-        "id": "87e4f4e0ae3c5656",
+        "id": "3a020354ecadf230",
         "type": "ui-button",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "3aa2fd43057e2220",
         "name": "Lưu ngưỡng bật tắt",
         "label": "Lưu",
@@ -1089,14 +1140,14 @@
         "y": 2000,
         "wires": [
             [
-                "18d66106caf9a1ac"
+                "e8252fe5a9b76f37"
             ]
         ]
     },
     {
-        "id": "a3c61b64edc85e5b",
+        "id": "31b251940f027c60",
         "type": "ui-button-group",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Bật/Tắt quạt",
         "group": "3aa2fd43057e2220",
         "order": 7,
@@ -1129,14 +1180,14 @@
         "y": 1760,
         "wires": [
             [
-                "558ea8e766282cb7"
+                "bc50d96e7d45f41f"
             ]
         ]
     },
     {
-        "id": "808bb17f017acec5",
+        "id": "4646418b850bf886",
         "type": "ui-button-group",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Mở/Khoá tủ",
         "group": "6cb25acc9a3a9970",
         "order": 1,
@@ -1169,14 +1220,14 @@
         "y": 860,
         "wires": [
             [
-                "20943ddf7886a23a"
+                "8e06437e465126d6"
             ]
         ]
     },
     {
-        "id": "762058e7f095bcbd",
+        "id": "31748229c4802d13",
         "type": "ui-button-group",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Chọn sự kiện",
         "group": "7c407b6394fb7dcc",
         "order": 1,
@@ -1209,14 +1260,14 @@
         "y": 2400,
         "wires": [
             [
-                "207c4551d99308db"
+                "816c1bc634cc9bfe"
             ]
         ]
     },
     {
-        "id": "6f413cc0478d9bed",
+        "id": "5cf83ef761eb244e",
         "type": "ui-table",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "7c407b6394fb7dcc",
         "name": "Bảng sự kiện RFID",
         "label": "",
@@ -1251,16 +1302,16 @@
         "mobileBreakpointType": "defaults",
         "action": "replace",
         "className": "",
-        "x": 3050,
+        "x": 3070,
         "y": 360,
         "wires": [
             []
         ]
     },
     {
-        "id": "6187dee64b6020a4",
+        "id": "2d0cc37a57d378b7",
         "type": "ui-table",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "7c407b6394fb7dcc",
         "name": "Bảng sự kiện quạt",
         "label": "",
@@ -1310,9 +1361,9 @@
         ]
     },
     {
-        "id": "7ee9c932f0b4f862",
+        "id": "5b98fe9e7624ae21",
         "type": "ui-text",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "cde35cfee51eac06",
         "order": 1,
         "width": "4",
@@ -1334,9 +1385,9 @@
         "wires": []
     },
     {
-        "id": "1c737296c8cf7326",
+        "id": "043a695890de060e",
         "type": "ui-text-input",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "cde35cfee51eac06",
         "name": "Khung nhập giá trị ngưỡng cảnh báo",
         "label": "",
@@ -1362,14 +1413,14 @@
         "y": 1280,
         "wires": [
             [
-                "b7729dc7db59d572"
+                "6eacbb463a05ab4c"
             ]
         ]
     },
     {
-        "id": "4c267aa8fc9ee338",
+        "id": "2eaeb18f2bbcd078",
         "type": "ui-button",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "cde35cfee51eac06",
         "name": "Nút lưu giá trị cảnh báo",
         "label": "Lưu",
@@ -1401,14 +1452,14 @@
         "y": 1220,
         "wires": [
             [
-                "992d1cda133d3a7d"
+                "6e52403fa86263ec"
             ]
         ]
     },
     {
-        "id": "c9c0dd6e38853dd0",
+        "id": "5bf6bbcc2f34e024",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "function 2",
         "func": "let mode;\n\nif (msg.payload === \"option_0\") {\n    mode = \"auto\";\n} else if (msg.payload === \"option_1\") {\n    mode = \"manual\";\n} else {\n    return null;\n}\n\n// Ghi nhớ chế độ để những Function khác kiểm tra.\nflow.set(\"fanMode\", mode);\n\nconst isAuto = mode === \"auto\";\n\nreturn [\n    // Output 1: ô ngưỡng bật, ô ngưỡng tắt và nút Lưu.\n    { enabled: isAuto },\n\n    // Output 2: nút On/Off thủ công.\n    { enabled: !isAuto }\n];",
         "outputs": 2,
@@ -1421,19 +1472,19 @@
         "y": 1960,
         "wires": [
             [
-                "2b824e5aa7ba9e05",
-                "ac7d36c6de1bf20a",
-                "87e4f4e0ae3c5656"
+                "3b03bd39dd00a2ec",
+                "2f73d8ead5611cdb",
+                "3a020354ecadf230"
             ],
             [
-                "a3c61b64edc85e5b"
+                "31b251940f027c60"
             ]
         ]
     },
     {
-        "id": "b7729dc7db59d572",
+        "id": "6eacbb463a05ab4c",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Nhận ngưỡng cảnh báo",
         "func": "const threshold = Number(msg.payload);\n\nif (!Number.isFinite(threshold) || threshold <= 0) {\n    node.warn(\"Ngưỡng phải là số lớn hơn 0\");\n    return null;\n}\n\nflow.set(\"mailThresholdDraft\", threshold);\nreturn msg;",
         "outputs": 1,
@@ -1449,9 +1500,9 @@
         ]
     },
     {
-        "id": "992d1cda133d3a7d",
+        "id": "6e52403fa86263ec",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Lưu ngưỡng cảnh báo",
         "func": "const threshold = flow.get(\"mailThresholdDraft\");\n\nif (typeof threshold !== \"number\") {\n    node.warn(\"Hãy nhập ngưỡng rồi rời ô nhập trước khi bấm Lưu\");\n    return null;\n}\n\nflow.set(\"mailThreshold\", threshold);\n\nmsg.payload = `Đã lưu ngưỡng cảnh báo: ${threshold} °C`;\nreturn msg;",
         "outputs": 1,
@@ -1464,15 +1515,15 @@
         "y": 1220,
         "wires": [
             [
-                "10834ec380088c6f",
-                "115ad36c5cbb3515"
+                "012eda5a4df6dadd",
+                "6653dd70d09c7039"
             ]
         ]
     },
     {
-        "id": "10834ec380088c6f",
+        "id": "012eda5a4df6dadd",
         "type": "debug",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "debug 2",
         "active": true,
         "tosidebar": true,
@@ -1487,9 +1538,9 @@
         "wires": []
     },
     {
-        "id": "49914a58d4a3ed38",
+        "id": "cf8a4cfd05a19c62",
         "type": "inject",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "props": [
             {
@@ -1511,14 +1562,14 @@
         "y": 1280,
         "wires": [
             [
-                "a9646d5d98d8b216"
+                "0671a012feceb538"
             ]
         ]
     },
     {
-        "id": "a9646d5d98d8b216",
+        "id": "0671a012feceb538",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Set giá trị ngưỡng gửi mail mặc định",
         "func": "let threshold = flow.get(\"mailThreshold\");\n\n// Chỉ đặt mặc định nếu chưa có ngưỡng được lưu\nif (threshold === undefined || threshold === null) {\n    threshold = 30;\n    flow.set(\"mailThreshold\", threshold);\n}\n\nflow.set(\"mailThresholdDraft\", threshold);\n\n// Gửi ngưỡng hiện tại tới ô nhập để hiển thị trên Dashboard\nmsg.payload = threshold;\nreturn msg;",
         "outputs": 1,
@@ -1531,15 +1582,15 @@
         "y": 1280,
         "wires": [
             [
-                "1c737296c8cf7326"
+                "043a695890de060e"
             ]
         ]
     },
     {
-        "id": "1b792726de0b1059",
+        "id": "d8da66a3d6911c68",
         "type": "ui-gauge",
-        "z": "059426315f218c0e",
-        "name": "Đồng hộ hiện thị nhiệt độ",
+        "z": "20ccdc5fe617c907",
+        "name": "Đồng hồ hiển thị nhiệt độ",
         "group": "637376de6773f49c",
         "order": 1,
         "value": "payload",
@@ -1548,10 +1599,10 @@
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
-        "title": "gauge",
+        "title": "Nhiệt độ hiện tại",
         "alwaysShowTitle": false,
         "floatingTitlePosition": "top-left",
-        "units": "units",
+        "units": "°C",
         "icon": "",
         "prefix": "",
         "suffix": "",
@@ -1563,20 +1614,20 @@
                 "textType": "label"
             },
             {
-                "from": "4",
+                "from": "30",
                 "color": "#ffc800",
                 "text": "",
                 "textType": "label"
             },
             {
-                "from": "7",
+                "from": "40",
                 "color": "#ea5353",
                 "text": "",
                 "textType": "label"
             }
         ],
         "min": 0,
-        "max": 10,
+        "max": "80",
         "sizeThickness": 16,
         "sizeGap": 4,
         "sizeKeyThickness": 8,
@@ -1590,9 +1641,9 @@
         ]
     },
     {
-        "id": "18a3e1ad773a6ade",
+        "id": "f013001542c6666a",
         "type": "mqtt in",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/temperature",
         "qos": "2",
@@ -1602,20 +1653,21 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2380,
+        "x": 2360,
         "y": 1420,
         "wires": [
             [
-                "1b792726de0b1059",
-                "c31fb0f9dce9b6df",
-                "20d1d24ad7d374e7"
+                "d8da66a3d6911c68",
+                "069ab2410f73af14",
+                "c3324e3da637a139",
+                "7de363f8b1a61427"
             ]
         ]
     },
     {
-        "id": "c31fb0f9dce9b6df",
+        "id": "069ab2410f73af14",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Kiểm tra ngưỡng",
         "func": "const temperature = Number(msg.payload);\nconst threshold = Number(flow.get(\"mailThreshold\"));\n\nif (temperature < threshold) {\n    return null; // Chưa vượt ngưỡng thì không gửi\n}\n\nconst now = Date.now();\nconst lastMailAt = flow.get(\"lastMailAt\") || 0;\nconst waitTime = 3 * 60 * 1000; // 10 phút\n\nif (now - lastMailAt < waitTime) {\n    return null; // Chưa đủ 10 phút thì bỏ qua\n}\n\nflow.set(\"lastMailAt\", now); // Ghi nhớ thời điểm gửi\n\nmsg.topic = \"Cảnh báo nhiệt độ Smart Rack\";\nmsg.payload = `Nhiệt độ ${temperature}°C đã vượt ngưỡng ${threshold}°C.`;\n\nreturn msg; // Gửi email",
         "outputs": 1,
@@ -1628,14 +1680,14 @@
         "y": 1360,
         "wires": [
             [
-                "fadca91503bfe776"
+                "04c49c3811194c35"
             ]
         ]
     },
     {
-        "id": "fadca91503bfe776",
+        "id": "04c49c3811194c35",
         "type": "e-mail",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "server": "smtp.gmail.com",
         "port": "465",
         "authtype": "BASIC",
@@ -1650,9 +1702,9 @@
         "wires": []
     },
     {
-        "id": "7ddec9727fb58814",
+        "id": "b96611d8bd85a0e8",
         "type": "ui-control",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "ui": "ee12acec70bfb2ac",
         "events": "connect",
@@ -1663,14 +1715,14 @@
         "y": 2400,
         "wires": [
             [
-                "2fd323971c399c0b"
+                "563cf90d9d9e28f3"
             ]
         ]
     },
     {
-        "id": "207c4551d99308db",
+        "id": "816c1bc634cc9bfe",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "function 3",
         "func": "if (msg.payload === \"option_0\") {\n    // Sự kiện nhiệt độ/quạt\n    msg.payload = {\n        widgets: {\n            show: [\"Bảng sự kiện quạt\"],\n            hide: [\"Bảng sự kiện RFID\"]\n        }\n    };\n    return msg;\n}\n\nif (msg.payload === \"option_1\") {\n    // Lượt quét RFID\n    msg.payload = {\n        widgets: {\n            show: [\"Bảng sự kiện RFID\"],\n            hide: [\"Bảng sự kiện quạt\"]\n        }\n    };\n    return msg;\n}\n\nreturn null;",
         "outputs": 1,
@@ -1683,14 +1735,14 @@
         "y": 2400,
         "wires": [
             [
-                "7ddec9727fb58814"
+                "b96611d8bd85a0e8"
             ]
         ]
     },
     {
-        "id": "2fd323971c399c0b",
+        "id": "563cf90d9d9e28f3",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Set giá trị chế độ hiện thị log mặc định",
         "func": "// Chỉ chạy khi Dashboard vừa mở\nif (msg.payload !== \"connect\") {\n    return null;\n}\n\nreturn [\n    // Cổng 1: chọn mục \"Sự kiện nhiệt độ / sự kiện\"\n    { payload: \"option_0\" },\n\n    // Cổng 2: hiện bảng sự kiện, ẩn bảng RFID\n    {\n        payload: {\n            widgets: {\n                show: [\"Bảng sự kiện quạt\"],\n                hide: [\"Bảng lượt quét RFID\"]\n            }\n        }\n    }\n];",
         "outputs": 1,
@@ -1703,14 +1755,14 @@
         "y": 2400,
         "wires": [
             [
-                "762058e7f095bcbd"
+                "31748229c4802d13"
             ]
         ]
     },
     {
-        "id": "14394a2052c9eebe",
+        "id": "5c48569a33de9db6",
         "type": "mqtt in",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "smart-rack/status",
         "topic": "smart-rack/status",
         "qos": "2",
@@ -1724,14 +1776,14 @@
         "y": 980,
         "wires": [
             [
-                "a154ccf8e39c04ef"
+                "50e8ed3b0a793e3d"
             ]
         ]
     },
     {
-        "id": "a154ccf8e39c04ef",
+        "id": "50e8ed3b0a793e3d",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Set giá trị status theo mqtt",
         "func": "const status = String(msg.payload).trim();\n\nif (status === \"online\") {\n    msg.payload = \"Đã kết nối\";\n} else if (status === \"offline\") {\n    msg.payload = \"Mất kết nối\";\n} else {\n    msg.payload = \"Chưa xác định\";\n}\n\nreturn msg;",
         "outputs": 1,
@@ -1744,14 +1796,14 @@
         "y": 980,
         "wires": [
             [
-                "84a9f4e6f53338ce"
+                "4ac32d90abc1dd2d"
             ]
         ]
     },
     {
-        "id": "2c6c96c9d513f720",
+        "id": "2e1eb8caefc2f81c",
         "type": "http in",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "url": "/firebase-config",
         "method": "get",
@@ -1762,14 +1814,14 @@
         "y": 2780,
         "wires": [
             [
-                "975b7efd5222685e"
+                "b2f3fbae2ebe5049"
             ]
         ]
     },
     {
-        "id": "d9361eb5319c944e",
+        "id": "b135dc8ea991ac4a",
         "type": "http response",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "statusCode": "200",
         "headers": {},
@@ -1778,9 +1830,9 @@
         "wires": []
     },
     {
-        "id": "975b7efd5222685e",
+        "id": "b2f3fbae2ebe5049",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "function 3",
         "func": "msg.payload = {\n    apiKey: env.get(\"API_KEY\"),\n    authDomain: env.get(\"AUTH_DOMAIN\"),\n    projectId: env.get(\"PROJECT_ID\"),\n    appId: env.get(\"APP_ID\")\n}\nreturn msg;",
         "outputs": 1,
@@ -1793,15 +1845,15 @@
         "y": 2780,
         "wires": [
             [
-                "d9361eb5319c944e",
-                "7d5d61d0f680d42a"
+                "b135dc8ea991ac4a",
+                "8346ab7bc2a5e4ee"
             ]
         ]
     },
     {
-        "id": "7d5d61d0f680d42a",
+        "id": "8346ab7bc2a5e4ee",
         "type": "debug",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "debug 2",
         "active": true,
         "tosidebar": true,
@@ -1816,9 +1868,9 @@
         "wires": []
     },
     {
-        "id": "070fa7931c8f0fde",
+        "id": "61feda4b01a1196a",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "function 4",
         "func": "let data = msg.payload[0];\nlet message = \"\"\nif (!data) message = \"Thẻ không xác định đang truy cập (uid:\" + flow.get(\"uid\") + \")\"\nelse message = \"Nhân viên \" + data.userName \n            + \" (uid: \" + data.uid + \") đang truy cập tủ \"\n            + \"[Trạng thái: \" + data.permission +\"]\"\n\nlet new_msg = {\n    payload: {\n        chat_id: 9057158973,\n        text: message\n    }\n}\nreturn new_msg;",
         "outputs": 1,
@@ -1831,14 +1883,14 @@
         "y": 720,
         "wires": [
             [
-                "be32bf1ca0e55909"
+                "6e9e5ceecbbb5bbb"
             ]
         ]
     },
     {
-        "id": "be32bf1ca0e55909",
+        "id": "6e9e5ceecbbb5bbb",
         "type": "http request",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "method": "POST",
         "ret": "obj",
@@ -1855,14 +1907,14 @@
         "y": 720,
         "wires": [
             [
-                "fb3b600b38bf4513"
+                "d35132d743080e7f"
             ]
         ]
     },
     {
-        "id": "35dfd3224cf9e8b0",
+        "id": "2ea48df417872af1",
         "type": "ui-table",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "fb1b0d854eb6fd43",
         "name": "",
         "label": "",
@@ -1909,14 +1961,14 @@
         "y": 180,
         "wires": [
             [
-                "d8bfa2e7df103980"
+                "5bdc58bcc8836330"
             ]
         ]
     },
     {
-        "id": "d8bfa2e7df103980",
+        "id": "5bdc58bcc8836330",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "send card info and show 'edit card' dialog",
         "func": "let card_info = {\n    payload: {\n        uid: msg.payload.uid,\n        userName: msg.payload.userName,\n        permission: msg.payload.permission\n    }\n}\n\nlet dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn [card_info, dialog_control]",
         "outputs": 2,
@@ -1929,18 +1981,18 @@
         "y": 180,
         "wires": [
             [
-                "890e9d8ba4d6b096",
-                "3cd638101314151f"
+                "9d84bcc8a3ae1061",
+                "505be57af97b12c4"
             ],
             [
-                "43b8448756efa212"
+                "6aa90527fa1a4dd7"
             ]
         ]
     },
     {
-        "id": "43b8448756efa212",
+        "id": "6aa90527fa1a4dd7",
         "type": "ui-control",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "ui": "ee12acec70bfb2ac",
         "events": "none",
@@ -1952,9 +2004,9 @@
         "wires": []
     },
     {
-        "id": "890e9d8ba4d6b096",
+        "id": "9d84bcc8a3ae1061",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "extract uid and add uid to flow",
         "func": "let new_msg = {\n    payload: msg.payload.uid\n}\nflow.set(\"uid\", msg.payload.uid);\nreturn new_msg;",
         "outputs": 1,
@@ -1967,14 +2019,14 @@
         "y": 100,
         "wires": [
             [
-                "3375c5121593bce8"
+                "a246afa3a059e19e"
             ]
         ]
     },
     {
-        "id": "3cd638101314151f",
+        "id": "505be57af97b12c4",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "extract name and permission",
         "func": "let new_msg = {\n    payload: {\n        userName: msg.payload.userName,\n        permission: msg.payload.permission\n    }\n}\nreturn new_msg;",
         "outputs": 1,
@@ -1987,15 +2039,15 @@
         "y": 140,
         "wires": [
             [
-                "f8f4f9048f90728d",
-                "d27f216ae492e955"
+                "77bd42cf3e391552",
+                "815f490dea0b6934"
             ]
         ]
     },
     {
-        "id": "3375c5121593bce8",
+        "id": "a246afa3a059e19e",
         "type": "ui-text",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "9f02bd76a4e7e87c",
         "order": 1,
         "width": 0,
@@ -2017,9 +2069,9 @@
         "wires": []
     },
     {
-        "id": "f8f4f9048f90728d",
+        "id": "77bd42cf3e391552",
         "type": "ui-form",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "edit card form",
         "group": "9f02bd76a4e7e87c",
         "label": "",
@@ -2060,15 +2112,15 @@
         "y": 140,
         "wires": [
             [
-                "135eac025fc3ac08",
-                "ed783c06086f8d15"
+                "613101e4a7a532ec",
+                "170c9d132c94a31e"
             ]
         ]
     },
     {
-        "id": "135eac025fc3ac08",
+        "id": "613101e4a7a532ec",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "hide 'edit card' dialog",
         "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            hide: [\"Chỉnh sửa thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
         "outputs": 1,
@@ -2081,14 +2133,14 @@
         "y": 200,
         "wires": [
             [
-                "1d7230e83c5e6276"
+                "3033c729541cee0e"
             ]
         ]
     },
     {
-        "id": "1d7230e83c5e6276",
+        "id": "3033c729541cee0e",
         "type": "ui-control",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "ui": "ee12acec70bfb2ac",
         "events": "none",
@@ -2100,9 +2152,9 @@
         "wires": []
     },
     {
-        "id": "ed783c06086f8d15",
+        "id": "170c9d132c94a31e",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "func": "let new_msg = {\n    payload: [\n        {uid: flow.get(\"uid\")},\n        {$set: {\n            userName: msg.payload.userName,\n            permission: msg.payload.permission\n        }}\n    ]\n}\n\nreturn new_msg;",
         "outputs": 1,
@@ -2115,14 +2167,14 @@
         "y": 100,
         "wires": [
             [
-                "00f62e4d522cbb6e"
+                "6babc2d8169b70ed"
             ]
         ]
     },
     {
-        "id": "f2bb13547435a568",
+        "id": "b06ec5f24729e4a9",
         "type": "ui-button",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "fb1b0d854eb6fd43",
         "name": "Thêm thẻ",
         "label": "+ Thêm thẻ",
@@ -2154,14 +2206,14 @@
         "y": 320,
         "wires": [
             [
-                "b6df05988ba3fc40"
+                "1f1603a2b2ba69af"
             ]
         ]
     },
     {
-        "id": "b6df05988ba3fc40",
+        "id": "1f1603a2b2ba69af",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "show 'add card' dialog",
         "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            show: [\"Thêm thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
         "outputs": 1,
@@ -2174,14 +2226,14 @@
         "y": 320,
         "wires": [
             [
-                "b1f8269d877add47"
+                "0fb328d78b90c9e8"
             ]
         ]
     },
     {
-        "id": "b1f8269d877add47",
+        "id": "0fb328d78b90c9e8",
         "type": "ui-control",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "ui": "ee12acec70bfb2ac",
         "events": "none",
@@ -2193,9 +2245,9 @@
         "wires": []
     },
     {
-        "id": "0b082422c55b7c57",
+        "id": "846a7f92ac063ac0",
         "type": "ui-form",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "add card form",
         "group": "aa336f50f5d13414",
         "label": "",
@@ -2244,15 +2296,15 @@
         "y": 400,
         "wires": [
             [
-                "498dd75d39b0ebdc",
-                "34e72a94fe1e64dd"
+                "f7506a2c9386d1a8",
+                "8a3cd990731dc7bb"
             ]
         ]
     },
     {
-        "id": "498dd75d39b0ebdc",
+        "id": "f7506a2c9386d1a8",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "hide 'add card' dialog",
         "func": "let dialog_control = {\n    payload: {\n        \"groups\": {\n            hide: [\"Thêm thẻ\"]\n        }\n    }\n}\nreturn dialog_control",
         "outputs": 1,
@@ -2265,14 +2317,14 @@
         "y": 400,
         "wires": [
             [
-                "12751c61fb09e427"
+                "ca302eb5bf51e76b"
             ]
         ]
     },
     {
-        "id": "12751c61fb09e427",
+        "id": "ca302eb5bf51e76b",
         "type": "ui-control",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "ui": "ee12acec70bfb2ac",
         "events": "none",
@@ -2284,9 +2336,9 @@
         "wires": []
     },
     {
-        "id": "56c0b09fd9f462ae",
+        "id": "1302fc12418c0150",
         "type": "ui-button",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "9f02bd76a4e7e87c",
         "name": "'delete card' button",
         "label": "Xóa thẻ",
@@ -2318,15 +2370,15 @@
         "y": 280,
         "wires": [
             [
-                "8b10f2ce49051500",
-                "135eac025fc3ac08"
+                "b7c1f7ac96347ddc",
+                "613101e4a7a532ec"
             ]
         ]
     },
     {
-        "id": "8b10f2ce49051500",
+        "id": "b7c1f7ac96347ddc",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "func": "let new_msg = {\n    payload: [\n        {uid: flow.get(\"uid\")}\n    ]\n}\n\nreturn new_msg;",
         "outputs": 1,
@@ -2339,14 +2391,14 @@
         "y": 340,
         "wires": [
             [
-                "743ba8d47df799a7"
+                "329307ed0b0bfc33"
             ]
         ]
     },
     {
-        "id": "e6cd1fd56cf6bf79",
+        "id": "9a735f5820ec7c53",
         "type": "http in",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "url": "/logout",
         "method": "post",
@@ -2357,15 +2409,15 @@
         "y": 3140,
         "wires": [
             [
-                "3cdb0f0eb5853825",
-                "f9fa94f248f88f98"
+                "c6fd375c3bccc4cf",
+                "cd9189c8dddd79cd"
             ]
         ]
     },
     {
-        "id": "3cdb0f0eb5853825",
+        "id": "c6fd375c3bccc4cf",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "function 5",
         "func": "msg.statusCode = 200;\n\nmsg.headers = {\n    \"Set-Cookie\": \"firebase_id_token=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0\"\n};\n\nmsg.payload = {\n    success: true,\n    message: \"Logout successful\"\n};\n\nreturn msg;",
         "outputs": 1,
@@ -2378,14 +2430,14 @@
         "y": 3140,
         "wires": [
             [
-                "f3a3d41f728a2151"
+                "2c29fa958b1ca588"
             ]
         ]
     },
     {
-        "id": "f3a3d41f728a2151",
+        "id": "2c29fa958b1ca588",
         "type": "http response",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "statusCode": "200",
         "headers": {},
@@ -2394,9 +2446,9 @@
         "wires": []
     },
     {
-        "id": "f9fa94f248f88f98",
+        "id": "cd9189c8dddd79cd",
         "type": "debug",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "debug 6",
         "active": true,
         "tosidebar": true,
@@ -2411,9 +2463,9 @@
         "wires": []
     },
     {
-        "id": "09c2d57f4972fafe",
+        "id": "91e5f33aed03f3db",
         "type": "ui-template",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "group": "8546b59182fb44c4",
         "page": "",
         "ui": "",
@@ -2436,9 +2488,9 @@
         ]
     },
     {
-        "id": "ce13faa690db8c4f",
+        "id": "35b97afdd3fb5b75",
         "type": "inject",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "props": [
             {
@@ -2460,14 +2512,14 @@
         "y": 180,
         "wires": [
             [
-                "e8db101137bdc559"
+                "26119a6fbd65a293"
             ]
         ]
     },
     {
-        "id": "d27f216ae492e955",
+        "id": "815f490dea0b6934",
         "type": "debug",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "debug 4",
         "active": true,
         "tosidebar": true,
@@ -2482,22 +2534,22 @@
         "wires": []
     },
     {
-        "id": "78e5fb91d842bd8e",
+        "id": "d3afb3ea12597be1",
         "type": "link out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "link out 1",
         "mode": "link",
         "links": [
-            "25728821c35bf45d"
+            "46c4c98c6d4b1749"
         ],
         "x": 4835,
         "y": 340,
         "wires": []
     },
     {
-        "id": "34e72a94fe1e64dd",
+        "id": "8a3cd990731dc7bb",
         "type": "mongodb4",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "clientNode": "caf7992ea654b028",
         "mode": "collection",
         "collection": "rfid-card",
@@ -2510,14 +2562,14 @@
         "y": 460,
         "wires": [
             [
-                "597c0cf43af36df0"
+                "0c5e92848fb77975"
             ]
         ]
     },
     {
-        "id": "e8db101137bdc559",
+        "id": "26119a6fbd65a293",
         "type": "mongodb4",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "clientNode": "caf7992ea654b028",
         "mode": "collection",
         "collection": "rfid-card",
@@ -2530,14 +2582,14 @@
         "y": 180,
         "wires": [
             [
-                "35dfd3224cf9e8b0"
+                "2ea48df417872af1"
             ]
         ]
     },
     {
-        "id": "00f62e4d522cbb6e",
+        "id": "6babc2d8169b70ed",
         "type": "mongodb4",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "clientNode": "caf7992ea654b028",
         "mode": "collection",
         "collection": "rfid-card",
@@ -2550,14 +2602,14 @@
         "y": 100,
         "wires": [
             [
-                "e776cb046dc8a74a"
+                "40edcc7bd96df446"
             ]
         ]
     },
     {
-        "id": "743ba8d47df799a7",
+        "id": "329307ed0b0bfc33",
         "type": "mongodb4",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "clientNode": "caf7992ea654b028",
         "mode": "collection",
         "collection": "rfid-card",
@@ -2570,45 +2622,45 @@
         "y": 340,
         "wires": [
             [
-                "78e5fb91d842bd8e"
+                "d3afb3ea12597be1"
             ]
         ]
     },
     {
-        "id": "597c0cf43af36df0",
+        "id": "0c5e92848fb77975",
         "type": "link out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "link out 2",
         "mode": "link",
         "links": [
-            "25728821c35bf45d"
+            "46c4c98c6d4b1749"
         ],
         "x": 3795,
         "y": 460,
         "wires": []
     },
     {
-        "id": "25728821c35bf45d",
+        "id": "46c4c98c6d4b1749",
         "type": "link in",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "link in 1",
         "links": [
-            "597c0cf43af36df0",
-            "78e5fb91d842bd8e",
-            "e776cb046dc8a74a"
+            "0c5e92848fb77975",
+            "d3afb3ea12597be1",
+            "40edcc7bd96df446"
         ],
         "x": 2995,
         "y": 240,
         "wires": [
             [
-                "e56bd770b7ac0b73"
+                "2a889d1ea7ed7c7b"
             ]
         ]
     },
     {
-        "id": "e56bd770b7ac0b73",
+        "id": "2a889d1ea7ed7c7b",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "inject [{}]",
         "func": "return {\n    payload: [{}]\n};",
         "outputs": 1,
@@ -2621,27 +2673,27 @@
         "y": 240,
         "wires": [
             [
-                "e8db101137bdc559"
+                "26119a6fbd65a293"
             ]
         ]
     },
     {
-        "id": "e776cb046dc8a74a",
+        "id": "40edcc7bd96df446",
         "type": "link out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "link out 3",
         "mode": "link",
         "links": [
-            "25728821c35bf45d"
+            "46c4c98c6d4b1749"
         ],
         "x": 4835,
         "y": 100,
         "wires": []
     },
     {
-        "id": "759c6343a8035b34",
+        "id": "63c38efc6f967101",
         "type": "mqtt in",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/rfid",
         "qos": "2",
@@ -2655,14 +2707,14 @@
         "y": 460,
         "wires": [
             [
-                "c83f840c62e8e473"
+                "5a3d7e0ca0a58278"
             ]
         ]
     },
     {
-        "id": "999bfa30f4f17a62",
+        "id": "02924589042dd2d3",
         "type": "mongodb4",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "clientNode": "caf7992ea654b028",
         "mode": "collection",
         "collection": "rfid-card",
@@ -2675,16 +2727,16 @@
         "y": 460,
         "wires": [
             [
-                "1d3f403d0765bea3",
-                "070fa7931c8f0fde",
-                "bcb5d2e406a9703a"
+                "50f64e9bfb8405d0",
+                "61feda4b01a1196a",
+                "1f36974c949b8c30"
             ]
         ]
     },
     {
-        "id": "c83f840c62e8e473",
+        "id": "5a3d7e0ca0a58278",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "func": "flow.set(\"uid\", msg.payload)\nreturn {\n    payload: [{uid: msg.payload}]\n};",
         "outputs": 1,
@@ -2697,14 +2749,14 @@
         "y": 460,
         "wires": [
             [
-                "999bfa30f4f17a62"
+                "02924589042dd2d3"
             ]
         ]
     },
     {
-        "id": "558ea8e766282cb7",
+        "id": "bc50d96e7d45f41f",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Tạo lệnh quạt Manual",
         "func": "// Chỉ cho phép điều khiển thủ công khi đang ở Manual.\nif (flow.get(\"fanMode\") !== \"manual\") {\n    return null;\n}\n\nconst action = msg.payload;\n\nif (action !== \"on\" && action !== \"off\") {\n    return null;\n}\n\nflow.set(\"fanLastCommand\", {\n    state: action,\n    mode: \"manual\"\n});\n\n// Topic mà ESP32 sẽ đăng ký nhận.\nmsg.topic = \"smart-rack/fan/set\";\n\n// Nội dung lệnh gửi đến ESP32.\nmsg.payload = JSON.stringify({\n    state: action,\n    mode: \"manual\"\n});\n\nreturn msg;",
         "outputs": 1,
@@ -2717,15 +2769,15 @@
         "y": 1660,
         "wires": [
             [
-                "467a88d7f0e40fdc",
-                "cbcc6559634313f5"
+                "226e81355bfb5519",
+                "e11a344ff937b0f2"
             ]
         ]
     },
     {
-        "id": "44f7bdf2f4401121",
+        "id": "df5af30ad32b406e",
         "type": "inject",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Khởi tạo điều khiển quạt",
         "props": [
             {
@@ -2747,14 +2799,14 @@
         "y": 2160,
         "wires": [
             [
-                "232a67273d7bd9d5"
+                "da32288d47c159a3"
             ]
         ]
     },
     {
-        "id": "232a67273d7bd9d5",
+        "id": "da32288d47c159a3",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Khởi tạo giá trị quạt",
         "func": "// Đọc ngưỡng đã lưu trong bộ nhớ flow.\nlet onThreshold = flow.get(\"fanOnThreshold\");\nlet offThreshold = flow.get(\"fanOffThreshold\");\n\n// Chỉ đặt mặc định nếu chưa có giá trị.\nif (onThreshold === undefined) {\n    onThreshold = 30;\n}\n\nif (offThreshold === undefined) {\n    offThreshold = 28;\n}\n\n// Lưu ngưỡng đang áp dụng.\nflow.set(\"fanOnThreshold\", onThreshold);\nflow.set(\"fanOffThreshold\", offThreshold);\n\n// Chuẩn bị giá trị nháp cho hai ô nhập.\nflow.set(\"fanOnDraft\", onThreshold);\nflow.set(\"fanOffDraft\", offThreshold);\n\n// Đặt chế độ mặc định nếu chưa có.\nlet mode = flow.get(\"fanMode\");\n\nif (mode === undefined) {\n    mode = \"auto\";\n    flow.set(\"fanMode\", mode);\n}\n\n// Gửi dữ liệu ra ba cổng.\nreturn [\n    { payload: mode === \"auto\" ? \"option_0\" : \"option_1\" },\n    { payload: offThreshold },\n    { payload: onThreshold },\n];",
         "outputs": 3,
@@ -2767,20 +2819,20 @@
         "y": 2160,
         "wires": [
             [
-                "34b17d099e7790d1"
+                "1eac80c3e96a5a63"
             ],
             [
-                "2b824e5aa7ba9e05"
+                "3b03bd39dd00a2ec"
             ],
             [
-                "ac7d36c6de1bf20a"
+                "2f73d8ead5611cdb"
             ]
         ]
     },
     {
-        "id": "fada11622b687886",
+        "id": "723f0cce5c2fbe43",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Nhận ngưỡng quạt đang nhập",
         "func": "// Xác định ô nào vừa gửi dữ liệu.\nlet key;\n\nif (msg.topic === \"fan.onDraft\") {\n    key = \"fanOnDraft\";\n} else if (msg.topic === \"fan.offDraft\") {\n    key = \"fanOffDraft\";\n} else {\n    return null;\n}\n\n// Giữ nguyên dữ liệu nhập để nút Lưu kiểm tra.\n// Ví dụ ô trống phải được nhận diện là trống,\n// không tự chuyển thành số 0.\nflow.set(key, msg.payload);\n\nreturn null;",
         "outputs": 1,
@@ -2796,9 +2848,9 @@
         ]
     },
     {
-        "id": "18d66106caf9a1ac",
+        "id": "e8252fe5a9b76f37",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Lưu ngưỡng điều khiển quạt",
         "func": "const onDraft = flow.get(\"fanOnDraft\");\nconst offDraft = flow.get(\"fanOffDraft\");\n\n// Kiểm tra ô chưa nhập hoặc đã bị xóa trống.\nfunction isEmpty(value) {\n    return value === undefined ||\n           value === null ||\n           String(value).trim() === \"\";\n}\n\nif (isEmpty(onDraft) || isEmpty(offDraft)) {\n    return [\n        null,\n        null,\n        { payload: \"Hãy nhập đủ ngưỡng bật và ngưỡng tắt.\" }\n    ];\n}\n\nconst onThreshold = Number(onDraft);\nconst offThreshold = Number(offDraft);\n\n// Kiểm tra dữ liệu có phải số hợp lệ.\nif (!Number.isFinite(onThreshold) ||\n    !Number.isFinite(offThreshold)) {\n    return [\n        null,\n        null,\n        { payload: \"Ngưỡng bật và ngưỡng tắt phải là số.\" }\n    ];\n}\n\n// Giới hạn hợp lệ của cảm biến DHT22.\nif (onThreshold < -40 || onThreshold > 80 ||\n    offThreshold < -40 || offThreshold > 80) {\n    return [\n        null,\n        null,\n        { payload: \"Ngưỡng phải nằm trong khoảng -40 đến 80 °C.\" }\n    ];\n}\n\n// Hai ngưỡng phải tạo được khoảng giữ trạng thái.\nif (offThreshold >= onThreshold) {\n    return [\n        null,\n        null,\n        { payload: \"Ngưỡng tắt phải nhỏ hơn ngưỡng bật.\" }\n    ];\n}\n\n// Chỉ cập nhật ngưỡng áp dụng sau khi kiểm tra thành công.\nflow.set(\"fanOnThreshold\", onThreshold);\nflow.set(\"fanOffThreshold\", offThreshold);\n\nreturn [\n    { payload: onThreshold },\n    { payload: offThreshold },\n    {\n        payload:\n            `Đã lưu: bật khi nhiệt độ ≥ ${onThreshold} °C; ` +\n            `tắt khi nhiệt độ ≤ ${offThreshold} °C.`\n    }\n];",
         "outputs": 3,
@@ -2811,20 +2863,20 @@
         "y": 2000,
         "wires": [
             [
-                "ac7d36c6de1bf20a"
+                "2f73d8ead5611cdb"
             ],
             [
-                "2b824e5aa7ba9e05"
+                "3b03bd39dd00a2ec"
             ],
             [
-                "7fef83b8f59a1ee5"
+                "74d98f03804ec2e0"
             ]
         ]
     },
     {
-        "id": "7fef83b8f59a1ee5",
+        "id": "74d98f03804ec2e0",
         "type": "ui-notification",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "ui": "ee12acec70bfb2ac",
         "position": "top right",
         "colorDefault": true,
@@ -2849,9 +2901,9 @@
         ]
     },
     {
-        "id": "467a88d7f0e40fdc",
+        "id": "226e81355bfb5519",
         "type": "mqtt out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/fan/set",
         "qos": "1",
@@ -2863,15 +2915,15 @@
         "expiry": "",
         "broker": "cc2e6a8e86f3633d",
         "x": 3570,
-        "y": 1600,
+        "y": 1480,
         "wires": []
     },
     {
-        "id": "20d1d24ad7d374e7",
+        "id": "c3324e3da637a139",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Điều khiển quạt auto",
-        "func": "// Đọc nhiệt độ từ MQTT.\n// Chấp nhận số hoặc chuỗi số, ví dụ 29.5 hoặc \"29.5\".\nif (\n    msg.payload === null ||\n    msg.payload === undefined ||\n    String(msg.payload).trim() === \"\"\n) {\n    return null;\n}\n\nconst temperature = Number(msg.payload);\n\nif (!Number.isFinite(temperature)) {\n    return null;\n}\n\n// Ghi nhớ số đo gần nhất.\nflow.set(\"fanTemperature\", temperature);\n\n// Manual thì không tự điều khiển quạt.\nif (flow.get(\"fanMode\") !== \"auto\") {\n    return null;\n}\n\n// Đọc hai ngưỡng đã bấm Lưu.\nconst onThreshold = flow.get(\"fanOnThreshold\");\nconst offThreshold = flow.get(\"fanOffThreshold\");\n\nif (\n    !Number.isFinite(onThreshold) ||\n    !Number.isFinite(offThreshold) ||\n    offThreshold >= onThreshold\n) {\n    return null;\n}\n\n// Xác định lệnh cần gửi.\nlet action;\n\nif (temperature >= onThreshold) {\n    action = \"on\";\n} else if (temperature <= offThreshold) {\n    action = \"off\";\n} else {\n    // Trong khoảng giữa hai ngưỡng: không gửi lệnh mới.\n    return null;\n}\n\n// Tránh gửi lặp cùng một lệnh ở mọi số đo.\nconst lastCommand = flow.get(\"fanLastCommand\");\n\nif (\n    lastCommand &&\n    lastCommand.state === action &&\n    lastCommand.mode === \"auto\"\n) {\n    return null;\n}\n\nflow.set(\"fanLastCommand\", {\n    state: action,\n    mode: \"auto\"\n});\n\nmsg.topic = \"smart-rack/fan/set\";\n\nmsg.payload = JSON.stringify({\n    state: action,\n    mode: \"auto\"\n});\n\nreturn msg;",
+        "func": "// Đọc nhiệt độ từ MQTT.\n// Chấp nhận số hoặc chuỗi số, ví dụ 29.5 hoặc \"29.5\".\nif (\n    msg.payload === null ||\n    msg.payload === undefined ||\n    String(msg.payload).trim() === \"\"\n) {\n    return null;\n}\n\nconst temperature = Number(msg.payload);\n\nif (!Number.isFinite(temperature)) {\n    return null;\n}\n\n// Ghi nhớ số đo gần nhất.\nflow.set(\"fanTemperature\", temperature);\n\n// Manual thì không tự điều khiển quạt.\nif (flow.get(\"fanMode\") !== \"auto\") {\n    return null;\n}\n\n// Đọc hai ngưỡng đã bấm Lưu.\nconst onThreshold = flow.get(\"fanOnThreshold\");\nconst offThreshold = flow.get(\"fanOffThreshold\");\n\nif (\n    !Number.isFinite(onThreshold) ||\n    !Number.isFinite(offThreshold) ||\n    offThreshold >= onThreshold\n) {\n    return null;\n}\n\n// Xác định lệnh cần gửi.\nlet action;\n\nif (temperature >= onThreshold) {\n    action = \"on\";\n} else if (temperature <= offThreshold) {\n    action = \"off\";\n} else {\n    // Trong khoảng giữa hai ngưỡng: không gửi lệnh mới.\n    return null;\n}\n\n// Tránh gửi lặp cùng một lệnh ở mọi số đo.\nconst lastCommand = flow.get(\"fanLastCommand\");\n\n// Chỉ bỏ qua lệnh trùng khi ESP32 cũng báo\n// đang đúng trạng thái và chế độ cần thiết.\nif (\n    lastCommand &&\n    lastCommand.state === action &&\n    lastCommand.mode === \"auto\" &&\n    flow.get(\"fanActualState\") === action &&\n    flow.get(\"fanActualMode\") === \"auto\"\n) {\n    return null;\n}\n\nflow.set(\"fanLastCommand\", {\n    state: action,\n    mode: \"auto\"\n});\n\nmsg.topic = \"smart-rack/fan/set\";\n\nmsg.payload = JSON.stringify({\n    state: action,\n    mode: \"auto\"\n});\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2882,14 +2934,14 @@
         "y": 1480,
         "wires": [
             [
-                "467a88d7f0e40fdc"
+                "226e81355bfb5519"
             ]
         ]
     },
     {
-        "id": "dfead55dfb5b269c",
+        "id": "cd936053b64e298f",
         "type": "mqtt in",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/fan/status",
         "qos": "2",
@@ -2899,18 +2951,18 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2380,
+        "x": 2360,
         "y": 1760,
         "wires": [
             [
-                "092064a23956185d"
+                "df1d107b4c70b8dd"
             ]
         ]
     },
     {
-        "id": "092064a23956185d",
+        "id": "df1d107b4c70b8dd",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Cập nhật trạng thái và sự kiện quạt",
         "func": "// 1. Đọc phản hồi JSON từ ESP32.\nlet data;\n\ntry {\n    let payload = msg.payload;\n\n    if (Buffer.isBuffer(payload)) {\n        payload = payload.toString();\n    }\n\n    data = typeof payload === \"string\"\n        ? JSON.parse(payload)\n        : payload;\n} catch {\n    node.warn(\"Phản hồi quạt không phải JSON hợp lệ.\");\n    return null;\n}\n\nif (!data || typeof data !== \"object\") {\n    return null;\n}\n\nconst state = data.state;\nconst mode = data.mode;\n\n// 2. Kiểm tra nội dung phản hồi.\nif (state !== \"on\" && state !== \"off\") {\n    node.warn(\"Trạng thái quạt phải là on hoặc off.\");\n    return null;\n}\n\nif (mode !== \"auto\" && mode !== \"manual\") {\n    node.warn(\"Chế độ quạt phải là auto hoặc manual.\");\n    return null;\n}\n\n// 3. Đọc phản hồi trước đó để kiểm tra trùng.\nconst previous = flow.get(\"fanLastFeedback\");\n\n// Lưu trạng thái ESP32 đã báo về.\n// Không thay đổi fanMode: đó là chế độ người dùng đang chọn.\nflow.set(\"fanActualState\", state);\nflow.set(\"fanActualMode\", mode);\n\nflow.set(\"fanLastFeedback\", {\n    state: state,\n    mode: mode\n});\n\n// 4. Chuẩn bị dữ liệu cho ô trạng thái.\nconst statusMessage = {\n    payload:\n        (state === \"on\" ? \"Đang bật\" : \"Đang tắt\") +\n        (mode === \"auto\" ? \" — Auto\" : \" — Manual\")\n};\n\n// Chuẩn bị dữ liệu đồng bộ nút On/Off.\nconst manualMessage = {\n    payload: state\n};\n\n// 5. Tin retained chỉ cập nhật giao diện,\n// không ghi thành một sự kiện mới.\nif (msg.retain) {\n    return [\n        statusMessage,\n        null,\n        manualMessage\n    ];\n}\n\n// Phản hồi giống lần trước:\n// vẫn đồng bộ giao diện nhưng không thêm log trùng.\nif (\n    previous &&\n    previous.state === state &&\n    previous.mode === mode\n) {\n    return [\n        statusMessage,\n        null,\n        manualMessage\n    ];\n}\n\n// 6. Tạo sự kiện từ phản hồi mới.\nconst event = {\n    time: new Date().toLocaleString(\"vi-VN\", {\n        timeZone: \"Asia/Ho_Chi_Minh\"\n    }),\n\n    event: state === \"on\"\n        ? \"ESP32 xác nhận bật quạt\"\n        : \"ESP32 xác nhận tắt quạt\",\n\n    details: mode === \"auto\"\n        ? \"Chế độ Auto\"\n        : \"Chế độ Manual\"\n};\n\n// 7. Thêm sự kiện mới lên đầu danh sách.\nlet events = flow.get(\"fanEvents\");\n\nif (!Array.isArray(events)) {\n    events = [];\n}\n\nevents.unshift(event);\n\n// Chỉ giữ 100 sự kiện gần nhất.\nevents = events.slice(0, 100);\n\nflow.set(\"fanEvents\", events);\n\n// 8. Gửi dữ liệu qua ba đầu ra.\nreturn [\n    statusMessage,\n    { payload: events },\n    manualMessage\n];",
         "outputs": 3,
@@ -2923,20 +2975,21 @@
         "y": 1760,
         "wires": [
             [
-                "c0fef54d59735054"
+                "6f98d8ee16923b41"
             ],
             [
-                "6187dee64b6020a4"
+                "2d0cc37a57d378b7",
+                "faa317698a4e7942"
             ],
             [
-                "a3c61b64edc85e5b"
+                "31b251940f027c60"
             ]
         ]
     },
     {
-        "id": "1d3f403d0765bea3",
+        "id": "50f64e9bfb8405d0",
         "type": "switch",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "property": "payload.0.permission",
         "propertyType": "msg",
@@ -2955,18 +3008,18 @@
         "y": 460,
         "wires": [
             [
-                "ff49c63895c187fc",
-                "987387600b0a6537"
+                "86c9ddecc66ec4a2",
+                "0f4223a34397c78f"
             ],
             [
-                "c27eb67889ddde1c"
+                "e5744a6855955c74"
             ]
         ]
     },
     {
-        "id": "18ac1783057320a0",
+        "id": "5a25cf65e169b314",
         "type": "mqtt out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/lock/set",
         "qos": "",
@@ -2982,9 +3035,9 @@
         "wires": []
     },
     {
-        "id": "ff49c63895c187fc",
+        "id": "86c9ddecc66ec4a2",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "function 1",
         "func": "msg.payload = \"temp_unlock\"\nreturn msg;",
         "outputs": 1,
@@ -2997,14 +3050,14 @@
         "y": 460,
         "wires": [
             [
-                "18ac1783057320a0"
+                "5a25cf65e169b314"
             ]
         ]
     },
     {
-        "id": "31fd396784ebfb1c",
+        "id": "9468d5e202199156",
         "type": "mqtt out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/buzzer",
         "qos": "",
@@ -3020,9 +3073,9 @@
         "wires": []
     },
     {
-        "id": "987387600b0a6537",
+        "id": "0f4223a34397c78f",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "function 6",
         "func": "msg.payload = \"long\"\nreturn msg;",
         "outputs": 1,
@@ -3035,14 +3088,14 @@
         "y": 420,
         "wires": [
             [
-                "31fd396784ebfb1c"
+                "9468d5e202199156"
             ]
         ]
     },
     {
-        "id": "c27eb67889ddde1c",
+        "id": "e5744a6855955c74",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "function 7",
         "func": "msg.payload = \"short\"\nreturn msg;",
         "outputs": 1,
@@ -3055,15 +3108,15 @@
         "y": 580,
         "wires": [
             [
-                "6b85b61b6d41cc23",
-                "373d3f25ace9a089"
+                "9735b443ecbe8ba4",
+                "3c63cb47a73d80ed"
             ]
         ]
     },
     {
-        "id": "6b85b61b6d41cc23",
+        "id": "9735b443ecbe8ba4",
         "type": "mqtt out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/buzzer",
         "qos": "",
@@ -3079,9 +3132,9 @@
         "wires": []
     },
     {
-        "id": "373d3f25ace9a089",
+        "id": "3c63cb47a73d80ed",
         "type": "debug",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "debug 3",
         "active": true,
         "tosidebar": true,
@@ -3095,9 +3148,9 @@
         "wires": []
     },
     {
-        "id": "7d1a07b3551e2ba5",
+        "id": "e4ebcfbc39edb05c",
         "type": "mqtt in",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "smart-rack/lock/status",
         "topic": "smart-rack/lock/status",
         "qos": "2",
@@ -3111,15 +3164,15 @@
         "y": 820,
         "wires": [
             [
-                "5afc39a61d7f23e0",
-                "0005e7a51d26f4e7"
+                "e0e6db8e0a1c4657",
+                "fcbe9bab2f13a366"
             ]
         ]
     },
     {
-        "id": "5afc39a61d7f23e0",
+        "id": "e0e6db8e0a1c4657",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Cập nhật trạng thái khoá",
         "func": "let data = msg.payload;\n\nconst isLocked = data === \"locked\";\n\n// Giữ trạng thái gần nhất trong flow.\nflow.set(\"lockActualState\", data.state);\n\nreturn [\n    // Output 1: cập nhật chữ trạng thái.\n    {\n        payload: isLocked ? \"Đóng\" : \"Mở\"\n    },\n\n    // Output 2: cập nhật vị trí nút Mở/Khoá.\n    {\n        payload: isLocked ? \"option_1\" : \"option_0\"\n    }\n];",
         "outputs": 2,
@@ -3132,17 +3185,17 @@
         "y": 820,
         "wires": [
             [
-                "d13fbe0182e82ad1"
+                "636856417c38543e"
             ],
             [
-                "808bb17f017acec5"
+                "4646418b850bf886"
             ]
         ]
     },
     {
-        "id": "20943ddf7886a23a",
+        "id": "8e06437e465126d6",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "Gửi lệnh khoá",
         "func": "const selection = msg.payload;\n\nif (selection !== \"option_0\" && selection !== \"option_1\") {\n    return null;\n}\n\nconst isUnlock = selection === \"option_0\";\n\n// Output 1: lệnh mở/khoá.\nconst lockMsg = {\n    payload: isUnlock ? \"perm_unlock\" : \"lock\",\n    retain: false\n};\n\n// Output 2: chỉ kêu dài khi bấm Mở.\nconst buzzerMsg = isUnlock\n    ? {\n        payload: \"long\",\n        retain: false\n    }\n    : null;\n\nreturn [lockMsg, buzzerMsg];",
         "outputs": 2,
@@ -3155,17 +3208,17 @@
         "y": 860,
         "wires": [
             [
-                "2e6cd811c613ad6d"
+                "2539becad1c74d5c"
             ],
             [
-                "c0eea316ac8c84b1"
+                "ecd4520ee1c5be46"
             ]
         ]
     },
     {
-        "id": "2e6cd811c613ad6d",
+        "id": "2539becad1c74d5c",
         "type": "mqtt out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/lock/set",
         "qos": "1",
@@ -3181,9 +3234,9 @@
         "wires": []
     },
     {
-        "id": "c0eea316ac8c84b1",
+        "id": "ecd4520ee1c5be46",
         "type": "mqtt out",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "topic": "smart-rack/buzzer",
         "qos": "0",
@@ -3199,9 +3252,9 @@
         "wires": []
     },
     {
-        "id": "0005e7a51d26f4e7",
+        "id": "fcbe9bab2f13a366",
         "type": "debug",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "debug 9",
         "active": true,
         "tosidebar": true,
@@ -3215,9 +3268,9 @@
         "wires": []
     },
     {
-        "id": "fb3b600b38bf4513",
+        "id": "d35132d743080e7f",
         "type": "debug",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "debug 1",
         "active": true,
         "tosidebar": true,
@@ -3232,15 +3285,16 @@
         "wires": []
     },
     {
-        "id": "cbcc6559634313f5",
+        "id": "e11a344ff937b0f2",
         "type": "debug",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "debug 8",
         "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
-        "complete": "false",
+        "complete": "payload",
+        "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
         "x": 3540,
@@ -3248,9 +3302,9 @@
         "wires": []
     },
     {
-        "id": "bcb5d2e406a9703a",
+        "id": "1f36974c949b8c30",
         "type": "function",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "name": "",
         "func": "let data = msg.payload[0];\n\nlet message = \"\"\nif (!data) message = \"Thẻ không xác định đang truy cập (uid:\" + flow.get(\"uid\") + \")\"\nelse message = \"Nhân viên \" + data.userName \n            + \" (uid: \" + data.uid + \") đang truy cập tủ \"\n            + \"[Trạng thái: \" + data.permission +\"]\"\n\nconst event = {\n    time: new Date().toLocaleString(\"vi-VN\", {\n        timeZone: \"Asia/Ho_Chi_Minh\"\n    }),\n    log: message\n\n};\n\nlet events = flow.get(\"rfidEvents\");\n\nif (!Array.isArray(events)) {\n    events = [];\n}\n\nevents.unshift(event);\n\n// Chỉ giữ 100 sự kiện gần nhất.\nevents = events.slice(0, 100);\n\nflow.set(\"rfidEvents\", events);\n\n// 8. Gửi dữ liệu qua ba đầu ra.\nreturn {\n    payload: events\n};",
         "outputs": 1,
@@ -3259,18 +3313,19 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2880,
-        "y": 360,
+        "x": 2860,
+        "y": 380,
         "wires": [
             [
-                "6f413cc0478d9bed"
+                "5cf83ef761eb244e",
+                "aab9218442d909e0"
             ]
         ]
     },
     {
-        "id": "115ad36c5cbb3515",
+        "id": "6653dd70d09c7039",
         "type": "ui-notification",
-        "z": "059426315f218c0e",
+        "z": "20ccdc5fe617c907",
         "ui": "ee12acec70bfb2ac",
         "position": "top right",
         "colorDefault": true,
@@ -3292,6 +3347,487 @@
         "y": 1160,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "7de363f8b1a61427",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Chuẩn bị dữ liệu nhiệt độ",
+        "func": "msg.payload = [{\n    deviceId: \"rack-01\",\n    temperatureC: Number(msg.payload),\n    measuredAt: new Date()\n}];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2790,
+        "y": 1560,
+        "wires": [
+            [
+                "5c370316cceebb55"
+            ]
+        ]
+    },
+    {
+        "id": "5c370316cceebb55",
+        "type": "mongodb4",
+        "z": "20ccdc5fe617c907",
+        "clientNode": "07bc63bd9a362b41",
+        "mode": "collection",
+        "collection": "temperature_readings",
+        "operation": "insertOne",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Lưu nhiệt độ lên cloud",
+        "x": 3040,
+        "y": 1560,
+        "wires": [
+            [
+                "caf576646f30849b"
+            ]
+        ]
+    },
+    {
+        "id": "caf576646f30849b",
+        "type": "debug",
+        "z": "20ccdc5fe617c907",
+        "name": "Kiểm tra lưu nhiệt độ",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3300,
+        "y": 1560,
+        "wires": []
+    },
+    {
+        "id": "faa317698a4e7942",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Chuẩn bị dữ liệu lịch sử quạt",
+        "func": "const state = flow.get(\"fanActualState\");\nconst mode = flow.get(\"fanActualMode\");\n\nreturn {\n    payload: [{\n        deviceId: \"rack-01\",\n        timestamp: new Date(),\n        message:\n            (state === \"on\" ? \"Quạt bật\" : \"Quạt tắt\") +\n            (mode === \"auto\" ? \" — Chế độ Auto\" : \" — Chế độ Manual\")\n    }]\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3020,
+        "y": 1820,
+        "wires": [
+            [
+                "cb82dd2a5cb03db0"
+            ]
+        ]
+    },
+    {
+        "id": "6e61eaeb12eb4c3e",
+        "type": "inject",
+        "z": "20ccdc5fe617c907",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"state\":\"off\",\"mode\":\"manual\"}",
+        "payloadType": "json",
+        "x": 2370,
+        "y": 1900,
+        "wires": [
+            [
+                "df1d107b4c70b8dd"
+            ]
+        ]
+    },
+    {
+        "id": "e7cbf193260074cf",
+        "type": "mongodb4",
+        "z": "20ccdc5fe617c907",
+        "clientNode": "07bc63bd9a362b41",
+        "mode": "collection",
+        "collection": "temperature_readings",
+        "operation": "find",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Đọc lịch sử nhiệt độ",
+        "x": 5000,
+        "y": 1220,
+        "wires": [
+            [
+                "6c6adbda6d2cb3bb",
+                "c1628118bca1348a"
+            ]
+        ]
+    },
+    {
+        "id": "6c6adbda6d2cb3bb",
+        "type": "debug",
+        "z": "20ccdc5fe617c907",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 5220,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "019080345916c9b8",
+        "type": "inject",
+        "z": "20ccdc5fe617c907",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "40",
+        "payloadType": "num",
+        "x": 2450,
+        "y": 1600,
+        "wires": [
+            [
+                "7de363f8b1a61427",
+                "d8da66a3d6911c68"
+            ]
+        ]
+    },
+    {
+        "id": "fbfaea54e41ae1e3",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Tạo truy vấn lịch sử nhiệt độ",
+        "func": "// Nhớ thời gian bắt đầu.\nif (msg.topic === \"from\") {\n    flow.set(\"historyFrom\", msg.payload);\n    return null;\n}\n\n// Nhớ thời gian kết thúc.\nif (msg.topic === \"to\") {\n    flow.set(\"historyTo\", msg.payload);\n    return null;\n}\n\n// Bấm Tra cứu: đọc và kiểm tra khoảng thời gian.\nconst from = new Date(flow.get(\"historyFrom\"));\nconst to = new Date(flow.get(\"historyTo\"));\n\nif (\n    isNaN(from.getTime()) ||\n    isNaN(to.getTime()) ||\n    from > to\n) {\n    node.warn(\"Hãy nhập đúng thời gian bắt đầu và kết thúc.\");\n    return null;\n}\n\n// Lấy nhiệt độ từ cũ đến mới để vẽ biểu đồ.\nmsg.payload = [\n    {\n        deviceId: \"rack-01\",\n        measuredAt: {\n            $gte: from,\n            $lte: to\n        }\n    },\n    {\n        sort: { measuredAt: 1, _id: 1 }\n    }\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4700,
+        "y": 1220,
+        "wires": [
+            [
+                "e7cbf193260074cf"
+            ]
+        ]
+    },
+    {
+        "id": "c1628118bca1348a",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Chuẩn bị biểu đồ lịch sử nhiệt độ",
+        "func": "msg.payload = msg.payload.map(row => ({\n    x: new Date(row.measuredAt).getTime(),\n    y: row.temperatureC\n}));\n\nmsg.topic = \"Nhiệt độ\";\nmsg.action = \"replace\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5300,
+        "y": 1220,
+        "wires": [
+            [
+                "0e029810b1303f21"
+            ]
+        ]
+    },
+    {
+        "id": "aab9218442d909e0",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Chuẩn bị sự kiện RFID lên cloud",
+        "func": "const event = msg.payload[0];\n\n// Tạo message riêng cho nhánh lưu database.\nreturn {\n    payload: [{\n        deviceId: \"rack-01\",\n        timestamp: new Date(),\n        message: event.log\n    }]\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3110,
+        "y": 300,
+        "wires": [
+            [
+                "cb82dd2a5cb03db0"
+            ]
+        ]
+    },
+    {
+        "id": "cb82dd2a5cb03db0",
+        "type": "mongodb4",
+        "z": "20ccdc5fe617c907",
+        "clientNode": "07bc63bd9a362b41",
+        "mode": "collection",
+        "collection": "events",
+        "operation": "insertOne",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Lưu sự kiện lên cloud",
+        "x": 3420,
+        "y": 260,
+        "wires": [
+            [
+                "1eb5143c27bba53d"
+            ]
+        ]
+    },
+    {
+        "id": "1eb5143c27bba53d",
+        "type": "debug",
+        "z": "20ccdc5fe617c907",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3620,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "b7f88e92c1494b67",
+        "type": "inject",
+        "z": "20ccdc5fe617c907",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[     {         \"log\": \"TEST — Một lượt quét thẻ RFID\"     } ]",
+        "payloadType": "json",
+        "x": 2810,
+        "y": 260,
+        "wires": [
+            [
+                "aab9218442d909e0"
+            ]
+        ]
+    },
+    {
+        "id": "84743e8232ce57c2",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Tạo truy vấn lịch sử sự kiện",
+        "func": "// Nhớ thời gian bắt đầu.\nif (msg.topic === \"from\") {\n    flow.set(\"historyFrom\", msg.payload);\n    return null;\n}\n\n// Nhớ thời gian kết thúc.\nif (msg.topic === \"to\") {\n    flow.set(\"historyTo\", msg.payload);\n    return null;\n}\n\n// Bấm Tra cứu: đọc và kiểm tra khoảng thời gian.\nconst from = new Date(flow.get(\"historyFrom\"));\nconst to = new Date(flow.get(\"historyTo\"));\n\nif (\n    isNaN(from.getTime()) ||\n    isNaN(to.getTime()) ||\n    from > to\n) {\n    node.warn(\"Hãy nhập đúng thời gian bắt đầu và kết thúc.\");\n    return null;\n}\n\n// Lấy sự kiện của tủ, mới nhất lên trước.\nmsg.payload = [\n    {\n        deviceId: \"rack-01\",\n        timestamp: {\n            $gte: from,\n            $lte: to\n        }\n    },\n    {\n        sort: { timestamp: -1, _id: -1 }\n    }\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4700,
+        "y": 1380,
+        "wires": [
+            [
+                "a69183e8f630163c"
+            ]
+        ]
+    },
+    {
+        "id": "a69183e8f630163c",
+        "type": "mongodb4",
+        "z": "20ccdc5fe617c907",
+        "clientNode": "07bc63bd9a362b41",
+        "mode": "collection",
+        "collection": "events",
+        "operation": "find",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Đọc lịch sử sự kiện",
+        "x": 4990,
+        "y": 1380,
+        "wires": [
+            [
+                "0f0db14ce701ce2a",
+                "2047e7ee791e3c26"
+            ]
+        ]
+    },
+    {
+        "id": "0f0db14ce701ce2a",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Định dạng bảng lịch sử sự kiện",
+        "func": "msg.payload = msg.payload.map(event => ({\n    time: new Date(event.timestamp).toLocaleString(\"vi-VN\", {\n        timeZone: \"Asia/Ho_Chi_Minh\"\n    }),\n    message: event.message\n}));\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5290,
+        "y": 1380,
+        "wires": [
+            [
+                "130e6a5c8221e412"
+            ]
+        ]
+    },
+    {
+        "id": "130e6a5c8221e412",
+        "type": "ui-table",
+        "z": "20ccdc5fe617c907",
+        "group": "a3a71d938802283d",
+        "name": "Lịch sử hoạt động từ cloud",
+        "label": "Lịch sử hoạt động",
+        "order": 5,
+        "width": "12",
+        "height": "5",
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": false,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "Thời gian",
+                "key": "time",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Nội dung sự kiện",
+                "key": "message",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            }
+        ],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 5620,
+        "y": 1380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2047e7ee791e3c26",
+        "type": "debug",
+        "z": "20ccdc5fe617c907",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 5220,
+        "y": 1440,
+        "wires": []
+    },
+    {
+        "id": "74ed3414526a91ab",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Nhận dự đoán nhiệt độ từ AI Worker",
+        "func": "return null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "\n// Kết nối Worker trên cùng máy.\nconst socket = socketio.io(\"http://127.0.0.1:3001\");\n\ncontext.set(\"aiSocket\", socket);\n\nsocket.on(\"connect\", () => {\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: \"Đã kết nối AI Worker\"\n    });\n});\n\nsocket.on(\"prediction:update\", (prediction) => {\n    // Gửi toàn bộ kết quả để kiểm tra trước.\n    node.send({\n        payload: prediction\n    });\n});\n\nsocket.on(\"disconnect\", () => {\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: \"Mất kết nối AI Worker\"\n    });\n});\n\nsocket.on(\"connect_error\", () => {\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: \"Chưa kết nối được AI Worker\"\n    });\n});",
+        "finalize": "const socket = context.get(\"aiSocket\");\n\nif (socket) {\n    socket.removeAllListeners();\n    socket.disconnect();\n}\n\ncontext.set(\"aiSocket\", null);\n",
+        "libs": [
+            {
+                "var": "socketio",
+                "module": "socket.io-client"
+            }
+        ],
+        "x": 4490,
+        "y": 1500,
+        "wires": [
+            [
+                "f85875ae01821dbb",
+                "343d32bd3d25528c"
+            ]
+        ]
+    },
+    {
+        "id": "f85875ae01821dbb",
+        "type": "debug",
+        "z": "20ccdc5fe617c907",
+        "name": "debug 11",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4820,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "343d32bd3d25528c",
+        "type": "function",
+        "z": "20ccdc5fe617c907",
+        "name": "Lấy nhiệt độ dự đoán",
+        "func": "const prediction = msg.payload;\n\nif (\n    prediction.status !== \"ok\" ||\n    !Number.isFinite(prediction.predictedTemperatureC)\n) {\n    node.status({\n        fill: \"yellow\",\n        shape: \"ring\",\n        text: \"Chưa có dự đoán hợp lệ\"\n    });\n    return null;\n}\n\nif (Date.parse(prediction.predictedFor) <= Date.now()) {\n    node.status({\n        fill: \"yellow\",\n        shape: \"ring\",\n        text: \"Dự đoán đã hết hạn\"\n    });\n    return null;\n}\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: prediction.predictedTemperatureC.toFixed(1) + \" °C\"\n});\n\nmsg.payload = prediction.predictedTemperatureC;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4740,
+        "y": 1640,
+        "wires": [
+            [
+                "d5d29702d20129f4"
+            ]
         ]
     }
 ]
