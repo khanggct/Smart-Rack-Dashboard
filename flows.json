@@ -826,60 +826,6 @@
         ]
     },
     {
-        "id": "d5d29702d20129f4",
-        "type": "ui-gauge",
-        "z": "20ccdc5fe617c907",
-        "name": "Đồng hồ hiển thị nhiệt độ trong 5ph tiếp theo",
-        "group": "7fe8289be75ebdc4",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": "3",
-        "height": "2",
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Dự đoán sau 5 phút",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "°C",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "30",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "40",
-                "color": "#ea5353",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "80",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 5090,
-        "y": 1640,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "6f98d8ee16923b41",
         "type": "ui-text",
         "z": "20ccdc5fe617c907",
@@ -3769,65 +3715,28 @@
         "wires": []
     },
     {
-        "id": "74ed3414526a91ab",
-        "type": "function",
+        "id": "fc1f1ef2f39a60f7",
+        "type": "ui-template",
         "z": "20ccdc5fe617c907",
-        "name": "Nhận dự đoán nhiệt độ từ AI Worker",
-        "func": "return null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "\n// Kết nối Worker trên cùng máy.\nconst socket = socketio.io(\"http://127.0.0.1:3001\");\n\ncontext.set(\"aiSocket\", socket);\n\nsocket.on(\"connect\", () => {\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: \"Đã kết nối AI Worker\"\n    });\n});\n\nsocket.on(\"prediction:update\", (prediction) => {\n    // Gửi toàn bộ kết quả để kiểm tra trước.\n    node.send({\n        payload: prediction\n    });\n});\n\nsocket.on(\"disconnect\", () => {\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: \"Mất kết nối AI Worker\"\n    });\n});\n\nsocket.on(\"connect_error\", () => {\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: \"Chưa kết nối được AI Worker\"\n    });\n});",
-        "finalize": "const socket = context.get(\"aiSocket\");\n\nif (socket) {\n    socket.removeAllListeners();\n    socket.disconnect();\n}\n\ncontext.set(\"aiSocket\", null);\n",
-        "libs": [
-            {
-                "var": "socketio",
-                "module": "socket.io-client"
-            }
-        ],
-        "x": 4490,
+        "group": "7fe8289be75ebdc4",
+        "page": "",
+        "ui": "",
+        "name": "Dự đoán nhiệt độ trực tiếp từ AI Worker",
+        "order": 1,
+        "width": "3",
+        "height": "2",
+        "head": "",
+        "format": "<template>\n    <div style=\"text-align: center; padding: 12px;\">\n        <div>Dự đoán sau 5 phút</div>\n\n        <div style=\"font-size: 36px; font-weight: bold; margin: 8px 0;\">\n            {{ temperature === null ? \"—\" : temperature.toFixed(1) }}\n            <span style=\"font-size: 18px;\">°C</span>\n        </div>\n\n        <div style=\"font-size: 12px; color: #666;\">\n            {{ status }}\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            temperature: null,\n            status: \"Đang kết nối AI\",\n            closed: false\n        };\n    },\n\n    async mounted() {\n        try {\n            // Tải thư viện từ Worker, ngay trong trình duyệt.\n            const { io } = await import(\n                \"http://127.0.0.1:3001/socket.io/socket.io.esm.min.js\"\n            );\n\n            // Widget đã bị đóng thì không tạo kết nối nữa.\n            if (this.closed) return;\n\n            // Kết nối trực tiếp trình duyệt → Worker.\n            const socket = io(\"http://127.0.0.1:3001\");\n            this.aiSocket = socket;\n\n            socket.on(\"connect\", () => {\n                this.status = \"Chờ kết quả dự đoán\";\n            });\n\n            socket.on(\"prediction:update\", (prediction) => {\n                if (prediction.deviceId !== \"rack-01\") return;\n\n                const valid =\n                    prediction.status === \"ok\" &&\n                    Number.isFinite(prediction.predictedTemperatureC) &&\n                    Date.parse(prediction.predictedFor) > Date.now();\n\n                if (valid) {\n                    this.temperature = prediction.predictedTemperatureC;\n                    this.status = \"Kết quả dự đoán\";\n                } else {\n                    this.temperature = null;\n                    this.status = prediction.status === \"stale_data\"\n                        ? \"Dữ liệu nhiệt độ đã cũ\"\n                        : \"Chưa có dự đoán hợp lệ\";\n                }\n            });\n\n            socket.on(\"disconnect\", () => {\n                this.temperature = null;\n                this.status = \"Mất kết nối AI\";\n            });\n\n            socket.on(\"connect_error\", () => {\n                this.temperature = null;\n                this.status = \"Chưa kết nối được AI\";\n            });\n        } catch {\n            this.temperature = null;\n            this.status = \"Hãy bật AI Worker rồi tải lại trang\";\n        }\n    },\n\n    unmounted() {\n        // Dọn kết nối khi widget bị gỡ khỏi trang.\n        this.closed = true;\n\n        if (this.aiSocket) {\n            this.aiSocket.removeAllListeners();\n            this.aiSocket.disconnect();\n        }\n    }\n};\n</script>",
+        "noerr": 5,
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 4360,
         "y": 1500,
         "wires": [
-            [
-                "f85875ae01821dbb",
-                "343d32bd3d25528c"
-            ]
-        ]
-    },
-    {
-        "id": "f85875ae01821dbb",
-        "type": "debug",
-        "z": "20ccdc5fe617c907",
-        "name": "debug 11",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 4820,
-        "y": 1540,
-        "wires": []
-    },
-    {
-        "id": "343d32bd3d25528c",
-        "type": "function",
-        "z": "20ccdc5fe617c907",
-        "name": "Lấy nhiệt độ dự đoán",
-        "func": "const prediction = msg.payload;\n\nif (\n    prediction.status !== \"ok\" ||\n    !Number.isFinite(prediction.predictedTemperatureC)\n) {\n    node.status({\n        fill: \"yellow\",\n        shape: \"ring\",\n        text: \"Chưa có dự đoán hợp lệ\"\n    });\n    return null;\n}\n\nif (Date.parse(prediction.predictedFor) <= Date.now()) {\n    node.status({\n        fill: \"yellow\",\n        shape: \"ring\",\n        text: \"Dự đoán đã hết hạn\"\n    });\n    return null;\n}\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: prediction.predictedTemperatureC.toFixed(1) + \" °C\"\n});\n\nmsg.payload = prediction.predictedTemperatureC;\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 4740,
-        "y": 1640,
-        "wires": [
-            [
-                "d5d29702d20129f4"
-            ]
+            []
         ]
     }
 ]
