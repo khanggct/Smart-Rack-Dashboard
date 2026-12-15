@@ -1,9 +1,9 @@
 #include <ArduinoJson.h>
 
 const int FAN_PIN = 33;
-// Relay kich muc LOW thi doi cho HIGH va LOW.
-const int FAN_ON_LEVEL = HIGH;
-const int FAN_OFF_LEVEL = LOW;
+// Relay hien tai kich muc LOW: LOW bat, HIGH tat.
+const int FAN_ON_LEVEL = LOW;
+const int FAN_OFF_LEVEL = HIGH;
 
 
 bool fanIsOn = false;
