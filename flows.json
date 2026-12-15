@@ -267,44 +267,6 @@
         "tab": ""
     },
     {
-        "id": "f7fe18bed26cc7ba",
-        "type": "ui-page",
-        "name": "Login",
-        "ui": "ee12acec70bfb2ac",
-        "path": "/login",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "48f9ccc915c30b7c",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 2,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
         "id": "5623094f5611c1f8",
         "type": "tls-config",
         "name": "EMQX TLS",
@@ -452,7 +414,7 @@
         ],
         "tabs": [],
         "untabbedGroups": "tabs",
-        "order": 3,
+        "order": 2,
         "className": "",
         "visible": true,
         "disabled": false
@@ -522,22 +484,6 @@
         "tab": ""
     },
     {
-        "id": "f018f2d93c079a84",
-        "type": "ui-group",
-        "name": "Group 17",
-        "page": "add50c4f16c756c9",
-        "width": 6,
-        "height": 1,
-        "order": 4,
-        "showTitle": true,
-        "className": "",
-        "visible": true,
-        "disabled": false,
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
         "id": "751e19ed1a5ab281",
         "type": "ui-page",
         "name": "Tài khoản",
@@ -570,7 +516,7 @@
         ],
         "tabs": [],
         "untabbedGroups": "tabs",
-        "order": 4,
+        "order": 3,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -1591,7 +1537,7 @@
         "type": "mqtt in",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/temperature",
+        "topic": "6767/smart-rack/temperature",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "cc2e6a8e86f3633d",
@@ -1599,7 +1545,7 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2360,
+        "x": 2380,
         "y": 1420,
         "wires": [
             [
@@ -1709,8 +1655,8 @@
         "id": "5c48569a33de9db6",
         "type": "mqtt in",
         "z": "20ccdc5fe617c907",
-        "name": "smart-rack/status",
-        "topic": "smart-rack/status",
+        "name": "",
+        "topic": "6767/smart-rack/status",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "cc2e6a8e86f3633d",
@@ -1817,7 +1763,7 @@
         "id": "61feda4b01a1196a",
         "type": "function",
         "z": "20ccdc5fe617c907",
-        "name": "function 4",
+        "name": "prepare message",
         "func": "let data = msg.payload[0];\nlet message = \"\"\nif (!data) message = \"Thẻ không xác định đang truy cập (uid:\" + flow.get(\"uid\") + \")\"\nelse message = \"Nhân viên \" + data.userName \n            + \" (uid: \" + data.uid + \") đang truy cập tủ \"\n            + \"[Trạng thái: \" + data.permission +\"]\"\n\nlet new_msg = {\n    payload: {\n        chat_id: 9057158973,\n        text: message\n    }\n}\nreturn new_msg;",
         "outputs": 1,
         "timeout": 0,
@@ -1825,8 +1771,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2680,
-        "y": 720,
+        "x": 3010,
+        "y": 700,
         "wires": [
             [
                 "6e9e5ceecbbb5bbb"
@@ -1837,7 +1783,7 @@
         "id": "6e9e5ceecbbb5bbb",
         "type": "http request",
         "z": "20ccdc5fe617c907",
-        "name": "",
+        "name": "TELEGRAM BOT",
         "method": "POST",
         "ret": "obj",
         "paytoqs": "ignore",
@@ -1849,12 +1795,10 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 2890,
-        "y": 720,
+        "x": 3230,
+        "y": 700,
         "wires": [
-            [
-                "d35132d743080e7f"
-            ]
+            []
         ]
     },
     {
@@ -1904,7 +1848,7 @@
         "action": "replace",
         "className": "",
         "x": 3450,
-        "y": 180,
+        "y": 140,
         "wires": [
             [
                 "5bdc58bcc8836330"
@@ -1924,7 +1868,7 @@
         "finalize": "",
         "libs": [],
         "x": 3740,
-        "y": 180,
+        "y": 140,
         "wires": [
             [
                 "9d84bcc8a3ae1061",
@@ -2148,8 +2092,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 3460,
-        "y": 320,
+        "x": 4280,
+        "y": 480,
         "wires": [
             [
                 "1f1603a2b2ba69af"
@@ -2168,8 +2112,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3680,
-        "y": 320,
+        "x": 4500,
+        "y": 480,
         "wires": [
             [
                 "0fb328d78b90c9e8"
@@ -2186,8 +2130,8 @@
         "outputs": 0,
         "inputMode": "payload",
         "actions": [],
-        "x": 3900,
-        "y": 320,
+        "x": 4720,
+        "y": 480,
         "wires": []
     },
     {
@@ -2238,8 +2182,8 @@
         "className": "",
         "passthru": false,
         "dropdownOptions": [],
-        "x": 3480,
-        "y": 400,
+        "x": 4300,
+        "y": 560,
         "wires": [
             [
                 "f7506a2c9386d1a8",
@@ -2259,8 +2203,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 3680,
-        "y": 400,
+        "x": 4500,
+        "y": 560,
         "wires": [
             [
                 "ca302eb5bf51e76b"
@@ -2277,8 +2221,8 @@
         "outputs": 0,
         "inputMode": "payload",
         "actions": [],
-        "x": 3900,
-        "y": 400,
+        "x": 4720,
+        "y": 560,
         "wires": []
     },
     {
@@ -2449,13 +2393,13 @@
         ],
         "repeat": "",
         "crontab": "",
-        "once": false,
+        "once": true,
         "onceDelay": 0.1,
         "topic": "",
         "payload": "[{}]",
         "payloadType": "json",
         "x": 3050,
-        "y": 180,
+        "y": 100,
         "wires": [
             [
                 "26119a6fbd65a293"
@@ -2504,8 +2448,8 @@
         "maxTimeMS": "0",
         "handleDocId": false,
         "name": "db rfid-card insert",
-        "x": 3670,
-        "y": 460,
+        "x": 4490,
+        "y": 620,
         "wires": [
             [
                 "0c5e92848fb77975"
@@ -2525,10 +2469,11 @@
         "handleDocId": false,
         "name": "db rfid-card find",
         "x": 3240,
-        "y": 180,
+        "y": 100,
         "wires": [
             [
-                "2ea48df417872af1"
+                "2ea48df417872af1",
+                "c0075d07347af6cd"
             ]
         ]
     },
@@ -2581,8 +2526,8 @@
         "links": [
             "46c4c98c6d4b1749"
         ],
-        "x": 3795,
-        "y": 460,
+        "x": 4615,
+        "y": 620,
         "wires": []
     },
     {
@@ -2596,7 +2541,7 @@
             "40edcc7bd96df446"
         ],
         "x": 2995,
-        "y": 240,
+        "y": 160,
         "wires": [
             [
                 "2a889d1ea7ed7c7b"
@@ -2616,7 +2561,7 @@
         "finalize": "",
         "libs": [],
         "x": 3080,
-        "y": 240,
+        "y": 160,
         "wires": [
             [
                 "26119a6fbd65a293"
@@ -2641,7 +2586,7 @@
         "type": "mqtt in",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/rfid",
+        "topic": "6767/smart-rack/rfid",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "cc2e6a8e86f3633d",
@@ -2649,7 +2594,7 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2330,
+        "x": 2350,
         "y": 460,
         "wires": [
             [
@@ -2851,7 +2796,7 @@
         "type": "mqtt out",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/fan/set",
+        "topic": "6767/smart-rack/fan/set",
         "qos": "1",
         "retain": "false",
         "respTopic": "",
@@ -2860,7 +2805,7 @@
         "correl": "",
         "expiry": "",
         "broker": "cc2e6a8e86f3633d",
-        "x": 3570,
+        "x": 3590,
         "y": 1480,
         "wires": []
     },
@@ -2889,7 +2834,7 @@
         "type": "mqtt in",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/fan/status",
+        "topic": "6767/smart-rack/fan/status",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "cc2e6a8e86f3633d",
@@ -2897,11 +2842,12 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2360,
+        "x": 2370,
         "y": 1760,
         "wires": [
             [
-                "df1d107b4c70b8dd"
+                "df1d107b4c70b8dd",
+                "de1cdcf233738e07"
             ]
         ]
     },
@@ -2967,7 +2913,7 @@
         "type": "mqtt out",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/lock/set",
+        "topic": "6767/smart-rack/lock/set",
         "qos": "",
         "retain": "",
         "respTopic": "",
@@ -2976,7 +2922,7 @@
         "correl": "",
         "expiry": "",
         "broker": "cc2e6a8e86f3633d",
-        "x": 3230,
+        "x": 3250,
         "y": 460,
         "wires": []
     },
@@ -3005,7 +2951,7 @@
         "type": "mqtt out",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/buzzer",
+        "topic": "6767/smart-rack/buzzer",
         "qos": "",
         "retain": "",
         "respTopic": "",
@@ -3014,7 +2960,7 @@
         "correl": "",
         "expiry": "",
         "broker": "cc2e6a8e86f3633d",
-        "x": 3230,
+        "x": 3250,
         "y": 420,
         "wires": []
     },
@@ -3064,7 +3010,7 @@
         "type": "mqtt out",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/buzzer",
+        "topic": "6767/smart-rack/buzzer",
         "qos": "",
         "retain": "",
         "respTopic": "",
@@ -3073,7 +3019,7 @@
         "correl": "",
         "expiry": "",
         "broker": "cc2e6a8e86f3633d",
-        "x": 3230,
+        "x": 3250,
         "y": 580,
         "wires": []
     },
@@ -3097,8 +3043,8 @@
         "id": "e4ebcfbc39edb05c",
         "type": "mqtt in",
         "z": "20ccdc5fe617c907",
-        "name": "smart-rack/lock/status",
-        "topic": "smart-rack/lock/status",
+        "name": "",
+        "topic": "6767/smart-rack/lock/status",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "5e76632a0e3075e7",
@@ -3106,12 +3052,11 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 2360,
+        "x": 2380,
         "y": 820,
         "wires": [
             [
-                "e0e6db8e0a1c4657",
-                "fcbe9bab2f13a366"
+                "e0e6db8e0a1c4657"
             ]
         ]
     },
@@ -3131,7 +3076,8 @@
         "y": 820,
         "wires": [
             [
-                "636856417c38543e"
+                "636856417c38543e",
+                "fcbe9bab2f13a366"
             ],
             [
                 "4646418b850bf886"
@@ -3166,7 +3112,7 @@
         "type": "mqtt out",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/lock/set",
+        "topic": "6767/smart-rack/lock/set",
         "qos": "1",
         "retain": "false",
         "respTopic": "",
@@ -3175,7 +3121,7 @@
         "correl": "",
         "expiry": "",
         "broker": "5e76632a0e3075e7",
-        "x": 3410,
+        "x": 3430,
         "y": 820,
         "wires": []
     },
@@ -3184,7 +3130,7 @@
         "type": "mqtt out",
         "z": "20ccdc5fe617c907",
         "name": "",
-        "topic": "smart-rack/buzzer",
+        "topic": "6767/smart-rack/buzzer",
         "qos": "0",
         "retain": "",
         "respTopic": "",
@@ -3193,7 +3139,7 @@
         "correl": "",
         "expiry": "",
         "broker": "5e76632a0e3075e7",
-        "x": 3410,
+        "x": 3430,
         "y": 880,
         "wires": []
     },
@@ -3209,25 +3155,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 2620,
-        "y": 900,
-        "wires": []
-    },
-    {
-        "id": "d35132d743080e7f",
-        "type": "debug",
-        "z": "20ccdc5fe617c907",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 3100,
-        "y": 720,
+        "x": 2920,
+        "y": 780,
         "wires": []
     },
     {
@@ -3532,7 +3461,7 @@
         "id": "cb82dd2a5cb03db0",
         "type": "mongodb4",
         "z": "20ccdc5fe617c907",
-        "clientNode": "07bc63bd9a362b41",
+        "clientNode": "caf7992ea654b028",
         "mode": "collection",
         "collection": "events",
         "operation": "insertOne",
@@ -3585,8 +3514,8 @@
         "topic": "",
         "payload": "[     {         \"log\": \"TEST — Một lượt quét thẻ RFID\"     } ]",
         "payloadType": "json",
-        "x": 2790,
-        "y": 260,
+        "x": 2870,
+        "y": 300,
         "wires": [
             [
                 "aab9218442d909e0"
@@ -3738,5 +3667,75 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "c0075d07347af6cd",
+        "type": "debug",
+        "z": "20ccdc5fe617c907",
+        "name": "debug 11",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3460,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "de1cdcf233738e07",
+        "type": "debug",
+        "z": "20ccdc5fe617c907",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2600,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "099aa57755619c67",
+        "type": "mqtt in",
+        "z": "20ccdc5fe617c907",
+        "name": "",
+        "topic": "6767/smart-rack/fan/set",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5e76632a0e3075e7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 2360,
+        "y": 740,
+        "wires": [
+            [
+                "d42edaf7651a0c7f"
+            ]
+        ]
+    },
+    {
+        "id": "d42edaf7651a0c7f",
+        "type": "debug",
+        "z": "20ccdc5fe617c907",
+        "name": "debug 12",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2560,
+        "y": 740,
+        "wires": []
     }
 ]

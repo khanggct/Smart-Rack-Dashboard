@@ -54,7 +54,7 @@ void loopMqtt() {
       !mqttClient.subscribe(TOPIC_FAN_COMMAND, 1) ||
       !mqttClient.subscribe(TOPIC_SERVO_COMMAND, 1) ||
       !mqttClient.publish(TOPIC_STATUS, "online", true) ||
-      !mqttClient.publish(TOPIC_SERVO_STATUS, "locked")) {
+      !mqttClient.publish(TOPIC_SERVO_STATUS, "locked", true)) {
     wifiClient.stop();
     return;
   }

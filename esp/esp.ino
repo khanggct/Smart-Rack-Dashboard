@@ -2,14 +2,14 @@
 #include <PubSubClient.h>
 #include <math.h>
 
-const char* TOPIC_FAN_COMMAND = "smart-rack/fan/set";
-const char* TOPIC_FAN_STATUS = "smart-rack/fan/status";
-const char* TOPIC_TEMPERATURE = "smart-rack/temperature";
-const char* TOPIC_STATUS = "smart-rack/status";
-const char* TOPIC_BUZZER = "smart-rack/buzzer";
-const char* TOPIC_SERVO_COMMAND = "smart-rack/lock/set";
-const char* TOPIC_SERVO_STATUS = "smart-rack/lock/status";
-const char* TOPIC_RFID = "smart-rack/rfid";
+const char* TOPIC_FAN_COMMAND = "6767/smart-rack/fan/set";
+const char* TOPIC_FAN_STATUS = "6767/smart-rack/fan/status";
+const char* TOPIC_TEMPERATURE = "6767/smart-rack/temperature";
+const char* TOPIC_STATUS = "6767/smart-rack/status";
+const char* TOPIC_BUZZER = "6767/smart-rack/buzzer";
+const char* TOPIC_SERVO_COMMAND = "6767/smart-rack/lock/set";
+const char* TOPIC_SERVO_STATUS = "6767/smart-rack/lock/status";
+const char* TOPIC_RFID = "6767/smart-rack/rfid";
 
 WiFiClient wifiClient;
 PubSubClient mqttClient(wifiClient);

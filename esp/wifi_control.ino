@@ -36,7 +36,7 @@ input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0}
 <p id="status"></p>
 <script>
 async function updateStatus() {
-  try {WIFI_TIMEOUT
+  try {
     const response = await fetch('/status', {cache:'no-store'});
     document.getElementById('status').textContent = await response.text();
   } catch {

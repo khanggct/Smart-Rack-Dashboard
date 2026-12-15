@@ -11,8 +11,8 @@ String fanMode = "auto";
 bool fanStatusPending = false;
 
 void setupFan() {
-  digitalWrite(FAN_PIN, FAN_OFF_LEVEL);
   pinMode(FAN_PIN, OUTPUT);
+  digitalWrite(FAN_PIN, FAN_OFF_LEVEL);
   fanIsOn = false;
   fanStatusPending = true;
 }
@@ -51,7 +51,7 @@ void loopFan() {
 
   char buffer[128];
   serializeJson(status, buffer, sizeof(buffer));
-  if (mqttClient.publish(TOPIC_FAN_STATUS, buffer, true)) {
+  if (mqttClient.publish(TOPIC_FAN_STATUS, buffer)) {
     fanStatusPending = false;
   }
 }
