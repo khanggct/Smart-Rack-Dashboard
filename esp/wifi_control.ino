@@ -1,8 +1,10 @@
 #include <WebServer.h>
 #include <Preferences.h>
+#include <DNSServer.h>
 
 const unsigned long WIFI_TIMEOUT = 15000;
 WebServer server(80);
+DNSServer dnsServer;
 Preferences preferences;
 String savedSSID;
 String savedPassword;
@@ -34,7 +36,7 @@ input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0}
 <p id="status"></p>
 <script>
 async function updateStatus() {
-  try {
+  try {WIFI_TIMEOUT
     const response = await fetch('/status', {cache:'no-store'});
     document.getElementById('status').textContent = await response.text();
   } catch {
@@ -78,8 +80,13 @@ void saveWifi() {
 
 void openWifiPortal() {
   if (portalOpen) return;
-  WiFi.mode(WIFI_AP_STA);
+  WiFi.mode(WIFI_AP_STA); //Che do AP: AccessPoint (Phat wifi) va STA: Station (Nhan wifi)
   if (!WiFi.softAP("SmartRack-Setup", "racksetup123")) return;
+
+  // Tra moi ten mien ve ESP de dien thoai nhan ra trang dang nhap Wi-Fi.
+  if (!dnsServer.start(53, "*", WiFi.softAPIP())) {
+    Serial.println("DNS chua khoi dong. Hay mo http://192.168.4.1 thu cong.");
+  }
 
   server.on("/", HTTP_GET, []() {
     server.send_P(200, "text/html; charset=utf-8", WIFI_PAGE);
@@ -89,9 +96,16 @@ void openWifiPortal() {
     server.sendHeader("Cache-Control", "no-store");
     server.send(200, "text/plain; charset=utf-8", wifiStatus);
   });
+  // Cac duong dan kiem tra Internet cua dien thoai deu ve trang cau hinh.
+  server.onNotFound([]() {
+    server.sendHeader("Cache-Control", "no-store");
+    server.sendHeader("Location", String("http://") + WiFi.softAPIP().toString() + "/");
+    server.send(302, "text/plain", "Mo trang cau hinh Wi-Fi");
+  });
   server.begin();
   portalOpen = true;
   Serial.println("Wi-Fi: SmartRack-Setup | Mat khau: racksetup123");
+  Serial.println("Bam thong bao dang nhap Wi-Fi tren dien thoai de mo trang cau hinh.");
   Serial.println("Mo http://192.168.4.1 de cau hinh.");
 }
 
@@ -118,7 +132,10 @@ void setupWifi() {
 
 void loopWifi() {
   if (Serial.available() && Serial.read() == 'c') openWifiPortal();
-  if (portalOpen) server.handleClient();
+  if (portalOpen) {
+    dnsServer.processNextRequest();
+    server.handleClient();
+  }
 
   if (connecting) {
     if (WiFi.status() == WL_CONNECTED) {
@@ -145,7 +162,7 @@ void loopWifi() {
     return;
   }
 
-  if (WiFi.status() != WL_CONNECTED && millis() - lastWifiRetryAt >= 30000) {
+  if (WiFi.status() != WL_CONNECTED && millis() - lastWifiRetryAt >= 30000) { //Neu bi mat mang va vuot qua 30s thi 
     lastWifiRetryAt = millis();
     openWifiPortal();
     if (!savedSSID.isEmpty()) WiFi.begin(savedSSID.c_str(), savedPassword.c_str());

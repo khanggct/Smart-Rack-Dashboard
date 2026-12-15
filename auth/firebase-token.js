@@ -34,6 +34,7 @@ async function getCertificates() {
     
     cachedCerts = certs;
     cacheExpiry = Date.now() + ttl;
+    return cachedCerts;
 }
 
 async function verifyFirebaseToken(token) {
